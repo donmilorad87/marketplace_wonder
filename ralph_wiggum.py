@@ -57,6 +57,7 @@ import scan_recorder as sr
 from scan_recorder import get_volume, get_param
 from instrument_optimizer import get_instrument_params
 from m1_precision import get_combined_micro_score
+from exchange_flow import get_exchange_flow_score
 
 # ============================================================
 # CONFIG
@@ -98,7 +99,10 @@ def set_state(s):
 
 _original_stdout = sys.__stdout__
 
+_log_lines = 0
+
 def log(msg, level="INFO"):
+    global _log_lines
     if NO_LOGGING: return
     ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     syms = {"INFO":"  ","SCAN":">>","TRADE":"$$","OPEN":"++","CLOSE":"--",
@@ -108,6 +112,17 @@ def log(msg, level="INFO"):
     try:
         with open(LOG_FILE, 'a') as f:
             f.write(line + '\n'); f.flush()
+        _log_lines += 1
+        # Auto-trim log file every 5000 lines to prevent it growing too big
+        if _log_lines >= 5000:
+            _log_lines = 0
+            try:
+                with open(LOG_FILE, 'r') as f:
+                    all_lines = f.readlines()
+                if len(all_lines) > 5000:
+                    with open(LOG_FILE, 'w') as f:
+                        f.writelines(all_lines[-3000:])
+            except: pass
     except: pass
     # Also write to stdout (captured by process_manager when started from web)
     try:
@@ -748,7 +763,7 @@ def reset_daily_cycle(is_startup=False):
     DAILY['trade_direction'] = None
     DAILY['trade_volume'] = 0
     DAILY['predicted_move'] = 0
-    DAILY['sl_eur'] = acc.balance * 0.05  # initial SL = 5% of balance
+    DAILY['sl_eur'] = acc.balance * 0.10  # initial SL = 10% of balance
 
     # 5 minute warmup on first startup (can be disabled via dashboard)
     warmup_on = int(get_param('WARMUP_ENABLED', 1))
@@ -824,20 +839,64 @@ def execute_signal(signal):
     except Exception as e:
         log(f"  M1 check failed: {e} — proceeding anyway", "WARN")
 
+    # === EXCHANGE ORDER FLOW (Binance, Bybit, Coinbase, OKX) ===
+    try:
+        exflow = get_exchange_flow_score(sym, direction)
+        if exflow['available']:
+            hm = exflow['heatmap']
+            fl = exflow['flow']
+            lq = exflow['liquidations']
+            sw = exflow['sweeps']
+
+            log(f"  Exchange Flow: score={exflow['score']:+.3f} ({hm['exchanges']} exchanges)", "SCAN")
+            log(f"    Heatmap: imbalance={hm['imbalance']:+.3f} | bid_walls={hm['bid_walls']} ask_walls={hm['ask_walls']}", "SCAN")
+            log(f"    Trade Flow: imbalance={fl['imbalance']:+.3f} | whales={fl['whale_count']}", "SCAN")
+            if fl['whales']:
+                w_parts = [f"{w['side']} ${w['size_usd']:,} ({w['ratio']}x)" for w in fl['whales'][:3]]
+                log(f"    Whales: {' | '.join(w_parts)}", "SCAN")
+            if fl['absorption']:
+                log(f"    ABSORPTION: {fl['absorption']['type']} (imb={fl['absorption']['imbalance']:.0%} range={fl['absorption']['price_range_pct']:.3f}%)", "WARN")
+            if lq['long_liqs_usd'] > 0 or lq['short_liqs_usd'] > 0:
+                log(f"    Liquidations: longs=${lq['long_liqs_usd']:,} shorts=${lq['short_liqs_usd']:,}", "SCAN")
+            if lq['cascade']:
+                log(f"    CASCADE: {lq['cascade']}", "ERR")
+            if sw['detected']:
+                log(f"    SWEEP: {sw['type']} (score={sw['score']:+.3f})", "WARN")
+
+            # If exchange flow strongly opposes our direction, warn but don't block
+            if exflow['score'] < -0.3:
+                log(f"  Exchange flow OPPOSES direction (score={exflow['score']:+.3f})", "WARN")
+    except Exception as e:
+        log(f"  Exchange flow check failed: {e}", "WARN")
+
     info = mt5.symbol_info(sym)
     tick = mt5.symbol_info_tick(sym)
     if not info or not tick: log(f"No info/tick {sym}", "ERR"); return None
 
     entry = tick.ask if dir_str == 'BUY' else tick.bid
 
-    # === VOLUME: ((balance / price) * 100) / coefficient ===
-    # Get per-instrument volume coefficient (default 2)
+    # === VOLUME: BTC-proportional exposure ===
+    # Step 1: Calculate BTC volume as reference: ((balance / btc_price) * 100) / coeff
+    # Step 2: Calculate BTC exposure in $
+    # Step 3: For other instruments, find volume that gives same $ exposure
     inst_params = get_instrument_params(sym) or {}
-    vol_coeff = float(inst_params.get('vol_coefficient', 2.0))
+    vol_coeff = float(inst_params.get('vol_coefficient', 1.0))
 
-    # Simple formula: use the raw instrument price
-    instrument_value_eur = entry  # price of the instrument
-    vol = ((acc.balance / entry) * 100) / vol_coeff if entry > 0 else info.volume_min
+    try:
+        btc_tick = mt5.symbol_info_tick('BTCUSD')
+        btc_info = mt5.symbol_info('BTCUSD')
+        btc_price = btc_tick.bid if btc_tick else 66000
+        btc_contract = btc_info.trade_contract_size if btc_info else 1.0
+        # BTC volume = ((balance / btc_value) * 100) / coeff
+        btc_vol = ((acc.balance / (btc_price * btc_contract)) * 100) / vol_coeff
+        # BTC exposure in $
+        btc_exposure = btc_vol * btc_price * btc_contract
+    except:
+        btc_exposure = acc.balance * 100
+
+    instrument_value_eur = entry * info.trade_contract_size
+    # Match BTC exposure: vol = btc_exposure / instrument_1lot_value
+    vol = btc_exposure / instrument_value_eur if instrument_value_eur > 0 else info.volume_min
 
     # Clamp to broker limits
     if vol < info.volume_min: vol = info.volume_min
@@ -863,8 +922,8 @@ def execute_signal(signal):
         tp_distance = entry * 0.01
     tp = (entry + tp_distance) if dir_str == 'BUY' else (entry - tp_distance)
 
-    # === SL: 5% of account balance ===
-    sl_profit = acc.balance * 0.05
+    # === SL: 10% of account balance ===
+    sl_profit = acc.balance * 0.10
     if info.trade_tick_size > 0 and info.trade_tick_value > 0:
         profit_per_price = vol * info.trade_tick_value / info.trade_tick_size
         sl_distance = sl_profit / profit_per_price if profit_per_price > 0 else entry * 0.05
@@ -878,9 +937,28 @@ def execute_signal(signal):
     log(f"  Volume: {vol:.2f} | Balance: EUR {acc.balance:.2f} ({bal_pct:.1f}% of {sym}) | Coeff: {vol_coeff}", "TRADE")
     log(f"  Entry: {entry:.5f}", "TRADE")
     log(f"  TP: {tp:.5f} (+EUR {target_profit:.2f} = 1% balance)", "TRADE")
-    log(f"  SL: {sl:.5f} (-EUR {sl_profit:.2f} = 5% balance)", "TRADE")
+    log(f"  SL: {sl:.5f} (-EUR {sl_profit:.2f} = 10% balance)", "TRADE")
     log(f"  Trail: activates at +1%, trails 0.5%", "TRADE")
     log(f"{'='*50}", "TRADE")
+
+    # Enforce broker minimum stop distance (add 50% buffer to be safe)
+    if info.trade_stops_level > 0:
+        min_dist = info.trade_stops_level * info.point * 1.5  # 50% buffer
+        if tp_distance < min_dist:
+            log(f"  TP distance {tp_distance:.5f} < broker min {min_dist:.5f} — widening TP", "WARN")
+            tp_distance = min_dist
+            tp = (entry + tp_distance) if dir_str == 'BUY' else (entry - tp_distance)
+        if sl_distance < min_dist:
+            log(f"  SL distance {sl_distance:.5f} < broker min {min_dist:.5f} — widening SL", "WARN")
+            sl_distance = min_dist
+            sl = (entry - sl_distance) if dir_str == 'BUY' else (entry + sl_distance)
+
+    # Refresh price right before sending (price may have moved)
+    tick = mt5.symbol_info_tick(sym)
+    if tick:
+        entry = tick.ask if dir_str == 'BUY' else tick.bid
+        tp = (entry + tp_distance) if dir_str == 'BUY' else (entry - tp_distance)
+        sl = (entry - sl_distance) if dir_str == 'BUY' else (entry + sl_distance)
 
     req = {"action": mt5.TRADE_ACTION_DEAL, "symbol": sym, "volume": vol,
            "type": mt5.ORDER_TYPE_BUY if dir_str == 'BUY' else mt5.ORDER_TYPE_SELL,
@@ -890,19 +968,29 @@ def execute_signal(signal):
 
     result = mt5.order_send(req)
     if result is None or result.retcode != mt5.TRADE_RETCODE_DONE:
-        # Widen SL/TP if broker requires minimum distance
-        if info and info.trade_stops_level > 0:
-            min_dist = info.trade_stops_level * info.point
-            if tp_distance < min_dist:
-                tp = (entry + min_dist) if dir_str == 'BUY' else (entry - min_dist)
-                req['tp'] = tp
-            if sl_distance < min_dist:
-                sl = (entry - min_dist) if dir_str == 'BUY' else (entry + min_dist)
-                req['sl'] = sl
-        result = mt5.order_send(req)
+        err = result.comment if result else str(mt5.last_error())
+        log(f"  Order rejected (attempt 1): {err} | TP_dist={tp_distance:.5f} SL_dist={sl_distance:.5f}", "WARN")
+        # Try without stops, then add via modify
+        req_no_stops = dict(req)
+        req_no_stops.pop('tp', None)
+        req_no_stops.pop('sl', None)
+        result = mt5.order_send(req_no_stops)
         if result is None or result.retcode != mt5.TRADE_RETCODE_DONE:
-            log(f"Order failed: {result.comment if result else mt5.last_error()}", "ERR")
+            err2 = result.comment if result else str(mt5.last_error())
+            log(f"  Order FAILED: {err2} | vol={vol:.2f}", "ERR")
             return None
+        else:
+            pos_ticket = result.order
+            log(f"  Opened without stops — adding TP/SL via modify...", "WARN")
+            import time as _t; _t.sleep(0.5)  # small delay for position to register
+            mod_req = {"action": mt5.TRADE_ACTION_SLTP, "symbol": sym,
+                       "position": pos_ticket, "tp": tp, "sl": sl}
+            mod_result = mt5.order_send(mod_req)
+            if mod_result and mod_result.retcode == mt5.TRADE_RETCODE_DONE:
+                log(f"  TP/SL added to #{pos_ticket}", "OPEN")
+            else:
+                mod_err = mod_result.comment if mod_result else str(mt5.last_error())
+                log(f"  Could not add TP/SL: {mod_err} — position open without stops!", "ERR")
 
     pos_id = result.order
     log(f"OPENED #{pos_id} {dir_str} {sym} {vol}lot @ {result.price:.5f}", "OPEN")
@@ -914,12 +1002,13 @@ def execute_signal(signal):
     return {'pos_id': pos_id, 'sym': sym, 'vol': vol, 'entry': entry, 'dir': dir_str}
 
 
-# Trailing stop state per position: {ticket: {'active': bool, 'peak_price': float}}
+# Trailing stop state per position: {ticket: {'active': bool, 'peak_profit': float, 'balance_at_open': float}}
 _trail_state = {}
 
 def monitor_positions():
     """Monitor all open positions. Non-blocking.
-    TP is set at 1% on the order. Trailing stop activates at +0.5%, trails at 0.1%."""
+    Trailing: when profit >= 1% of balance → activate. Trail buffer = 0.5% of balance.
+    SL on order = 10% of balance. TP on order = 1% of balance."""
     global _trail_state
     positions = mt5.positions_get()
     if not positions or len(positions) == 0:
@@ -935,43 +1024,42 @@ def monitor_positions():
 
     for p in positions:
         pid = p.ticket
-        entry = p.price_open
-        current = p.price_current
-        is_buy = p.type == 0
+        profit = p.profit  # EUR profit of this position
 
-        # Calculate price move as % of entry
-        if is_buy:
-            move_pct = (current - entry) / entry * 100
-        else:
-            move_pct = (entry - current) / entry * 100
-
-        # Init trail state
+        # Init trail state with balance at time of open
         if pid not in _trail_state:
-            _trail_state[pid] = {'active': False, 'peak_price': current}
+            _trail_state[pid] = {
+                'active': False,
+                'peak_profit': profit,
+                'balance_at_open': acc.balance - profit,  # estimate balance before this position's P&L
+            }
 
         ts = _trail_state[pid]
+        bal_at_open = ts['balance_at_open']
 
-        # Update peak price
-        if is_buy and current > ts['peak_price']:
-            ts['peak_price'] = current
-        elif not is_buy and current < ts['peak_price']:
-            ts['peak_price'] = current
+        # Update peak profit
+        if profit > ts['peak_profit']:
+            ts['peak_profit'] = profit
 
-        # Activate trailing stop at +1%
-        if not ts['active'] and move_pct >= 1.0:
+        # 1% of balance = activation threshold
+        activate_eur = bal_at_open * 0.01
+        # 0.5% of balance = trail buffer
+        trail_buf_eur = bal_at_open * 0.005
+
+        # Activate trailing stop when profit >= 1% of balance
+        if not ts['active'] and profit >= activate_eur:
             ts['active'] = True
-            ts['peak_price'] = current
-            log(f"  TRAIL ON #{pid} {p.symbol} | +{move_pct:.2f}% | Peak: {current:.5f}", "TRAIL")
+            ts['peak_profit'] = profit
+            profit_pct = profit / bal_at_open * 100
+            log(f"  TRAIL ON #{pid} {p.symbol} | +EUR {profit:.2f} ({profit_pct:.2f}% of balance) | Threshold: EUR {activate_eur:.2f}", "TRAIL")
 
-        # If trailing is active, check if price dropped 0.5% from peak
+        # If trailing active, close if profit drops 0.5% of balance below peak
         if ts['active']:
-            if is_buy:
-                drop_from_peak = (ts['peak_price'] - current) / entry * 100
-            else:
-                drop_from_peak = (current - ts['peak_price']) / entry * 100
-
-            if drop_from_peak >= 0.5:
-                log(f"  TRAIL HIT #{pid} {p.symbol} | Dropped {drop_from_peak:.2f}% from peak {ts['peak_price']:.5f}", "CLOSE")
+            drop = ts['peak_profit'] - profit
+            if drop >= trail_buf_eur:
+                locked = profit
+                locked_pct = locked / bal_at_open * 100
+                log(f"  TRAIL HIT #{pid} {p.symbol} | Peak: EUR {ts['peak_profit']:.2f} | Locked: EUR {locked:.2f} ({locked_pct:.2f}%)", "CLOSE")
                 close_pos(p.symbol, p, pid)
                 del _trail_state[pid]
                 continue
@@ -981,16 +1069,14 @@ def monitor_positions():
     _trail_state = {k: v for k, v in _trail_state.items() if k in open_tickets}
 
     # Status update
-    target = DAILY['target_eur']
     parts = []
     for p in positions:
-        entry = p.price_open
-        current = p.price_current
-        move_pct = ((current - entry) / entry * 100) if p.type == 0 else ((entry - current) / entry * 100)
-        trail = "T" if _trail_state.get(p.ticket, {}).get('active') else ""
-        parts.append(f"{p.symbol}:{p.profit:+.2f}({move_pct:+.2f}%){trail}")
-    pct = total_pnl / target * 100 if target > 0 else 0
-    log(f"[MONITOR] {len(positions)} pos | EUR {total_pnl:+.2f} ({pct:+.0f}%) | {' | '.join(parts)}")
+        ts = _trail_state.get(p.ticket, {})
+        trail = " T" if ts.get('active') else ""
+        bal = ts.get('balance_at_open', acc.balance)
+        pct = p.profit / bal * 100 if bal > 0 else 0
+        parts.append(f"{p.symbol}:{p.profit:+.2f}({pct:+.2f}%){trail}")
+    log(f"[MONITOR] {len(positions)} pos | EUR {total_pnl:+.2f} | {' | '.join(parts)}")
 
     return 'ACTIVE'
 
@@ -1068,33 +1154,34 @@ def main():
                 sleep_until_midnight()
                 continue
 
-            # === STOP LOSS -5% ===
-            balance_5pct = DAILY['balance_start'] * 0.05  # always calculate for SL info display
-            if DAILY['daily_pnl'] <= -balance_5pct:
-                    positions = mt5.positions_get()
-                    if positions:
-                        for p in positions:
-                            close_pos(p.symbol, p, p.ticket)
-                    log(f"{'#'*50}", "ERR")
-                    log(f"  STOP LOSS HIT! -5%", "ERR")
-                    log(f"  P&L: EUR {DAILY['daily_pnl']:+.2f} | Trades: {DAILY['trades_today']}", "ERR")
-                    log(f"  Taking 30 min break for market to normalize...", "ERR")
-                    log(f"{'#'*50}", "ERR")
-                    DAILY['losses_today'] += 1
-                    # 30 minute cooldown
-                    for mins_left in range(30, 0, -1):
-                        log(f"  Cooldown: {mins_left} min left | P&L: EUR {DAILY['daily_pnl']:+.2f}", "WAIT")
-                        time.sleep(60)
-                    # Reset balance_start to current balance so SL recalculates from here
-                    acc = mt5.account_info()
-                    if acc:
-                        DAILY['balance_start'] = acc.balance
-                        DAILY['daily_pnl'] = 0
-                        DAILY['peak_pnl'] = 0
-                        DAILY['sl_eur'] = acc.balance * 0.05
-                        log(f"  Back online! New base: EUR {acc.balance:.2f} | SL: EUR {DAILY['sl_eur']:.2f}", "SCAN")
-                    save_daily_state()
-                    continue
+            # === DAILY STOP LOSS -10% (can be disabled via dashboard) ===
+            daily_sl_on = int(get_param('DAILY_SL_ENABLED', 1))
+            balance_10pct = DAILY['balance_start'] * 0.10
+            if daily_sl_on and DAILY['daily_pnl'] <= -balance_10pct:
+                positions = mt5.positions_get()
+                if positions:
+                    for p in positions:
+                        close_pos(p.symbol, p, p.ticket)
+                log(f"{'#'*50}", "ERR")
+                log(f"  DAILY STOP LOSS HIT! -10%", "ERR")
+                log(f"  P&L: EUR {DAILY['daily_pnl']:+.2f} | Trades: {DAILY['trades_today']}", "ERR")
+                log(f"  Taking 30 min break for market to normalize...", "ERR")
+                log(f"{'#'*50}", "ERR")
+                DAILY['losses_today'] += 1
+                # 30 minute cooldown
+                for mins_left in range(30, 0, -1):
+                    log(f"  Cooldown: {mins_left} min left | P&L: EUR {DAILY['daily_pnl']:+.2f}", "WAIT")
+                    time.sleep(60)
+                # Reset balance_start to current balance so SL recalculates from here
+                acc = mt5.account_info()
+                if acc:
+                    DAILY['balance_start'] = acc.balance
+                    DAILY['daily_pnl'] = 0
+                    DAILY['peak_pnl'] = 0
+                    DAILY['sl_eur'] = acc.balance * 0.10
+                    log(f"  Back online! New base: EUR {acc.balance:.2f} | SL: EUR {DAILY['sl_eur']:.2f}", "SCAN")
+                save_daily_state()
+                continue
 
             # === 5 MINUTE WARMUP (startup only) ===
             if DAILY['status'] == 'OBSERVING' and time.time() < DAILY['warmup_until']:
@@ -1122,7 +1209,7 @@ def main():
 
             # SCAN all 30 instruments for signals
             open_count = len(mt5.positions_get() or [])
-            sl_info = f"SL: EUR {DAILY['sl_eur']:.2f}" if DAILY['peak_pnl'] >= balance_5pct else f"SL: -5% (EUR {balance_5pct:.2f})"
+            sl_info = f"SL: -10% (EUR {DAILY['balance_start'] * 0.10:.2f})"
             log(f"\n--- CYCLE {cycle} | P&L: EUR {DAILY['daily_pnl']:+.2f} | Peak: EUR {DAILY['peak_pnl']:+.2f} | {sl_info} | Open: {open_count} ---")
             log_account()
 
@@ -1140,32 +1227,35 @@ def main():
                     log(f"MANUAL APPROVE: {trade['sym']} — no fresh signal, skipping", "WARN")
 
             if signals:
-                best = signals[0]
-                log(f"Best signal: {best['sym']} conf={best['master']['confidence']:.1%}", "RANK")
+                log(f"  {len(signals)} signal(s) passed safety", "RANK")
 
                 autopilot = is_autopilot()
 
                 if market_event:
-                    log(f"  Skipping open {best['sym']} — {market_event} (7min buffer)", "WAIT")
+                    log(f"  Skipping all — {market_event} (7min buffer)", "WAIT")
                 elif autopilot:
-                    log(f"  Autopilot ON — executing {best['sym']}...", "TRADE")
-                    try:
-                        result = execute_signal(best)
-                        if result:
-                            log(f"  Trade opened: {result['sym']} {result['dir']} {result['vol']}lot", "OPEN")
-                        else:
-                            log(f"  Trade not opened for {best['sym']} — M1 timing or other check blocked it", "WAIT")
-                    except Exception as ex:
-                        log(f"  Trade CRASHED for {best['sym']}: {ex}", "ERR")
+                    # Try ALL signals through M1 check, not just the best
+                    opened = 0
+                    for sig in signals:
+                        sym_s = sig['sym']
+                        conf_s = sig['master']['confidence']
+                        dir_s = 'BUY' if sig['master']['direction'] == 1 else 'SELL'
+                        log(f"  Autopilot — checking {sym_s} {dir_s} conf={conf_s:.1%}...", "TRADE")
+                        try:
+                            result = execute_signal(sig)
+                            if result:
+                                log(f"  Trade opened: {result['sym']} {result['dir']} {result['vol']}lot", "OPEN")
+                                opened += 1
+                            else:
+                                log(f"  {sym_s} not opened — check logs above", "WAIT")
+                        except Exception as ex:
+                            log(f"  {sym_s} CRASHED: {ex}", "ERR")
+                    if opened == 0:
+                        log(f"  No trades opened this cycle (M1/broker blocked all {len(signals)})", "WAIT")
                 else:
                     # Manual mode — save signals for dashboard approval
                     save_pending_signals(signals)
                     log(f"  MANUAL MODE: {len(signals)} signal(s) waiting for approval on dashboard", "WAIT")
-            # Catch-all: if we somehow skip all branches
-            if signals and not market_event:
-                ap = is_autopilot()
-                if ap and not any(s.get('_executed') for s in signals):
-                    log(f"  DEBUG: signals={len(signals)} autopilot={ap} market_event={market_event}", "WARN")
             else:
                 set_state("WAITING")
                 save_pending_signals([])  # clear pending

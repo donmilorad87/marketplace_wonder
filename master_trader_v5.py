@@ -121,6 +121,8 @@ def connect():
 # ============================================================
 def is_market_open(symbol):
     """Check if a symbol's market is open by checking price recency and trade ability"""
+    # Ensure symbol is in Market Watch
+    mt5.symbol_select(symbol, True)
     tick = mt5.symbol_info_tick(symbol)
     if tick is None: return False
     if tick.ask == 0 or tick.bid == 0: return False
@@ -973,11 +975,7 @@ def compute_master(ml_results, feat, tf_signals, is_crypto, sym=''):
     confidence = agreement_pct * 0.7 + magnitude * 0.3
     confidence = min(confidence, 1.0)
 
-    # BLOCK during market open/close spikes
-    hour = feat.get('hour', 12)
-    if is_market_opening_closing(hour, is_crypto=is_crypto):
-        confidence = 0  # force skip
-        direction = 0
+    # Market open/close blocking is handled by Ralph's main loop, not here
 
     return {
         'score': master, 'confidence': confidence, 'direction': direction,

@@ -842,12 +842,16 @@ def page_logs(lines=200):
         autopilot = int(_gp('AUTOPILOT', 1))
         dt_enabled = int(_gp('DAILY_TARGET_ENABLED', 1))
         warmup = int(_gp('WARMUP_ENABLED', 1))
+        daily_sl = int(_gp('DAILY_SL_ENABLED', 1))
     except:
         autopilot = 1
         dt_enabled = 1
         warmup = 1
+        daily_sl = 1
     ap_color = '#00ff88' if autopilot else '#ff4444'
     ap_text = 'ON' if autopilot else 'OFF'
+    sl_color = '#00ff88' if daily_sl else '#ff4444'
+    sl_text = 'ON' if daily_sl else 'OFF'
     dt_color = '#00ff88' if dt_enabled else '#ff4444'
     dt_text = 'ON' if dt_enabled else 'OFF'
     wu_color = '#00ff88' if warmup else '#ff4444'
@@ -872,6 +876,11 @@ def page_logs(lines=200):
             Warmup:
             <a id="wu-toggle" href="#" onclick="toggleWarmup(); return false;"
                style="color:{wu_color}; font-weight:bold; text-decoration:none; font-size:18px; padding:2px 10px;">{wu_text}</a>
+        </span>
+        <span style="margin-left:10px; border:2px solid #555; padding:5px 15px; background:#1a1a1a;">
+            Daily SL:
+            <a id="sl-toggle" href="#" onclick="toggleDailySL(); return false;"
+               style="color:{sl_color}; font-weight:bold; text-decoration:none; font-size:18px; padding:2px 10px;">{sl_text}</a>
         </span>
         <span style="color:#666; margin-left:20px;">Instruments: <input id="ralph-pairs" value="BTCUSD,ETHUSD,SOLUSD,XRPUSD" style="background:#222; color:#fff; border:1px solid #555; padding:4px; width:300px;">
         <a href="#" onclick="startRalph()" style="background:#ffaa00; color:#000; padding:8px 15px; text-decoration:none; margin-left:5px;">Start Custom</a></span>
@@ -900,11 +909,13 @@ def page_logs(lines=200):
     async function toggleAutopilot(){try{var r=await fetch("/api/toggle_autopilot");var d=await r.json();var el=document.getElementById("ap-toggle");el.textContent=d.enabled?"ON":"OFF";el.style.color=d.enabled?"#00ff88":"#ff4444";document.getElementById("pending-panel").style.display=d.enabled?"none":"block";}catch(e){}}
     async function toggleDailyTarget(){try{var r=await fetch("/api/toggle_daily_target");var d=await r.json();var el=document.getElementById("dt-toggle");el.textContent=d.enabled?"ON":"OFF";el.style.color=d.enabled?"#00ff88":"#ff4444";}catch(e){}}
     async function toggleWarmup(){try{var r=await fetch("/api/toggle_warmup");var d=await r.json();var el=document.getElementById("wu-toggle");el.textContent=d.enabled?"ON":"OFF";el.style.color=d.enabled?"#00ff88":"#ff4444";}catch(e){}}
+    async function toggleDailySL(){try{var r=await fetch("/api/toggle_daily_sl");var d=await r.json();var el=document.getElementById("sl-toggle");el.textContent=d.enabled?"ON":"OFF";el.style.color=d.enabled?"#00ff88":"#ff4444";}catch(e){}}
     async function approveTrade(sym){try{var r=await fetch("/api/approve_trade?symbol="+sym);var d=await r.json();if(d.ok){var btn=document.getElementById("btn-"+sym);if(btn){btn.textContent="SENT!";btn.style.background="#00ff88";}}}catch(e){}}
     async function fetchPending(){var panel=document.getElementById("pending-panel");if(!panel||panel.style.display==="none")return;try{var r=await fetch("/api/pending_signals");var d=await r.json();var el=document.getElementById("pending-signals");if(!d||d.length===0){el.innerHTML='<p style="color:#888;">No signals. Waiting for next scan...</p>';return;}var h="<table><tr><th>Symbol</th><th>Dir</th><th>Conf</th><th>Agreement</th><th>ML</th><th>TF</th><th>Algos</th><th>Action</th></tr>";d.forEach(function(s){var dc=s.direction==="BUY"?"#00ff88":"#ff4444";var ml=Object.entries(s.ml||{}).map(function(e){return e[0]+":"+e[1].pred+"("+e[1].acc+"%)"}).join(" ");var tf=Object.entries(s.tf||{}).map(function(e){return e[0]+"="+e[1]}).join(" ");var algos=Object.entries(s.algos||{}).sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])}).map(function(e){return e[0]+":"+(e[1]>0?"+":"")+e[1]}).join(" ");h+='<tr><td><b>'+s.sym+'</b></td><td style="color:'+dc+';font-weight:bold;">'+s.direction+'</td><td>'+s.confidence+'%</td><td>'+s.agreement+'%</td><td style="font-size:11px;">'+ml+'</td><td style="font-size:11px;">'+tf+'</td><td style="font-size:11px;">'+algos+'</td><td><button id="btn-'+s.sym+'" onclick="approveTrade(\\x27'+s.sym+'\\x27)" style="background:#ffaa00;color:#000;border:none;padding:8px 20px;cursor:pointer;font-weight:bold;font-size:14px;">OPEN '+s.direction+'</button></td></tr>';});h+="</table>";el.innerHTML=h;}catch(e){}}
     setInterval(fetchPending,3000);
-    async function fetchLogs(){if(paused)return;try{var r=await fetch("/api/ralph_logs?offset="+lastOffset);var d=await r.json();var el=document.getElementById("ralph-status");if(el){el.textContent=d.status?d.status.toUpperCase():"?";el.style.color=d.status==="running"?"#00ff88":"#ff4444";}if(d.lines&&d.lines.length>0){var c=document.getElementById("log-container");d.lines.forEach(function(l){c.innerHTML+=l;lineCount++;});lastOffset=d.offset;document.getElementById("line-count").textContent=lineCount;if(autoScroll)c.scrollTop=c.scrollHeight;}}catch(e){}}
-    setInterval(fetchLogs,2000);fetchLogs();
+    var fetching=false;
+    async function fetchLogs(){if(paused||fetching)return;fetching=true;try{var r=await fetch("/api/ralph_logs?offset="+lastOffset);var d=await r.json();var el=document.getElementById("ralph-status");if(el){el.textContent=d.status?d.status.toUpperCase():"?";el.style.color=d.status==="running"?"#00ff88":"#ff4444";}if(d.lines&&d.lines.length>0){var c=document.getElementById("log-container");var html="";d.lines.forEach(function(l){html+=l;lineCount++;});c.insertAdjacentHTML("beforeend",html);lastOffset=d.offset;document.getElementById("line-count").textContent=lineCount;if(lineCount>2000){var nodes=c.children;while(nodes.length>1500)nodes[0].remove();}if(autoScroll)c.scrollTop=c.scrollHeight;}}catch(e){}fetching=false;}
+    setInterval(fetchLogs,3000);setTimeout(fetchLogs,500);
     </script>"""
     html += HTML_FOOTER
     return html
@@ -1180,13 +1191,21 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 content_type = 'application/json'
             elif parsed.path == '/api/ralph_logs':
                 offset = int(params.get('offset', [0])[0])
+                lines = []; new_offset = 0; status = 'stopped'
                 if pm:
                     lines, new_offset = pm.get_process_logs('ralph', offset)
                     status = 'running' if pm.is_running('ralph') else 'stopped'
-                    colored = [colorize_log_line(l) for l in lines]
-                    content = json.dumps({'lines': colored, 'offset': new_offset, 'status': status})
-                else:
-                    content = json.dumps({'lines': [], 'offset': 0, 'status': 'no_manager'})
+                # Fallback: read ralph_log.txt if no in-memory logs
+                if not lines and offset == 0:
+                    try:
+                        with open(r"C:\claude\ralph_log.txt", 'r', encoding='utf-8', errors='ignore') as f:
+                            all_lines = [l.rstrip() for l in f.readlines() if l.strip()]
+                            lines = all_lines[-50:]  # last 50 lines only on initial load
+                            new_offset = len(lines)
+                    except:
+                        pass
+                colored = [colorize_log_line(l) for l in lines]
+                content = json.dumps({'lines': colored, 'offset': new_offset, 'status': status})
                 content_type = 'application/json'
             elif parsed.path == '/api/training_logs':
                 offset = int(params.get('offset', [0])[0])
@@ -1231,6 +1250,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     current = int(_gp5('WARMUP_ENABLED', 1))
                     new_val = 0 if current else 1
                     _sp5('WARMUP_ENABLED', new_val)
+                    content = json.dumps({'enabled': bool(new_val)})
+                except Exception as e:
+                    content = json.dumps({'enabled': True, 'error': str(e)})
+                content_type = 'application/json'
+            elif parsed.path == '/api/toggle_daily_sl':
+                try:
+                    from scan_recorder import get_param as _gp6, set_param as _sp6
+                    current = int(_gp6('DAILY_SL_ENABLED', 1))
+                    new_val = 0 if current else 1
+                    _sp6('DAILY_SL_ENABLED', new_val)
                     content = json.dumps({'enabled': bool(new_val)})
                 except Exception as e:
                     content = json.dumps({'enabled': True, 'error': str(e)})

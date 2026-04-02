@@ -1,1041 +1,875 @@
-[PROCESS] Starting ralph_wiggum.py BTCUSD,XAGUSD,XAUUSD,USDJPY at 2026-04-02T11:00:52.342182
-[2026-04-02 13:01:01] [IDLE      ]    ============================================================
-[2026-04-02 13:01:01] [IDLE      ]      RALPH WIGGUM v5 — Dynamic Stop Loss
-[2026-04-02 13:01:01] [IDLE      ]      Instruments: BTCUSD, XAGUSD, XAUUSD, USDJPY
-[2026-04-02 13:01:01] [IDLE      ]      5min warmup | SL 5% | After +5% profit: lock (profit - 3%)
-[2026-04-02 13:01:01] [IDLE      ]    ============================================================
-[OK] Balance: EUR 1000.65 | Equity: EUR 1000.65
-[2026-04-02 13:01:01] [IDLE      ]    Balance: EUR 1000.65 | Equity: EUR 1000.65 | Free: EUR 1000.65
-[2026-04-02 13:01:01] [IDLE      ]    Loading pre-trained models into RAM...
-[2026-04-02 13:01:01] [IDLE      ]      BTCUSD: 6 models loaded (2d old)
-[2026-04-02 13:01:02] [IDLE      ]      USDJPY: 6 models loaded (0d old)
-[2026-04-02 13:01:02] [IDLE      ]      XAUUSD: 6 models loaded (0d old)
-[2026-04-02 13:01:02] [IDLE      ]      XAGUSD: 6 models loaded (0d old)
-[2026-04-02 13:01:02] [IDLE      ]    Total: 4 instruments ready in RAM
-[2026-04-02 13:01:02] [IDLE      ] >> ============================================================
-[2026-04-02 13:01:02] [IDLE      ] >>   NEW DAY: 2026-04-02
-[2026-04-02 13:01:02] [IDLE      ] >>   Balance: EUR 1000.65
-[2026-04-02 13:01:02] [IDLE      ] >>   Stop Loss: EUR 50.03 (5% of balance)
-[2026-04-02 13:01:02] [IDLE      ] >>   WARMUP: Observing market for 5 minutes before trading...
-[2026-04-02 13:01:02] [IDLE      ] >> ============================================================
-[2026-04-02 13:01:02] [IDLE      ]    
---- CYCLE 1 | P&L: EUR +0.00 | Peak: EUR +0.00 | SL: -5% (EUR 50.03) | Open: 0 ---
-[2026-04-02 13:01:02] [IDLE      ]    Balance: EUR 1000.65 | Equity: EUR 1000.65 | Free: EUR 1000.65
-[2026-04-02 13:01:03] [SCANNING  ]    [NEWS] 44 headlines | BULLISH (+0.5)
-[2026-04-02 13:01:03] [SCANNING  ]    
+[PROCESS] Starting ralph_wiggum.py BTCUSD,XAGUSD,XAUUSD,USDJPY,EURUSD at 2026-04-02T18:29:17.456207
+[2026-04-02 20:29:24] [IDLE      ]    ============================================================
+[2026-04-02 20:29:24] [IDLE      ]      RALPH WIGGUM v5 — Dynamic Stop Loss
+[2026-04-02 20:29:24] [IDLE      ]      Instruments: BTCUSD, XAGUSD, XAUUSD, USDJPY, EURUSD
+[2026-04-02 20:29:24] [IDLE      ]      5min warmup | SL 5% | After +5% profit: lock (profit - 3%)
+[2026-04-02 20:29:24] [IDLE      ]    ============================================================
+[OK] Balance: EUR 744.34 | Equity: EUR 744.34
+[2026-04-02 20:29:24] [IDLE      ]    Balance: EUR 744.34 | Equity: EUR 744.34 | Free: EUR 744.34
+[2026-04-02 20:29:24] [IDLE      ]    Loading pre-trained models into RAM...
+[2026-04-02 20:29:24] [IDLE      ]      BTCUSD: 6 models loaded (2d old)
+[2026-04-02 20:29:24] [IDLE      ]      EURUSD: 6 models loaded (0d old)
+[2026-04-02 20:29:25] [IDLE      ]      USDJPY: 6 models loaded (0d old)
+[2026-04-02 20:29:25] [IDLE      ]      XAUUSD: 6 models loaded (1d old)
+[2026-04-02 20:29:25] [IDLE      ]      XAGUSD: 6 models loaded (1d old)
+[2026-04-02 20:29:25] [IDLE      ]    Total: 5 instruments ready in RAM
+[2026-04-02 20:29:25] [IDLE      ] >> ============================================================
+[2026-04-02 20:29:25] [IDLE      ] >>   NEW DAY: 2026-04-02
+[2026-04-02 20:29:25] [IDLE      ] >>   Balance: EUR 744.34
+[2026-04-02 20:29:25] [IDLE      ] >>   Stop Loss: EUR 74.43 (5% of balance)
+[2026-04-02 20:29:25] [IDLE      ] >>   WARMUP: Observing market for 5 minutes before trading...
+[2026-04-02 20:29:25] [IDLE      ] >> ============================================================
+[2026-04-02 20:29:25] [IDLE      ]    
+--- CYCLE 1 | P&L: EUR +0.00 | Peak: EUR +0.00 | SL: -10% (EUR 74.43) | Open: 0 ---
+[2026-04-02 20:29:25] [IDLE      ]    Balance: EUR 744.34 | Equity: EUR 744.34 | Free: EUR 744.34
+[2026-04-02 20:29:26] [SCANNING  ]    [NEWS] 41 headlines | BEARISH (-47.5)
+[2026-04-02 20:29:26] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:01:03] [SCANNING  ]      SCANNING: BTCUSD
-[2026-04-02 13:01:03] [SCANNING  ]    ==================================================
-[2026-04-02 13:01:05] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:01:05] [SCANNING  ]        XGB: B acc=54.6% B:43.2% S:41.2%
-[2026-04-02 13:01:05] [SCANNING  ]        LGB: S acc=54.6% B:42.3% S:46.8%
-[2026-04-02 13:01:05] [SCANNING  ]        RF: S acc=48.6% B:29.3% S:37.1%
-[2026-04-02 13:01:05] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:01:05] [SCANNING  ]        BRAIN: FLAT conf=34.2% score=-0.020
-[2026-04-02 13:01:05] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:01:05] [SCANNING  ]        TCN: SELL score=-0.014
-[2026-04-02 13:01:05] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:01:06] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:01:06] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:01:06] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 MeanRev:-0.40 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:01:06] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:01:06] [SCANNING  ]        MC: BUY_TP=36% SELL_TP=50% score=-0.584
-[2026-04-02 13:01:06] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:01:06] [SCANNING  ]      --- BTC Algos ---
-[2026-04-02 13:01:06] [SCANNING  ]        STRAT: best=trend_follow conf=65.2% score=+0.326
-[2026-04-02 13:01:06] [SCANNING  ]    
+[2026-04-02 20:29:26] [SCANNING  ]      SCANNING: BTCUSD
+[2026-04-02 20:29:26] [SCANNING  ]    ==================================================
+[2026-04-02 20:29:27] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:29:27] [SCANNING  ]        XGB: B acc=54.6% B:44.8% S:33.6%
+[2026-04-02 20:29:27] [SCANNING  ]        LGB: B acc=54.6% B:51.6% S:28.8%
+[2026-04-02 20:29:27] [SCANNING  ]        RF: B acc=48.6% B:40.8% S:29.8%
+[2026-04-02 20:29:27] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:29:27] [SCANNING  ]        BRAIN: FLAT conf=36.7% score=-0.021
+[2026-04-02 20:29:27] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:29:27] [SCANNING  ]        TCN: BUY score=+0.003
+[2026-04-02 20:29:27] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:29:28] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:29:28] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:29:28] [SCANNING  ]        ALGOS: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:29:28] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:29:28] [SCANNING  ]        MC: BUY_TP=64% SELL_TP=52% score=+0.530
+[2026-04-02 20:29:28] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:29:28] [SCANNING  ]      --- BTC Algos ---
+[2026-04-02 20:29:28] [SCANNING  ]        NEWS: BEARISH score=-0.111
+[2026-04-02 20:29:28] [SCANNING  ]        STRAT: best=trend_follow conf=52.6% score=-0.263
+[2026-04-02 20:29:28] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:06] [SCANNING  ]      RESULT: BTCUSD | BUY | Confidence: 36.3% | Base: 35.5%
-[2026-04-02 13:01:06] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:06] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:01:06] [SCANNING  ] !!     X Conf 36.3% < 60%
-[2026-04-02 13:01:06] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:01:06] [SCANNING  ] !!     Direction: BUY | Agreement: 47% of 13 active algos
-[2026-04-02 13:01:06] [SCANNING  ] !!     ML: XGB:B(55%) LGB:S(55%) RF:S(49%)
-[2026-04-02 13:01:06] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:01:06] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 MeanRev:-0.40 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:01:06] [SCANNING  ]    
+[2026-04-02 20:29:28] [SCANNING  ]      RESULT: BTCUSD | SELL | Confidence: 40.0% | Base: 39.0%
+[2026-04-02 20:29:28] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:29:28] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:29:28] [SCANNING  ] !!     X Conf 40.0% < 60%
+[2026-04-02 20:29:28] [SCANNING  ] !!     Direction: SELL | Agreement: 43% of 12 active algos
+[2026-04-02 20:29:28] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:B(49%)
+[2026-04-02 20:29:28] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:29:28] [SCANNING  ] !!     Algos: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:29:28] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:01:06] [SCANNING  ]      SCANNING: USDJPY
-[2026-04-02 13:01:06] [SCANNING  ]    ==================================================
-[2026-04-02 13:01:08] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:01:08] [SCANNING  ]        XGB: S acc=56.6% B:30.3% S:54.5%
-[2026-04-02 13:01:08] [SCANNING  ]        LGB: S acc=56.5% B:28.9% S:59.2%
-[2026-04-02 13:01:08] [SCANNING  ]        RF: S acc=46.4% B:35.6% S:37.2%
-[2026-04-02 13:01:08] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:01:08] [SCANNING  ]        BRAIN: DOWN conf=42.0% score=-0.231
-[2026-04-02 13:01:08] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:01:08] [SCANNING  ]        TCN: SELL score=-0.182
-[2026-04-02 13:01:08] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:01:09] [SCANNING  ]        TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:01:09] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:01:09] [SCANNING  ]        ALGOS: Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 MeanRev:-0.65 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:01:09] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:01:09] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
-[2026-04-02 13:01:09] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:01:09] [SCANNING  ]        NEWS: BEARISH score=-0.219
-[2026-04-02 13:01:09] [SCANNING  ]    
+[2026-04-02 20:29:28] [SCANNING  ]      SCANNING: EURUSD
+[2026-04-02 20:29:28] [SCANNING  ]    ==================================================
+[2026-04-02 20:29:30] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:29:30] [SCANNING  ]        XGB: B acc=54.9% B:71.0% S:18.5%
+[2026-04-02 20:29:30] [SCANNING  ]        LGB: B acc=55.0% B:77.2% S:12.2%
+[2026-04-02 20:29:30] [SCANNING  ]        RF: B acc=48.4% B:42.7% S:31.9%
+[2026-04-02 20:29:30] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:29:30] [SCANNING  ]        BRAIN: UP conf=47.0% score=+0.193
+[2026-04-02 20:29:30] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:29:30] [SCANNING  ]        TCN: BUY score=+0.020
+[2026-04-02 20:29:30] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:29:31] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:29:31] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:29:31] [SCANNING  ]        ALGOS: MeanRev:+1.00 Ichimoku:-1.00 Trend:-0.80 VWAP:+0.70 VolRegime:+0.50 OFI:-0.30
+[2026-04-02 20:29:31] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:29:31] [SCANNING  ]        MC: BUY_TP=63% SELL_TP=52% score=+0.552
+[2026-04-02 20:29:31] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:29:31] [SCANNING  ]        NEWS: BEARISH score=-0.211
+[2026-04-02 20:29:31] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:09] [SCANNING  ]      RESULT: USDJPY | SELL | Confidence: 45.0% | Base: 40.2%
-[2026-04-02 13:01:09] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:09] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:01:09] [SCANNING  ] !!     X Conf 45.0% < 50%
-[2026-04-02 13:01:09] [SCANNING  ] !!     X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:01:09] [SCANNING  ] !!     Direction: SELL | Agreement: 45% of 11 active algos
-[2026-04-02 13:01:09] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:S(46%)
-[2026-04-02 13:01:09] [SCANNING  ] !!     TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:01:09] [SCANNING  ] !!     Algos: Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 MeanRev:-0.65 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:01:09] [SCANNING  ]    
+[2026-04-02 20:29:31] [SCANNING  ]      RESULT: EURUSD | BUY | Confidence: 77.3% | Base: 70.2%
+[2026-04-02 20:29:31] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:29:31] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:29:31] [SCANNING  ] !!     X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:29:31] [SCANNING  ] !!     Direction: BUY | Agreement: 57% of 11 active algos
+[2026-04-02 20:29:31] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:B(48%)
+[2026-04-02 20:29:31] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:29:31] [SCANNING  ] !!     Algos: MeanRev:+1.00 Ichimoku:-1.00 Trend:-0.80 VWAP:+0.70 VolRegime:+0.50 OFI:-0.30
+[2026-04-02 20:29:31] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:01:09] [SCANNING  ]      SCANNING: XAUUSD
-[2026-04-02 13:01:09] [SCANNING  ]    ==================================================
-[2026-04-02 13:01:11] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:01:11] [SCANNING  ]        XGB: B acc=54.3% B:63.7% S:25.0%
-[2026-04-02 13:01:11] [SCANNING  ]        LGB: B acc=53.6% B:48.1% S:42.6%
-[2026-04-02 13:01:11] [SCANNING  ]        RF: B acc=44.4% B:40.6% S:35.3%
-[2026-04-02 13:01:11] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:01:11] [SCANNING  ]        BRAIN: UP conf=52.6% score=+0.130
-[2026-04-02 13:01:11] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:01:11] [SCANNING  ]        TCN: SELL score=-0.018
-[2026-04-02 13:01:11] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:01:12] [SCANNING  ]        TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:01:12] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:01:12] [SCANNING  ]        ALGOS: VWAP:+0.70 Trend:-0.40 Ichimoku:+0.40
-[2026-04-02 13:01:12] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:01:12] [SCANNING  ]        MC: BUY_TP=77% SELL_TP=90% score=-0.326
-[2026-04-02 13:01:12] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:01:12] [SCANNING  ]        NEWS: BEARISH score=-0.438
-[2026-04-02 13:01:12] [SCANNING  ]    
+[2026-04-02 20:29:31] [SCANNING  ]      SCANNING: USDJPY
+[2026-04-02 20:29:31] [SCANNING  ]    ==================================================
+[2026-04-02 20:29:32] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:29:32] [SCANNING  ]        XGB: S acc=56.6% B:29.5% S:56.8%
+[2026-04-02 20:29:32] [SCANNING  ]        LGB: S acc=56.5% B:21.7% S:66.4%
+[2026-04-02 20:29:32] [SCANNING  ]        RF: S acc=46.4% B:31.5% S:43.8%
+[2026-04-02 20:29:32] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:29:32] [SCANNING  ]        BRAIN: DOWN conf=42.1% score=-0.228
+[2026-04-02 20:29:32] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:29:32] [SCANNING  ]        TCN: SELL score=-0.057
+[2026-04-02 20:29:32] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:29:33] [SCANNING  ]        TF: M5:UP H1:-- H4:UP D1:UP
+[2026-04-02 20:29:33] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:29:33] [SCANNING  ]        ALGOS: Ichimoku:+1.00 S/R:-0.90 Trend:+0.80 MeanRev:-0.75 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30
+[2026-04-02 20:29:33] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:29:33] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
+[2026-04-02 20:29:33] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:29:33] [SCANNING  ]        NEWS: BEARISH score=-0.398
+[2026-04-02 20:29:33] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:12] [SCANNING  ]      RESULT: XAUUSD | SELL | Confidence: 61.3% | Base: 56.5%
-[2026-04-02 13:01:12] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:12] [SCANNING  ] >>   SAFETY: ALL PASSED
-[2026-04-02 13:01:12] [SCANNING  ]    
+[2026-04-02 20:29:33] [SCANNING  ]      RESULT: USDJPY | BUY | Confidence: 69.0% | Base: 70.7%
+[2026-04-02 20:29:33] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:29:33] [SCANNING  ] >>   SAFETY: ALL PASSED
+[2026-04-02 20:29:33] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:01:12] [SCANNING  ]      SCANNING: XAGUSD
-[2026-04-02 13:01:12] [SCANNING  ]    ==================================================
-[2026-04-02 13:01:14] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:01:14] [SCANNING  ]        XGB: B acc=53.2% B:78.2% S:14.2%
-[2026-04-02 13:01:14] [SCANNING  ]        LGB: B acc=53.5% B:85.2% S:8.7%
-[2026-04-02 13:01:14] [SCANNING  ]        RF: B acc=49.4% B:41.6% S:35.6%
-[2026-04-02 13:01:14] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:01:14] [SCANNING  ]        BRAIN: UP conf=58.5% score=+0.349
-[2026-04-02 13:01:14] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:01:14] [SCANNING  ]        TCN: BUY score=+0.005
-[2026-04-02 13:01:14] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:01:15] [SCANNING  ]        TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:01:15] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:01:15] [SCANNING  ]        ALGOS: Ichimoku:-1.00 VWAP:+0.70 Trend:-0.40
-[2026-04-02 13:01:15] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:01:15] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=2% score=+0.000
-[2026-04-02 13:01:15] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:01:15] [SCANNING  ]        NEWS: BULLISH score=+0.208
-[2026-04-02 13:01:15] [SCANNING  ]    
+[2026-04-02 20:29:33] [SCANNING  ]      SCANNING: XAUUSD
+[2026-04-02 20:29:33] [SCANNING  ]    ==================================================
+[2026-04-02 20:29:35] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:29:35] [SCANNING  ]        XGB: B acc=54.3% B:65.6% S:14.4%
+[2026-04-02 20:29:35] [SCANNING  ]        LGB: B acc=53.6% B:68.1% S:10.0%
+[2026-04-02 20:29:35] [SCANNING  ]        RF: B acc=44.4% B:36.1% S:31.4%
+[2026-04-02 20:29:35] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:29:35] [SCANNING  ]        BRAIN: UP conf=52.9% score=+0.125
+[2026-04-02 20:29:35] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:29:35] [SCANNING  ]        TCN: BUY score=+0.030
+[2026-04-02 20:29:35] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:29:36] [SCANNING  ]        TF: M5:DN H1:-- H4:-- D1:--
+[2026-04-02 20:29:36] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:29:36] [SCANNING  ]        ALGOS: Ichimoku:-1.00 VWAP:+0.70 Trend:-0.40
+[2026-04-02 20:29:36] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:29:36] [SCANNING  ]        MC: BUY_TP=85% SELL_TP=80% score=+0.154
+[2026-04-02 20:29:36] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:29:36] [SCANNING  ]        NEWS: BEARISH score=-0.187
+[2026-04-02 20:29:36] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:15] [SCANNING  ]      RESULT: XAGUSD | SELL | Confidence: 61.1% | Base: 63.2%
-[2026-04-02 13:01:15] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:01:15] [SCANNING  ] >>   SAFETY: ALL PASSED
-[2026-04-02 13:01:15] [SCANNING  ] ## 
+[2026-04-02 20:29:36] [SCANNING  ]      RESULT: XAUUSD | SELL | Confidence: 66.0% | Base: 66.1%
+[2026-04-02 20:29:36] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:29:36] [SCANNING  ] >>   SAFETY: ALL PASSED
+[2026-04-02 20:29:36] [SCANNING  ]    
+==================================================
+[2026-04-02 20:29:36] [SCANNING  ]      SCANNING: XAGUSD
+[2026-04-02 20:29:36] [SCANNING  ]    ==================================================
+[2026-04-02 20:29:37] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:29:37] [SCANNING  ]        XGB: S acc=53.2% B:34.2% S:45.8%
+[2026-04-02 20:29:37] [SCANNING  ]        LGB: S acc=53.5% B:39.9% S:42.1%
+[2026-04-02 20:29:37] [SCANNING  ]        RF: B acc=49.4% B:34.4% S:33.7%
+[2026-04-02 20:29:37] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:29:37] [SCANNING  ]        BRAIN: UP conf=56.3% score=+0.270
+[2026-04-02 20:29:37] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:29:37] [SCANNING  ]        TCN: BUY score=+0.017
+[2026-04-02 20:29:37] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:29:38] [SCANNING  ]        TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:29:38] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:29:38] [SCANNING  ]        ALGOS: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:29:38] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:29:38] [SCANNING  ]        MC: BUY_TP=3% SELL_TP=1% score=+0.000
+[2026-04-02 20:29:38] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:29:38] [SCANNING  ]    
+- - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:29:38] [SCANNING  ]      RESULT: XAGUSD | BUY | Confidence: 60.0% | Base: 57.3%
+[2026-04-02 20:29:38] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:29:38] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:29:38] [SCANNING  ] !!     X Conf 60.0% < 75%
+[2026-04-02 20:29:38] [SCANNING  ] !!     Direction: BUY | Agreement: 45% of 11 active algos
+[2026-04-02 20:29:38] [SCANNING  ] !!     ML: XGB:S(53%) LGB:S(53%) RF:B(49%)
+[2026-04-02 20:29:38] [SCANNING  ] !!     TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:29:38] [SCANNING  ] !!     Algos: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:29:38] [SCANNING  ] ## 
 ##################################################
-[2026-04-02 13:01:15] [SCANNING  ] ##   RANKING
-[2026-04-02 13:01:15] [SCANNING  ] ## ##################################################
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##   1. XAUUSD   SELL  conf=61.3% [>>> TRADE <<<]
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##      ML:    -XGB=BUY(54%) | -LGB=BUY(54%) | -RF=BUY(44%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      TF:    +M5=DN | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:01:15] [SCANNING  ] ##      Algos: -VWAP=BUY(70%) | +Trend=SELL(40%) | -Ichimoku=BUY(40%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      Learned: TF_H4:1.2 | TF_H1:1.2 | Trend:0.5 | VWAP:0.5 | VolRegime:0.5
-[2026-04-02 13:01:15] [SCANNING  ] ##      Score: -0.0932 | Agreement: 54% of 11 | Conf: 61.3%
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##   2. XAGUSD   SELL  conf=61.1% [>>> TRADE <<<]
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##      ML:    -XGB=BUY(53%) | -LGB=BUY(53%) | -RF=BUY(49%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      TF:    +M5=DN | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:01:15] [SCANNING  ] ##      Algos: +Ichimoku=SELL(100%) | -VWAP=BUY(70%) | +Trend=SELL(40%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      Learned: ML_XGB:1.7 | ML_LGB:1.7 | ML_RF:1.1 | MeanRev:0.5 | Trend:0.5 | VolRegime:0.5
-[2026-04-02 13:01:15] [SCANNING  ] ##      Score: -0.1913 | Agreement: 47% of 11 | Conf: 61.1%
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##   3. USDJPY   SELL  conf=45.0% [skip]
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##      ML:    +XGB=SELL(57%) | +LGB=SELL(57%) | +RF=SELL(46%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      TF:    -M5=UP | -H1=UP | -H4=UP | -D1=UP
-[2026-04-02 13:01:15] [SCANNING  ] ##      Algos: -Ichimoku=BUY(100%) | -Trend=BUY(80%) | +VWAP=SELL(70%) | +MeanRev=SELL(65%) | -OFI=BUY(30%) | -Momentum=BUY(25%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      Score: -0.0418 | Agreement: 45% of 11 | Conf: 45.0%
-[2026-04-02 13:01:15] [SCANNING  ] !!      X Conf 45.0% < 50%
-[2026-04-02 13:01:15] [SCANNING  ] !!      X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##   4. BTCUSD   BUY   conf=36.3% [skip]
-[2026-04-02 13:01:15] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:01:15] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | -LGB=SELL(55%) | -RF=SELL(49%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:01:15] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | -MeanRev=SELL(40%) | +OFI=BUY(30%) | +Momentum=BUY(25%)
-[2026-04-02 13:01:15] [SCANNING  ] ##      Learned: TF_H4:1.0 | TF_M5:0.5 | VWAP:0.5 | TF_D1:-0.5
-[2026-04-02 13:01:15] [SCANNING  ] ##      Score: +0.0111 | Agreement: 47% of 13 | Conf: 36.3%
-[2026-04-02 13:01:15] [SCANNING  ] !!      X Conf 36.3% < 60%
-[2026-04-02 13:01:15] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:01:16] [SCANNING  ] ## Best signal: XAUUSD conf=61.3%
-[2026-04-02 13:01:16] [SCANNING  ] $$   Autopilot ON — executing XAUUSD...
-[2026-04-02 13:01:16] [SCANNING  ] >>   M1 Timing: ENTER_NOW (score=+0.550)
-[2026-04-02 13:01:16] [SCANNING  ] >>     micro_momentum=AGREE | volume_spike=LOW (0.2x) | micro_sr=NEAR_SUPPORT (0.000%) | candle_pattern=THREE_CROWS | micro_rsi=NEUTRAL (45) | tick_accel=ACCELERATING_DOWN | spread=TIGHT (0.002%) | ema_cross=BELOW (bearish) | engulfing=NONE | streak=3 bars — STRONG | bb_squeeze=NORMAL (0.117%) | micro_vwap=BELOW_VWAP (-0.101%)
-[2026-04-02 13:01:16] [SCANNING  ] $$ ==================================================
-[2026-04-02 13:01:16] [SCANNING  ] $$   OPEN: SELL XAUUSD | Conf: 61.3%
-[2026-04-02 13:01:16] [SCANNING  ] $$   Volume: 0.87 | Balance: EUR 1000.65 (21.7% of XAUUSD) | Coeff: 2.0
-[2026-04-02 13:01:16] [SCANNING  ] $$   Entry: 4619.28000
-[2026-04-02 13:01:16] [SCANNING  ] $$   TP: 4619.16498 (+EUR 10.01 = 1% balance)
-[2026-04-02 13:01:16] [SCANNING  ] $$   SL: 4619.85509 (-EUR 50.03 = 5% balance)
-[2026-04-02 13:01:16] [SCANNING  ] $$   Trail: activates at +1%, trails 0.5%
-[2026-04-02 13:01:16] [SCANNING  ] $$ ==================================================
-[2026-04-02 13:01:50] [SCANNING  ] ++ OPENED #1571637416 SELL XAUUSD 0.87lot @ 4618.87000
-[2026-04-02 13:01:50] [SCANNING  ] ++   Trade opened: XAUUSD SELL 0.87lot
-[2026-04-02 13:01:50] [SCANNING  ] !!   DEBUG: signals=2 autopilot=True market_event=False
-[2026-04-02 13:02:50] [IDLE      ]    
---- CYCLE 2 | P&L: EUR -10.45 | Peak: EUR +0.00 | SL: -5% (EUR 50.03) | Open: 0 ---
-[2026-04-02 13:02:50] [IDLE      ]    Balance: EUR 990.20 | Equity: EUR 990.20 | Free: EUR 990.20
-[2026-04-02 13:02:51] [SCANNING  ]    [NEWS] 44 headlines | BULLISH (+0.5)
-[2026-04-02 13:02:51] [SCANNING  ]    
+[2026-04-02 20:29:38] [SCANNING  ] ##   RANKING
+[2026-04-02 20:29:38] [SCANNING  ] ## ##################################################
+[2026-04-02 20:29:38] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:38] [SCANNING  ] ##   1. EURUSD   BUY   conf=77.3% [skip]
+[2026-04-02 20:29:38] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:38] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | +LGB=BUY(55%) | +RF=BUY(48%)
+[2026-04-02 20:29:38] [SCANNING  ] ##      TF:    -M5=DN | .H1=-- | -H4=DN | -D1=DN
+[2026-04-02 20:29:38] [SCANNING  ] ##      Algos: +MeanRev=BUY(100%) | -Ichimoku=SELL(100%) | -Trend=SELL(80%) | +VWAP=BUY(70%) | +VolRegime=BUY(50%) | -OFI=SELL(30%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      Learned: MeanRev:1.6 | VolRegime:1.2 | Ichimoku:0.5 | Momentum:0.5 | TF_H1:0.5
+[2026-04-02 20:29:39] [SCANNING  ] ##      Score: +0.1560 | Agreement: 57% of 11 | Conf: 77.3%
+[2026-04-02 20:29:39] [SCANNING  ] !!      X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##   2. USDJPY   BUY   conf=69.0% [>>> TRADE <<<]
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##      ML:    -XGB=SELL(57%) | -LGB=SELL(57%) | -RF=SELL(46%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      TF:    +M5=UP | .H1=-- | +H4=UP | +D1=UP
+[2026-04-02 20:29:39] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | -S/R=SELL(90%) | +Trend=BUY(80%) | -MeanRev=SELL(75%) | -VWAP=SELL(70%) | -VolRegime=SELL(50%) | +OFI=BUY(30%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      Learned: TF_H4:1.4 | TF_D1:1.4 | TF_M5:1.1 | MeanRev:0.5 | Momentum:0.5 | VWAP:0.5
+[2026-04-02 20:29:39] [SCANNING  ] ##      Score: +0.1777 | Agreement: 58% of 11 | Conf: 69.0%
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##   3. XAUUSD   SELL  conf=66.0% [>>> TRADE <<<]
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##      ML:    -XGB=BUY(54%) | -LGB=BUY(54%) | -RF=BUY(44%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      TF:    +M5=DN | .H1=-- | .H4=-- | .D1=--
+[2026-04-02 20:29:39] [SCANNING  ] ##      Algos: +Ichimoku=SELL(100%) | -VWAP=BUY(70%) | +Trend=SELL(40%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      Learned: TF_H4:1.0 | VolRegime:0.5
+[2026-04-02 20:29:39] [SCANNING  ] ##      Score: -0.1306 | Agreement: 57% of 7 | Conf: 66.0%
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##   4. XAGUSD   BUY   conf=60.0% [skip]
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##      ML:    -XGB=SELL(53%) | -LGB=SELL(53%) | +RF=BUY(49%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      TF:    +M5=UP | +H1=UP | -H4=DN | -D1=DN
+[2026-04-02 20:29:39] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | +Trend=BUY(80%) | +VWAP=BUY(70%) | -Momentum=SELL(25%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      Learned: ML_LGB:1.5 | ML_XGB:1.4 | ML_RF:1.3 | MeanRev:0.5 | TF_D1:0.5 | Divergence:-0.5
+[2026-04-02 20:29:39] [SCANNING  ] ##      Score: +0.1280 | Agreement: 45% of 11 | Conf: 60.0%
+[2026-04-02 20:29:39] [SCANNING  ] !!      X Conf 60.0% < 75%
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##   5. BTCUSD   SELL  conf=40.0% [skip]
+[2026-04-02 20:29:39] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:29:39] [SCANNING  ] ##      ML:    -XGB=BUY(55%) | -LGB=BUY(55%) | -RF=BUY(49%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      TF:    +M5=DN | .H1=-- | +H4=DN | +D1=DN
+[2026-04-02 20:29:39] [SCANNING  ] ##      Algos: -MeanRev=BUY(75%) | +Ichimoku=SELL(70%) | -VWAP=BUY(70%) | -VolRegime=BUY(50%) | +Trend=SELL(40%) | +Momentum=SELL(25%)
+[2026-04-02 20:29:39] [SCANNING  ] ##      Learned: ML_RF:1.1 | TF_D1:-0.5
+[2026-04-02 20:29:39] [SCANNING  ] ##      Score: -0.0456 | Agreement: 43% of 12 | Conf: 40.0%
+[2026-04-02 20:29:39] [SCANNING  ] !!      X Conf 40.0% < 60%
+[2026-04-02 20:29:39] [SCANNING  ] ##   2 signal(s) passed safety
+[2026-04-02 20:29:39] [SCANNING  ] $$   Autopilot — checking USDJPY BUY conf=69.0%...
+[2026-04-02 20:29:39] [SCANNING  ] >>   M1 Timing: OK_TO_ENTER (score=+0.200)
+[2026-04-02 20:29:39] [SCANNING  ] >>     micro_momentum=OPPOSE | volume_spike=LOW (0.9x) | micro_sr=NEAR_SUPPORT (0.015%) | candle_pattern=MIXED | micro_rsi=NEUTRAL (53) | tick_accel=ACCELERATING_UP | spread=TIGHT (0.001%) | ema_cross=ABOVE (bullish) | engulfing=NONE | wick_reject=UPPER_WICK — sellers active | streak=1 bars | bb_squeeze=SQUEEZE (0.011%) — breakout imminent | micro_vwap=ABOVE_VWAP (+0.003%) | micro_macd=BEARISH (-0.0007) — wrong side | micro_stoch=NEUTRAL (33) | price_velocity=NORMAL (0.6x) | delta_volume=BALANCED (+0.18) | pivot=ABOVE_PIVOT -> R1 (+0.019%)
+[2026-04-02 20:29:39] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:29:39] [SCANNING  ] $$   OPEN: BUY USDJPY | Conf: 69.0%
+[2026-04-02 20:29:39] [SCANNING  ] $$   Volume: 0.01 | Balance: EUR 744.34 (0.0% of USDJPY) | Coeff: 1.0
+[2026-04-02 20:29:39] [SCANNING  ] $$   Entry: 159.65200
+[2026-04-02 20:29:39] [SCANNING  ] $$   TP: 160.84035 (+EUR 7.44 = 1% balance)
+[2026-04-02 20:29:39] [SCANNING  ] $$   SL: 147.76846 (-EUR 74.43 = 10% balance)
+[2026-04-02 20:29:39] [SCANNING  ] $$   Trail: activates at +1%, trails 0.5%
+[2026-04-02 20:29:39] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:29:49] [SCANNING  ] ++ OPENED #1572602342 BUY USDJPY 0.01lot @ 159.65100
+[2026-04-02 20:29:49] [SCANNING  ] ++   Trade opened: USDJPY BUY 0.01lot
+[2026-04-02 20:29:49] [SCANNING  ] $$   Autopilot — checking XAUUSD SELL conf=66.0%...
+[2026-04-02 20:29:49] [SCANNING  ] >>   M1 Timing: DO_NOT_ENTER (score=-0.250)
+[2026-04-02 20:29:49] [SCANNING  ] >>     micro_momentum=OPPOSE | volume_spike=LOW (0.9x) | micro_sr=MID_RANGE | candle_pattern=MIXED | micro_rsi=NEUTRAL (30) | tick_accel=STEADY | spread=TIGHT (0.002%) | ema_cross=BELOW (bearish) | engulfing=NONE | streak=0 — against us | bb_squeeze=NORMAL (0.082%) | micro_vwap=BELOW_VWAP (-0.041%) | micro_macd=BULLISH (0.1520) — wrong side | micro_stoch=NEUTRAL (65) | price_velocity=SLOWING (0.1x) | delta_volume=BUY_DOMINANT (+9678249776342892.00) — against | pivot=BELOW_PIVOT -> S1 (-0.003%)
+[2026-04-02 20:29:49] [SCANNING  ] ..   M1 says DO NOT ENTER — waiting for better timing
+[2026-04-02 20:29:49] [SCANNING  ] ..   XAUUSD not opened — check logs above
+[2026-04-02 20:30:49] [IDLE      ]    [MONITOR] 1 pos | EUR -0.03 | USDJPY:-0.03(-0.00%)
+[2026-04-02 20:30:49] [IDLE      ]    
+--- CYCLE 2 | P&L: EUR -0.04 | Peak: EUR +0.00 | SL: -10% (EUR 74.43) | Open: 1 ---
+[2026-04-02 20:30:49] [IDLE      ]    Balance: EUR 744.30 | Equity: EUR 744.27 | Free: EUR 742.27
+[2026-04-02 20:30:50] [SCANNING  ]    [NEWS] 41 headlines | BEARISH (-47.5)
+[2026-04-02 20:30:50] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:02:51] [SCANNING  ]      SCANNING: BTCUSD
-[2026-04-02 13:02:51] [SCANNING  ]    ==================================================
-[2026-04-02 13:02:53] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:02:53] [SCANNING  ]        XGB: B acc=54.6% B:46.4% S:39.6%
-[2026-04-02 13:02:53] [SCANNING  ]        LGB: S acc=54.6% B:40.9% S:46.4%
-[2026-04-02 13:02:53] [SCANNING  ]        RF: S acc=48.6% B:29.8% S:39.9%
-[2026-04-02 13:02:53] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:02:53] [SCANNING  ]        BRAIN: FLAT conf=34.1% score=-0.020
-[2026-04-02 13:02:53] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:02:53] [SCANNING  ]        TCN: SELL score=-0.014
-[2026-04-02 13:02:53] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:02:54] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:02:54] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:02:54] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:02:54] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:02:54] [SCANNING  ]        MC: BUY_TP=36% SELL_TP=53% score=-0.624
-[2026-04-02 13:02:54] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:02:54] [SCANNING  ]      --- BTC Algos ---
-[2026-04-02 13:02:54] [SCANNING  ]        STRAT: best=vwap_fade conf=53.4% score=+0.267
-[2026-04-02 13:02:54] [SCANNING  ]    
+[2026-04-02 20:30:50] [SCANNING  ]      SCANNING: BTCUSD
+[2026-04-02 20:30:50] [SCANNING  ]    ==================================================
+[2026-04-02 20:30:51] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:30:51] [SCANNING  ]        XGB: B acc=54.6% B:47.0% S:32.9%
+[2026-04-02 20:30:51] [SCANNING  ]        LGB: B acc=54.6% B:46.9% S:32.8%
+[2026-04-02 20:30:51] [SCANNING  ]        RF: B acc=48.6% B:36.6% S:33.6%
+[2026-04-02 20:30:51] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:30:51] [SCANNING  ]        BRAIN: FLAT conf=37.1% score=-0.015
+[2026-04-02 20:30:51] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:30:51] [SCANNING  ]        TCN: BUY score=+0.001
+[2026-04-02 20:30:51] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:30:52] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:30:52] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:30:52] [SCANNING  ]        ALGOS: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:30:52] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:30:52] [SCANNING  ]        MC: BUY_TP=60% SELL_TP=54% score=+0.426
+[2026-04-02 20:30:52] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:30:52] [SCANNING  ]      --- BTC Algos ---
+[2026-04-02 20:30:52] [SCANNING  ]        NEWS: BEARISH score=-0.110
+[2026-04-02 20:30:52] [SCANNING  ]        STRAT: best=trend_follow conf=50.8% score=-0.254
+[2026-04-02 20:30:52] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:02:54] [SCANNING  ]      RESULT: BTCUSD | BUY | Confidence: 42.9% | Base: 42.6%
-[2026-04-02 13:02:54] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:02:54] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:02:54] [SCANNING  ] !!     X Conf 42.9% < 60%
-[2026-04-02 13:02:54] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:02:54] [SCANNING  ] !!     Direction: BUY | Agreement: 52% of 12 active algos
-[2026-04-02 13:02:54] [SCANNING  ] !!     ML: XGB:B(55%) LGB:S(55%) RF:S(49%)
-[2026-04-02 13:02:54] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:02:54] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:02:54] [SCANNING  ]    
+[2026-04-02 20:30:52] [SCANNING  ]      RESULT: BTCUSD | SELL | Confidence: 40.9% | Base: 39.6%
+[2026-04-02 20:30:52] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:30:52] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:30:52] [SCANNING  ] !!     X Conf 40.9% < 60%
+[2026-04-02 20:30:52] [SCANNING  ] !!     Direction: SELL | Agreement: 43% of 12 active algos
+[2026-04-02 20:30:52] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:B(49%)
+[2026-04-02 20:30:52] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:30:52] [SCANNING  ] !!     Algos: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:30:52] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:02:54] [SCANNING  ]      SCANNING: USDJPY
-[2026-04-02 13:02:54] [SCANNING  ]    ==================================================
-[2026-04-02 13:02:56] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:02:56] [SCANNING  ]        XGB: S acc=56.6% B:30.2% S:55.3%
-[2026-04-02 13:02:56] [SCANNING  ]        LGB: S acc=56.5% B:27.4% S:61.2%
-[2026-04-02 13:02:56] [SCANNING  ]        RF: S acc=46.4% B:35.3% S:36.8%
-[2026-04-02 13:02:56] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:02:56] [SCANNING  ]        BRAIN: DOWN conf=42.0% score=-0.229
-[2026-04-02 13:02:56] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:02:56] [SCANNING  ]        TCN: SELL score=-0.182
-[2026-04-02 13:02:56] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:02:57] [SCANNING  ]        TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:02:57] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:02:57] [SCANNING  ]        ALGOS: Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 MeanRev:-0.65 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:02:57] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:02:57] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
-[2026-04-02 13:02:57] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:02:57] [SCANNING  ]        NEWS: BEARISH score=-0.219
-[2026-04-02 13:02:57] [SCANNING  ]    
+[2026-04-02 20:30:52] [SCANNING  ]      SCANNING: EURUSD
+[2026-04-02 20:30:52] [SCANNING  ]    ==================================================
+[2026-04-02 20:30:54] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:30:54] [SCANNING  ]        XGB: B acc=54.9% B:66.7% S:19.5%
+[2026-04-02 20:30:54] [SCANNING  ]        LGB: B acc=55.0% B:72.3% S:15.4%
+[2026-04-02 20:30:54] [SCANNING  ]        RF: B acc=48.4% B:37.4% S:36.6%
+[2026-04-02 20:30:54] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:30:54] [SCANNING  ]        BRAIN: UP conf=47.0% score=+0.195
+[2026-04-02 20:30:54] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:30:54] [SCANNING  ]        TCN: BUY score=+0.015
+[2026-04-02 20:30:54] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:30:55] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:30:55] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:30:55] [SCANNING  ]        ALGOS: Ichimoku:-1.00 MeanRev:+0.75 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 OFI:-0.30
+[2026-04-02 20:30:55] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:30:55] [SCANNING  ]        MC: BUY_TP=64% SELL_TP=50% score=+0.560
+[2026-04-02 20:30:55] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:30:55] [SCANNING  ]        NEWS: BEARISH score=-0.207
+[2026-04-02 20:30:55] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:02:57] [SCANNING  ]      RESULT: USDJPY | SELL | Confidence: 45.3% | Base: 40.4%
-[2026-04-02 13:02:57] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:02:57] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:02:57] [SCANNING  ] !!     X Conf 45.3% < 50%
-[2026-04-02 13:02:57] [SCANNING  ] !!     X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:02:57] [SCANNING  ] !!     Direction: SELL | Agreement: 45% of 11 active algos
-[2026-04-02 13:02:57] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:S(46%)
-[2026-04-02 13:02:57] [SCANNING  ] !!     TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:02:57] [SCANNING  ] !!     Algos: Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 MeanRev:-0.65 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:02:57] [SCANNING  ]    
+[2026-04-02 20:30:55] [SCANNING  ]      RESULT: EURUSD | BUY | Confidence: 72.6% | Base: 65.4%
+[2026-04-02 20:30:55] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:30:55] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:30:55] [SCANNING  ] !!     X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:30:55] [SCANNING  ] !!     Direction: BUY | Agreement: 58% of 11 active algos
+[2026-04-02 20:30:55] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:B(48%)
+[2026-04-02 20:30:55] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:30:55] [SCANNING  ] !!     Algos: Ichimoku:-1.00 MeanRev:+0.75 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 OFI:-0.30
+[2026-04-02 20:30:55] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:02:57] [SCANNING  ]      SCANNING: XAUUSD
-[2026-04-02 13:02:57] [SCANNING  ]    ==================================================
-[2026-04-02 13:02:58] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:02:58] [SCANNING  ]        XGB: B acc=54.3% B:61.6% S:24.4%
-[2026-04-02 13:02:58] [SCANNING  ]        LGB: B acc=53.6% B:45.0% S:44.0%
-[2026-04-02 13:02:59] [SCANNING  ]        RF: B acc=44.4% B:38.7% S:36.7%
-[2026-04-02 13:02:59] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:02:59] [SCANNING  ]        BRAIN: UP conf=52.7% score=+0.130
-[2026-04-02 13:02:59] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:02:59] [SCANNING  ]        TCN: SELL score=-0.018
-[2026-04-02 13:02:59] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:03:00] [SCANNING  ]        TF: M5:-- H1:DN H4:DN D1:DN
-[2026-04-02 13:03:00] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:03:00] [SCANNING  ]        ALGOS: VWAP:+0.70 Ichimoku:+0.40 Momentum:+0.25
-[2026-04-02 13:03:00] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:03:00] [SCANNING  ]        MC: BUY_TP=79% SELL_TP=88% score=-0.216
-[2026-04-02 13:03:00] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:03:00] [SCANNING  ]        NEWS: BEARISH score=-0.421
-[2026-04-02 13:03:00] [SCANNING  ]    
+[2026-04-02 20:30:55] [SCANNING  ]      SCANNING: USDJPY
+[2026-04-02 20:30:55] [SCANNING  ]    ==================================================
+[2026-04-02 20:30:56] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:30:56] [SCANNING  ]        XGB: S acc=56.6% B:28.4% S:56.8%
+[2026-04-02 20:30:56] [SCANNING  ]        LGB: S acc=56.5% B:23.7% S:60.8%
+[2026-04-02 20:30:56] [SCANNING  ]        RF: S acc=46.4% B:31.7% S:41.4%
+[2026-04-02 20:30:56] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:30:56] [SCANNING  ]        BRAIN: DOWN conf=42.4% score=-0.243
+[2026-04-02 20:30:56] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:30:56] [SCANNING  ]        TCN: SELL score=-0.053
+[2026-04-02 20:30:56] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:30:57] [SCANNING  ]        TF: M5:UP H1:-- H4:UP D1:UP
+[2026-04-02 20:30:57] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:30:57] [SCANNING  ]        ALGOS: Ichimoku:+1.00 S/R:-0.90 Trend:+0.80 MeanRev:-0.75 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30
+[2026-04-02 20:30:57] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:30:57] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
+[2026-04-02 20:30:57] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:30:57] [SCANNING  ]        NEWS: BEARISH score=-0.376
+[2026-04-02 20:30:57] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:03:00] [SCANNING  ]      RESULT: XAUUSD | SELL | Confidence: 35.2% | Base: 31.5%
-[2026-04-02 13:03:00] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:03:00] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:03:00] [SCANNING  ] !!     X Conf 35.2% < 60%
-[2026-04-02 13:03:00] [SCANNING  ] !!     Direction: SELL | Agreement: 42% of 10 active algos
-[2026-04-02 13:03:00] [SCANNING  ] !!     ML: XGB:B(54%) LGB:B(54%) RF:B(44%)
-[2026-04-02 13:03:00] [SCANNING  ] !!     TF: M5:-- H1:DN H4:DN D1:DN
-[2026-04-02 13:03:00] [SCANNING  ] !!     Algos: VWAP:+0.70 Ichimoku:+0.40 Momentum:+0.25
-[2026-04-02 13:03:00] [SCANNING  ]    
+[2026-04-02 20:30:57] [SCANNING  ]      RESULT: USDJPY | BUY | Confidence: 68.7% | Base: 70.5%
+[2026-04-02 20:30:57] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:30:57] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:30:57] [SCANNING  ] !!     X Already have open position on USDJPY
+[2026-04-02 20:30:57] [SCANNING  ] !!     Direction: BUY | Agreement: 58% of 11 active algos
+[2026-04-02 20:30:57] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:S(46%)
+[2026-04-02 20:30:57] [SCANNING  ] !!     TF: M5:UP H1:-- H4:UP D1:UP
+[2026-04-02 20:30:57] [SCANNING  ] !!     Algos: Ichimoku:+1.00 S/R:-0.90 Trend:+0.80 MeanRev:-0.75 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30
+[2026-04-02 20:30:58] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:03:00] [SCANNING  ]      SCANNING: XAGUSD
-[2026-04-02 13:03:00] [SCANNING  ]    ==================================================
-[2026-04-02 13:03:02] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:03:02] [SCANNING  ]        XGB: B acc=53.2% B:74.4% S:13.1%
-[2026-04-02 13:03:02] [SCANNING  ]        LGB: B acc=53.5% B:77.1% S:13.6%
-[2026-04-02 13:03:02] [SCANNING  ]        RF: S acc=49.4% B:36.9% S:38.4%
-[2026-04-02 13:03:02] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:03:02] [SCANNING  ]        BRAIN: UP conf=58.7% score=+0.358
-[2026-04-02 13:03:02] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:03:02] [SCANNING  ]        TCN: BUY score=+0.005
-[2026-04-02 13:03:02] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:03:03] [SCANNING  ]        TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:03:03] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:03:03] [SCANNING  ]        ALGOS: VWAP:+0.70 Trend:-0.40 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:03:03] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:03:03] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=1% score=+0.000
-[2026-04-02 13:03:03] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:03:03] [SCANNING  ]        NEWS: BULLISH score=+0.208
-[2026-04-02 13:03:03] [SCANNING  ]    
+[2026-04-02 20:30:58] [SCANNING  ]      SCANNING: XAUUSD
+[2026-04-02 20:30:58] [SCANNING  ]    ==================================================
+[2026-04-02 20:30:59] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:30:59] [SCANNING  ]        XGB: B acc=54.3% B:50.7% S:23.0%
+[2026-04-02 20:30:59] [SCANNING  ]        LGB: B acc=53.6% B:49.4% S:27.4%
+[2026-04-02 20:30:59] [SCANNING  ]        RF: B acc=44.4% B:35.7% S:34.5%
+[2026-04-02 20:30:59] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:30:59] [SCANNING  ]        BRAIN: UP conf=52.8% score=+0.123
+[2026-04-02 20:30:59] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:30:59] [SCANNING  ]        TCN: BUY score=+0.041
+[2026-04-02 20:30:59] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:31:00] [SCANNING  ]        TF: M5:-- H1:-- H4:-- D1:--
+[2026-04-02 20:31:00] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:31:00] [SCANNING  ]        ALGOS: VWAP:+0.70 Trend:+0.40 Ichimoku:+0.10
+[2026-04-02 20:31:00] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:31:00] [SCANNING  ]        MC: BUY_TP=86% SELL_TP=78% score=+0.234
+[2026-04-02 20:31:00] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:31:00] [SCANNING  ]        NEWS: BEARISH score=-0.225
+[2026-04-02 20:31:00] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:03:03] [SCANNING  ]      RESULT: XAGUSD | SELL | Confidence: 44.2% | Base: 46.3%
-[2026-04-02 13:03:03] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:03:03] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:03:03] [SCANNING  ] !!     X Conf 44.2% < 60%
-[2026-04-02 13:03:03] [SCANNING  ] !!     Direction: SELL | Agreement: 45% of 12 active algos
-[2026-04-02 13:03:03] [SCANNING  ] !!     ML: XGB:B(53%) LGB:B(53%) RF:S(49%)
-[2026-04-02 13:03:03] [SCANNING  ] !!     TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:03:03] [SCANNING  ] !!     Algos: VWAP:+0.70 Trend:-0.40 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:03:03] [SCANNING  ] ## 
+[2026-04-02 20:31:00] [SCANNING  ]      RESULT: XAUUSD | BUY | Confidence: 71.6% | Base: 68.4%
+[2026-04-02 20:31:00] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:31:00] [SCANNING  ] >>   SAFETY: ALL PASSED
+[2026-04-02 20:31:00] [SCANNING  ]    
+==================================================
+[2026-04-02 20:31:00] [SCANNING  ]      SCANNING: XAGUSD
+[2026-04-02 20:31:00] [SCANNING  ]    ==================================================
+[2026-04-02 20:31:02] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:31:02] [SCANNING  ]        XGB: S acc=53.2% B:24.5% S:56.4%
+[2026-04-02 20:31:02] [SCANNING  ]        LGB: S acc=53.5% B:32.9% S:47.7%
+[2026-04-02 20:31:02] [SCANNING  ]        RF: S acc=49.4% B:31.5% S:34.3%
+[2026-04-02 20:31:02] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:31:02] [SCANNING  ]        BRAIN: UP conf=57.4% score=+0.306
+[2026-04-02 20:31:02] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:31:02] [SCANNING  ]        TCN: BUY score=+0.017
+[2026-04-02 20:31:02] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:31:03] [SCANNING  ]        TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:31:03] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:31:03] [SCANNING  ]        ALGOS: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:31:03] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:31:03] [SCANNING  ]        MC: BUY_TP=3% SELL_TP=0% score=+0.000
+[2026-04-02 20:31:03] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:31:03] [SCANNING  ]        NEWS: BULLISH score=+0.115
+[2026-04-02 20:31:03] [SCANNING  ]    
+- - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:31:03] [SCANNING  ]      RESULT: XAGUSD | BUY | Confidence: 51.3% | Base: 47.7%
+[2026-04-02 20:31:03] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:31:03] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:31:03] [SCANNING  ] !!     X Conf 51.3% < 75%
+[2026-04-02 20:31:03] [SCANNING  ] !!     Direction: BUY | Agreement: 34% of 11 active algos
+[2026-04-02 20:31:03] [SCANNING  ] !!     ML: XGB:S(53%) LGB:S(53%) RF:S(49%)
+[2026-04-02 20:31:03] [SCANNING  ] !!     TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:31:03] [SCANNING  ] !!     Algos: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:31:03] [SCANNING  ] ## 
 ##################################################
-[2026-04-02 13:03:03] [SCANNING  ] ##   RANKING
-[2026-04-02 13:03:03] [SCANNING  ] ## ##################################################
-[2026-04-02 13:03:03] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:03] [SCANNING  ] ##   1. USDJPY   SELL  conf=45.3% [skip]
-[2026-04-02 13:03:03] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:03] [SCANNING  ] ##      ML:    +XGB=SELL(57%) | +LGB=SELL(57%) | +RF=SELL(46%)
-[2026-04-02 13:03:03] [SCANNING  ] ##      TF:    -M5=UP | -H1=UP | -H4=UP | -D1=UP
-[2026-04-02 13:03:03] [SCANNING  ] ##      Algos: -Ichimoku=BUY(100%) | -Trend=BUY(80%) | +VWAP=SELL(70%) | +MeanRev=SELL(65%) | -OFI=BUY(30%) | -Momentum=BUY(25%)
-[2026-04-02 13:03:03] [SCANNING  ] ##      Score: -0.0431 | Agreement: 45% of 11 | Conf: 45.3%
-[2026-04-02 13:03:03] [SCANNING  ] !!      X Conf 45.3% < 50%
-[2026-04-02 13:03:03] [SCANNING  ] !!      X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:03:03] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:03] [SCANNING  ] ##   2. XAGUSD   SELL  conf=44.2% [skip]
-[2026-04-02 13:03:03] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:03] [SCANNING  ] ##      ML:    -XGB=BUY(53%) | -LGB=BUY(53%) | +RF=SELL(49%)
-[2026-04-02 13:03:03] [SCANNING  ] ##      TF:    +M5=DN | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:03:03] [SCANNING  ] ##      Algos: -VWAP=BUY(70%) | +Trend=SELL(40%) | -Momentum=BUY(25%) | -Ichimoku=BUY(10%)
-[2026-04-02 13:03:03] [SCANNING  ] ##      Learned: ML_XGB:1.7 | ML_LGB:1.7 | ML_RF:1.2 | MeanRev:0.5 | Trend:0.5 | VolRegime:0.5
-[2026-04-02 13:03:03] [SCANNING  ] ##      Score: -0.0755 | Agreement: 45% of 12 | Conf: 44.2%
-[2026-04-02 13:03:03] [SCANNING  ] !!      X Conf 44.2% < 60%
-[2026-04-02 13:03:03] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:03] [SCANNING  ] ##   3. BTCUSD   BUY   conf=42.9% [skip]
-[2026-04-02 13:03:03] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:03] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | -LGB=SELL(55%) | -RF=SELL(49%)
-[2026-04-02 13:03:03] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:03:03] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | +OFI=BUY(30%) | +Momentum=BUY(25%)
-[2026-04-02 13:03:04] [SCANNING  ] ##      Learned: TF_H4:1.0 | ML_RF:1.0 | TF_M5:0.5 | VWAP:0.5 | TF_D1:-0.5
-[2026-04-02 13:03:04] [SCANNING  ] ##      Score: +0.0297 | Agreement: 52% of 12 | Conf: 42.9%
-[2026-04-02 13:03:04] [SCANNING  ] !!      X Conf 42.9% < 60%
-[2026-04-02 13:03:04] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:03:04] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:04] [SCANNING  ] ##   4. XAUUSD   SELL  conf=35.2% [skip]
-[2026-04-02 13:03:04] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:03:04] [SCANNING  ] ##      ML:    -XGB=BUY(54%) | -LGB=BUY(54%) | -RF=BUY(44%)
-[2026-04-02 13:03:04] [SCANNING  ] ##      TF:    .M5=-- | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:03:04] [SCANNING  ] ##      Algos: -VWAP=BUY(70%) | -Ichimoku=BUY(40%) | -Momentum=BUY(25%)
-[2026-04-02 13:03:04] [SCANNING  ] ##      Learned: TF_H4:1.2 | TF_H1:1.1 | Trend:0.5 | VWAP:0.5 | VolRegime:0.5
-[2026-04-02 13:03:04] [SCANNING  ] ##      Score: -0.0106 | Agreement: 42% of 10 | Conf: 35.2%
-[2026-04-02 13:03:04] [SCANNING  ] !!      X Conf 35.2% < 60%
-[2026-04-02 13:03:04] [WAITING   ] .. No signal. Next scan in 60s...
-[2026-04-02 13:04:04] [IDLE      ]    
---- CYCLE 3 | P&L: EUR -10.45 | Peak: EUR +0.00 | SL: -5% (EUR 50.03) | Open: 0 ---
-[2026-04-02 13:04:04] [IDLE      ]    Balance: EUR 990.20 | Equity: EUR 990.20 | Free: EUR 990.20
-[2026-04-02 13:04:04] [SCANNING  ]    [NEWS] 44 headlines | BULLISH (+0.5)
-[2026-04-02 13:04:04] [SCANNING  ]    
+[2026-04-02 20:31:03] [SCANNING  ] ##   RANKING
+[2026-04-02 20:31:03] [SCANNING  ] ## ##################################################
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##   1. EURUSD   BUY   conf=72.6% [skip]
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | +LGB=BUY(55%) | +RF=BUY(48%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      TF:    -M5=DN | .H1=-- | -H4=DN | -D1=DN
+[2026-04-02 20:31:03] [SCANNING  ] ##      Algos: -Ichimoku=SELL(100%) | +MeanRev=BUY(75%) | +VWAP=BUY(70%) | +VolRegime=BUY(50%) | -Trend=SELL(40%) | -OFI=SELL(30%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      Learned: MeanRev:1.6 | VolRegime:1.3 | Ichimoku:0.5 | Momentum:0.5 | TF_H1:0.5
+[2026-04-02 20:31:03] [SCANNING  ] ##      Score: +0.1234 | Agreement: 58% of 11 | Conf: 72.6%
+[2026-04-02 20:31:03] [SCANNING  ] !!      X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##   2. XAUUSD   BUY   conf=71.6% [>>> TRADE <<<]
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##      ML:    +XGB=BUY(54%) | +LGB=BUY(54%) | +RF=BUY(44%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      TF:    .M5=-- | .H1=-- | .H4=-- | .D1=--
+[2026-04-02 20:31:03] [SCANNING  ] ##      Algos: +VWAP=BUY(70%) | +Trend=BUY(40%) | +Ichimoku=BUY(10%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      Learned: TF_H4:1.0 | VolRegime:0.5
+[2026-04-02 20:31:03] [SCANNING  ] ##      Score: +0.0502 | Agreement: 83% of 6 | Conf: 71.6%
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##   3. USDJPY   BUY   conf=68.7% [skip]
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##      ML:    -XGB=SELL(57%) | -LGB=SELL(57%) | -RF=SELL(46%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      TF:    +M5=UP | .H1=-- | +H4=UP | +D1=UP
+[2026-04-02 20:31:03] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | -S/R=SELL(90%) | +Trend=BUY(80%) | -MeanRev=SELL(75%) | -VWAP=SELL(70%) | -VolRegime=SELL(50%) | +OFI=BUY(30%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      Learned: TF_H4:1.4 | TF_D1:1.4 | TF_M5:1.0 | MeanRev:0.5 | Momentum:0.5 | VWAP:0.5
+[2026-04-02 20:31:03] [SCANNING  ] ##      Score: +0.1790 | Agreement: 58% of 11 | Conf: 68.7%
+[2026-04-02 20:31:03] [SCANNING  ] !!      X Already have open position on USDJPY
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##   4. XAGUSD   BUY   conf=51.3% [skip]
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##      ML:    -XGB=SELL(53%) | -LGB=SELL(53%) | -RF=SELL(49%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      TF:    +M5=UP | +H1=UP | -H4=DN | -D1=DN
+[2026-04-02 20:31:03] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | +Trend=BUY(80%) | +VWAP=BUY(70%) | -Momentum=SELL(25%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      Learned: ML_LGB:1.5 | ML_XGB:1.4 | ML_RF:1.3 | MeanRev:0.5 | TF_D1:0.5 | Divergence:-0.5
+[2026-04-02 20:31:03] [SCANNING  ] ##      Score: +0.1185 | Agreement: 34% of 11 | Conf: 51.3%
+[2026-04-02 20:31:03] [SCANNING  ] !!      X Conf 51.3% < 75%
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##   5. BTCUSD   SELL  conf=40.9% [skip]
+[2026-04-02 20:31:03] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:31:03] [SCANNING  ] ##      ML:    -XGB=BUY(55%) | -LGB=BUY(55%) | -RF=BUY(49%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      TF:    +M5=DN | .H1=-- | +H4=DN | +D1=DN
+[2026-04-02 20:31:03] [SCANNING  ] ##      Algos: -MeanRev=BUY(75%) | +Ichimoku=SELL(70%) | -VWAP=BUY(70%) | -VolRegime=BUY(50%) | +Trend=SELL(40%) | +Momentum=SELL(25%)
+[2026-04-02 20:31:03] [SCANNING  ] ##      Learned: ML_RF:1.1 | TF_D1:-0.5
+[2026-04-02 20:31:03] [SCANNING  ] ##      Score: -0.0487 | Agreement: 43% of 12 | Conf: 40.9%
+[2026-04-02 20:31:03] [SCANNING  ] !!      X Conf 40.9% < 60%
+[2026-04-02 20:31:03] [SCANNING  ] ##   1 signal(s) passed safety
+[2026-04-02 20:31:03] [SCANNING  ] $$   Autopilot — checking XAUUSD BUY conf=71.6%...
+[2026-04-02 20:31:03] [SCANNING  ] >>   M1 Timing: ENTER_NOW (score=+0.600)
+[2026-04-02 20:31:03] [SCANNING  ] >>     micro_momentum=AGREE | volume_spike=LOW (0.0x) | micro_sr=NEAR_RESISTANCE (-0.002%) | candle_pattern=THREE_SOLDIERS | micro_rsi=OVERBOUGHT (81) — bad for buy | tick_accel=ACCELERATING_UP | spread=TIGHT (0.001%) | ema_cross=ABOVE (bullish) | engulfing=NONE | streak=3 bars — STRONG | bb_squeeze=NORMAL (0.078%) | micro_vwap=ABOVE_VWAP (+0.073%) | micro_macd=FLAT (0.6435) | micro_stoch=OVERBOUGHT (99) — bad for buy | price_velocity=FAST_IN_DIR (11.7x) | delta_volume=BUY_DOMINANT (+10398390120467616.00) | pivot=ABOVE_PIVOT -> R1 (+0.068%)
+[2026-04-02 20:31:03] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:31:03] [SCANNING  ] $$   OPEN: BUY XAUUSD | Conf: 71.6%
+[2026-04-02 20:31:03] [SCANNING  ] $$   Volume: 0.16 | Balance: EUR 744.30 (0.2% of XAUUSD) | Coeff: 1.0
+[2026-04-02 20:31:03] [SCANNING  ] $$   Entry: 4657.23000
+[2026-04-02 20:31:03] [SCANNING  ] $$   TP: 4657.69519 (+EUR 7.44 = 1% balance)
+[2026-04-02 20:31:03] [SCANNING  ] $$   SL: 4652.57812 (-EUR 74.43 = 10% balance)
+[2026-04-02 20:31:03] [SCANNING  ] $$   Trail: activates at +1%, trails 0.5%
+[2026-04-02 20:31:03] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:31:04] [SCANNING  ] ++ OPENED #1572605256 BUY XAUUSD 0.16lot @ 4657.23000
+[2026-04-02 20:31:04] [SCANNING  ] ++   Trade opened: XAUUSD BUY 0.16lot
+[2026-04-02 20:32:04] [IDLE      ]    
+--- CYCLE 3 | P&L: EUR +3.00 | Peak: EUR +0.00 | SL: -10% (EUR 74.43) | Open: 0 ---
+[2026-04-02 20:32:04] [IDLE      ]    Balance: EUR 747.34 | Equity: EUR 747.34 | Free: EUR 747.34
+[2026-04-02 20:32:04] [SCANNING  ]    [NEWS] 41 headlines | BEARISH (-47.5)
+[2026-04-02 20:32:04] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:04:04] [SCANNING  ]      SCANNING: BTCUSD
-[2026-04-02 13:04:04] [SCANNING  ]    ==================================================
-[2026-04-02 13:04:06] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:04:06] [SCANNING  ]        XGB: B acc=54.6% B:46.7% S:40.3%
-[2026-04-02 13:04:06] [SCANNING  ]        LGB: S acc=54.6% B:40.7% S:46.9%
-[2026-04-02 13:04:06] [SCANNING  ]        RF: S acc=48.6% B:29.9% S:39.9%
-[2026-04-02 13:04:06] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:04:06] [SCANNING  ]        BRAIN: FLAT conf=34.1% score=-0.020
-[2026-04-02 13:04:06] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:04:06] [SCANNING  ]        TCN: SELL score=-0.014
-[2026-04-02 13:04:06] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:04:07] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:04:07] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:04:07] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:04:07] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:04:07] [SCANNING  ]        MC: BUY_TP=36% SELL_TP=50% score=-0.584
-[2026-04-02 13:04:07] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:04:07] [SCANNING  ]      --- BTC Algos ---
-[2026-04-02 13:04:07] [SCANNING  ]        STRAT: best=vwap_fade conf=54.1% score=+0.271
-[2026-04-02 13:04:07] [SCANNING  ]    
+[2026-04-02 20:32:04] [SCANNING  ]      SCANNING: BTCUSD
+[2026-04-02 20:32:04] [SCANNING  ]    ==================================================
+[2026-04-02 20:32:06] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:32:06] [SCANNING  ]        XGB: B acc=54.6% B:43.2% S:40.5%
+[2026-04-02 20:32:06] [SCANNING  ]        LGB: B acc=54.6% B:45.9% S:38.8%
+[2026-04-02 20:32:06] [SCANNING  ]        RF: B acc=48.6% B:36.8% S:33.8%
+[2026-04-02 20:32:06] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:32:06] [SCANNING  ]        BRAIN: FLAT conf=37.2% score=-0.013
+[2026-04-02 20:32:06] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:32:06] [SCANNING  ]        TCN: BUY score=+0.001
+[2026-04-02 20:32:06] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:32:07] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:32:07] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:32:07] [SCANNING  ]        ALGOS: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:32:07] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:32:07] [SCANNING  ]        MC: BUY_TP=62% SELL_TP=51% score=+0.520
+[2026-04-02 20:32:07] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:32:07] [SCANNING  ]      --- BTC Algos ---
+[2026-04-02 20:32:07] [SCANNING  ]        NEWS: BEARISH score=-0.106
+[2026-04-02 20:32:07] [SCANNING  ]        STRAT: best=trend_follow conf=52.3% score=-0.262
+[2026-04-02 20:32:07] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:07] [SCANNING  ]      RESULT: BTCUSD | BUY | Confidence: 43.0% | Base: 42.6%
-[2026-04-02 13:04:07] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:07] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:04:07] [SCANNING  ] !!     X Conf 43.0% < 60%
-[2026-04-02 13:04:07] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:04:07] [SCANNING  ] !!     Direction: BUY | Agreement: 52% of 12 active algos
-[2026-04-02 13:04:07] [SCANNING  ] !!     ML: XGB:B(55%) LGB:S(55%) RF:S(49%)
-[2026-04-02 13:04:07] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:04:07] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:04:08] [SCANNING  ]    
+[2026-04-02 20:32:07] [SCANNING  ]      RESULT: BTCUSD | SELL | Confidence: 41.6% | Base: 40.5%
+[2026-04-02 20:32:07] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:32:07] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:32:07] [SCANNING  ] !!     X Conf 41.6% < 60%
+[2026-04-02 20:32:07] [SCANNING  ] !!     Direction: SELL | Agreement: 43% of 12 active algos
+[2026-04-02 20:32:07] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:B(49%)
+[2026-04-02 20:32:07] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:32:07] [SCANNING  ] !!     Algos: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:32:07] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:04:08] [SCANNING  ]      SCANNING: USDJPY
-[2026-04-02 13:04:08] [SCANNING  ]    ==================================================
-[2026-04-02 13:04:09] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:04:09] [SCANNING  ]        XGB: S acc=56.6% B:35.3% S:52.0%
-[2026-04-02 13:04:09] [SCANNING  ]        LGB: S acc=56.5% B:29.1% S:60.8%
-[2026-04-02 13:04:09] [SCANNING  ]        RF: B acc=46.4% B:36.5% S:36.1%
-[2026-04-02 13:04:09] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:04:09] [SCANNING  ]        BRAIN: DOWN conf=42.0% score=-0.230
-[2026-04-02 13:04:09] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:04:09] [SCANNING  ]        TCN: SELL score=-0.182
-[2026-04-02 13:04:09] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:04:10] [SCANNING  ]        TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:04:10] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:04:10] [SCANNING  ]        ALGOS: Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 OFI:+0.30 MeanRev:-0.25
-[2026-04-02 13:04:10] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:04:10] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
-[2026-04-02 13:04:10] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:04:11] [SCANNING  ]        NEWS: BEARISH score=-0.219
-[2026-04-02 13:04:11] [SCANNING  ]    
+[2026-04-02 20:32:07] [SCANNING  ]      SCANNING: EURUSD
+[2026-04-02 20:32:07] [SCANNING  ]    ==================================================
+[2026-04-02 20:32:09] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:32:09] [SCANNING  ]        XGB: B acc=54.9% B:68.1% S:18.4%
+[2026-04-02 20:32:09] [SCANNING  ]        LGB: B acc=55.0% B:71.5% S:14.3%
+[2026-04-02 20:32:09] [SCANNING  ]        RF: S acc=48.4% B:34.9% S:37.2%
+[2026-04-02 20:32:09] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:32:09] [SCANNING  ]        BRAIN: UP conf=47.1% score=+0.191
+[2026-04-02 20:32:09] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:32:09] [SCANNING  ]        TCN: BUY score=+0.015
+[2026-04-02 20:32:09] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:32:10] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:32:10] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:32:10] [SCANNING  ]        ALGOS: Ichimoku:-1.00 MeanRev:+0.75 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 OFI:-0.30
+[2026-04-02 20:32:10] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:32:10] [SCANNING  ]        MC: BUY_TP=63% SELL_TP=50% score=+0.530
+[2026-04-02 20:32:10] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:32:10] [SCANNING  ]        NEWS: BEARISH score=-0.206
+[2026-04-02 20:32:10] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:11] [SCANNING  ]      RESULT: USDJPY | SELL | Confidence: 35.1% | Base: 30.2%
-[2026-04-02 13:04:11] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:11] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:04:11] [SCANNING  ] !!     X Conf 35.1% < 50%
-[2026-04-02 13:04:11] [SCANNING  ] !!     X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:04:11] [SCANNING  ] !!     Direction: SELL | Agreement: 42% of 12 active algos
-[2026-04-02 13:04:11] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:B(46%)
-[2026-04-02 13:04:11] [SCANNING  ] !!     TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:04:11] [SCANNING  ] !!     Algos: Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 OFI:+0.30 MeanRev:-0.25
-[2026-04-02 13:04:11] [SCANNING  ]    
+[2026-04-02 20:32:10] [SCANNING  ]      RESULT: EURUSD | BUY | Confidence: 67.1% | Base: 60.2%
+[2026-04-02 20:32:10] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:32:10] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:32:10] [SCANNING  ] !!     X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:32:10] [SCANNING  ] !!     Direction: BUY | Agreement: 51% of 11 active algos
+[2026-04-02 20:32:10] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:S(48%)
+[2026-04-02 20:32:10] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:32:10] [SCANNING  ] !!     Algos: Ichimoku:-1.00 MeanRev:+0.75 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 OFI:-0.30
+[2026-04-02 20:32:10] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:04:11] [SCANNING  ]      SCANNING: XAUUSD
-[2026-04-02 13:04:11] [SCANNING  ]    ==================================================
-[2026-04-02 13:04:12] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:04:12] [SCANNING  ]        XGB: B acc=54.3% B:62.8% S:25.7%
-[2026-04-02 13:04:12] [SCANNING  ]        LGB: S acc=53.6% B:43.3% S:48.0%
-[2026-04-02 13:04:12] [SCANNING  ]        RF: B acc=44.4% B:39.0% S:36.4%
-[2026-04-02 13:04:12] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:04:12] [SCANNING  ]        BRAIN: UP conf=52.8% score=+0.131
-[2026-04-02 13:04:12] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:04:12] [SCANNING  ]        TCN: SELL score=-0.018
-[2026-04-02 13:04:12] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:04:14] [SCANNING  ]        TF: M5:-- H1:DN H4:DN D1:DN
-[2026-04-02 13:04:14] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:04:14] [SCANNING  ]        ALGOS: VWAP:+0.70 Ichimoku:+0.40 Momentum:+0.25
-[2026-04-02 13:04:14] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:04:14] [SCANNING  ]        MC: BUY_TP=77% SELL_TP=87% score=-0.256
-[2026-04-02 13:04:14] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:04:14] [SCANNING  ]        NEWS: BEARISH score=-0.405
-[2026-04-02 13:04:14] [SCANNING  ]    
+[2026-04-02 20:32:10] [SCANNING  ]      SCANNING: USDJPY
+[2026-04-02 20:32:10] [SCANNING  ]    ==================================================
+[2026-04-02 20:32:12] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:32:12] [SCANNING  ]        XGB: S acc=56.6% B:28.1% S:56.4%
+[2026-04-02 20:32:12] [SCANNING  ]        LGB: S acc=56.5% B:23.0% S:60.2%
+[2026-04-02 20:32:12] [SCANNING  ]        RF: S acc=46.4% B:33.0% S:41.0%
+[2026-04-02 20:32:12] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:32:12] [SCANNING  ]        BRAIN: DOWN conf=42.4% score=-0.243
+[2026-04-02 20:32:12] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:32:12] [SCANNING  ]        TCN: SELL score=-0.053
+[2026-04-02 20:32:12] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:32:13] [SCANNING  ]        TF: M5:UP H1:-- H4:UP D1:UP
+[2026-04-02 20:32:13] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:32:13] [SCANNING  ]        ALGOS: Ichimoku:+1.00 S/R:-0.90 Trend:+0.80 MeanRev:-0.75 VWAP:-0.70 VolRegime:-0.50
+[2026-04-02 20:32:13] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:32:13] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
+[2026-04-02 20:32:13] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:32:13] [SCANNING  ]        NEWS: BEARISH score=-0.385
+[2026-04-02 20:32:13] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:14] [SCANNING  ]      RESULT: XAUUSD | SELL | Confidence: 42.4% | Base: 38.5%
-[2026-04-02 13:04:14] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:14] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:04:14] [SCANNING  ] !!     X Conf 42.4% < 60%
-[2026-04-02 13:04:14] [SCANNING  ] !!     Direction: SELL | Agreement: 51% of 10 active algos
-[2026-04-02 13:04:14] [SCANNING  ] !!     ML: XGB:B(54%) LGB:S(54%) RF:B(44%)
-[2026-04-02 13:04:14] [SCANNING  ] !!     TF: M5:-- H1:DN H4:DN D1:DN
-[2026-04-02 13:04:14] [SCANNING  ] !!     Algos: VWAP:+0.70 Ichimoku:+0.40 Momentum:+0.25
-[2026-04-02 13:04:14] [SCANNING  ]    
+[2026-04-02 20:32:13] [SCANNING  ]      RESULT: USDJPY | BUY | Confidence: 65.8% | Base: 67.6%
+[2026-04-02 20:32:13] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:32:13] [SCANNING  ] >>   SAFETY: ALL PASSED
+[2026-04-02 20:32:14] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:04:14] [SCANNING  ]      SCANNING: XAGUSD
-[2026-04-02 13:04:14] [SCANNING  ]    ==================================================
-[2026-04-02 13:04:15] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:04:15] [SCANNING  ]        XGB: B acc=53.2% B:74.2% S:13.1%
-[2026-04-02 13:04:15] [SCANNING  ]        LGB: B acc=53.5% B:77.0% S:13.5%
-[2026-04-02 13:04:15] [SCANNING  ]        RF: S acc=49.4% B:36.9% S:38.6%
-[2026-04-02 13:04:15] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:04:15] [SCANNING  ]        BRAIN: UP conf=58.7% score=+0.356
-[2026-04-02 13:04:15] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:04:15] [SCANNING  ]        TCN: BUY score=+0.005
-[2026-04-02 13:04:15] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:04:16] [SCANNING  ]        TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:04:16] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:04:16] [SCANNING  ]        ALGOS: VWAP:+0.70 Trend:-0.40 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:04:16] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:04:16] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=1% score=+0.000
-[2026-04-02 13:04:16] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:04:17] [SCANNING  ]        NEWS: BULLISH score=+0.208
-[2026-04-02 13:04:17] [SCANNING  ]    
+[2026-04-02 20:32:14] [SCANNING  ]      SCANNING: XAUUSD
+[2026-04-02 20:32:14] [SCANNING  ]    ==================================================
+[2026-04-02 20:32:15] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:32:15] [SCANNING  ]        XGB: B acc=54.3% B:47.5% S:23.4%
+[2026-04-02 20:32:15] [SCANNING  ]        LGB: B acc=53.6% B:47.7% S:21.6%
+[2026-04-02 20:32:15] [SCANNING  ]        RF: B acc=44.4% B:35.4% S:34.5%
+[2026-04-02 20:32:15] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:32:15] [SCANNING  ]        BRAIN: UP conf=52.8% score=+0.124
+[2026-04-02 20:32:15] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:32:15] [SCANNING  ]        TCN: BUY score=+0.041
+[2026-04-02 20:32:15] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:32:16] [SCANNING  ]        TF: M5:-- H1:-- H4:-- D1:--
+[2026-04-02 20:32:16] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:32:16] [SCANNING  ]        ALGOS: VWAP:+0.70 Trend:+0.40 Ichimoku:+0.10
+[2026-04-02 20:32:16] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:32:16] [SCANNING  ]        MC: BUY_TP=89% SELL_TP=81% score=+0.248
+[2026-04-02 20:32:16] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:32:16] [SCANNING  ]        NEWS: BEARISH score=-0.266
+[2026-04-02 20:32:16] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:17] [SCANNING  ]      RESULT: XAGUSD | SELL | Confidence: 44.1% | Base: 46.2%
-[2026-04-02 13:04:17] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:04:17] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:04:17] [SCANNING  ] !!     X Conf 44.1% < 60%
-[2026-04-02 13:04:17] [SCANNING  ] !!     Direction: SELL | Agreement: 44% of 12 active algos
-[2026-04-02 13:04:17] [SCANNING  ] !!     ML: XGB:B(53%) LGB:B(53%) RF:S(49%)
-[2026-04-02 13:04:17] [SCANNING  ] !!     TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:04:17] [SCANNING  ] !!     Algos: VWAP:+0.70 Trend:-0.40 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:04:17] [SCANNING  ] ## 
+[2026-04-02 20:32:16] [SCANNING  ]      RESULT: XAUUSD | BUY | Confidence: 71.7% | Base: 68.4%
+[2026-04-02 20:32:16] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:32:16] [SCANNING  ] >>   SAFETY: ALL PASSED
+[2026-04-02 20:32:16] [SCANNING  ]    
+==================================================
+[2026-04-02 20:32:16] [SCANNING  ]      SCANNING: XAGUSD
+[2026-04-02 20:32:16] [SCANNING  ]    ==================================================
+[2026-04-02 20:32:17] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:32:17] [SCANNING  ]        XGB: S acc=53.2% B:22.2% S:59.5%
+[2026-04-02 20:32:17] [SCANNING  ]        LGB: S acc=53.5% B:31.8% S:48.3%
+[2026-04-02 20:32:18] [SCANNING  ]        RF: W acc=49.4% B:32.2% S:33.3%
+[2026-04-02 20:32:18] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:32:18] [SCANNING  ]        BRAIN: UP conf=57.0% score=+0.292
+[2026-04-02 20:32:18] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:32:18] [SCANNING  ]        TCN: BUY score=+0.017
+[2026-04-02 20:32:18] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:32:19] [SCANNING  ]        TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:32:19] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:32:19] [SCANNING  ]        ALGOS: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:32:19] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:32:19] [SCANNING  ]        MC: BUY_TP=4% SELL_TP=0% score=+0.000
+[2026-04-02 20:32:19] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:32:19] [SCANNING  ]        NEWS: BULLISH score=+0.124
+[2026-04-02 20:32:19] [SCANNING  ]    
+- - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:32:19] [SCANNING  ]      RESULT: XAGUSD | BUY | Confidence: 54.0% | Base: 50.4%
+[2026-04-02 20:32:19] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:32:19] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:32:19] [SCANNING  ] !!     X Conf 54.0% < 75%
+[2026-04-02 20:32:19] [SCANNING  ] !!     Direction: BUY | Agreement: 39% of 10 active algos
+[2026-04-02 20:32:19] [SCANNING  ] !!     ML: XGB:S(53%) LGB:S(53%) RF:W(49%)
+[2026-04-02 20:32:19] [SCANNING  ] !!     TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:32:19] [SCANNING  ] !!     Algos: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:32:19] [SCANNING  ] ## 
 ##################################################
-[2026-04-02 13:04:17] [SCANNING  ] ##   RANKING
-[2026-04-02 13:04:17] [SCANNING  ] ## ##################################################
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##   1. XAGUSD   SELL  conf=44.1% [skip]
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##      ML:    -XGB=BUY(53%) | -LGB=BUY(53%) | +RF=SELL(49%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      TF:    +M5=DN | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:04:17] [SCANNING  ] ##      Algos: -VWAP=BUY(70%) | +Trend=SELL(40%) | -Momentum=BUY(25%) | -Ichimoku=BUY(10%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      Learned: ML_XGB:1.7 | ML_LGB:1.7 | ML_RF:1.1 | MeanRev:0.5 | Trend:0.5 | VolRegime:0.5
-[2026-04-02 13:04:17] [SCANNING  ] ##      Score: -0.0756 | Agreement: 44% of 12 | Conf: 44.1%
-[2026-04-02 13:04:17] [SCANNING  ] !!      X Conf 44.1% < 60%
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##   2. BTCUSD   BUY   conf=43.0% [skip]
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | -LGB=SELL(55%) | -RF=SELL(49%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:04:17] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | +OFI=BUY(30%) | +Momentum=BUY(25%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      Learned: TF_H4:1.0 | TF_M5:0.5 | VWAP:0.5 | TF_D1:-0.5
-[2026-04-02 13:04:17] [SCANNING  ] ##      Score: +0.0293 | Agreement: 52% of 12 | Conf: 43.0%
-[2026-04-02 13:04:17] [SCANNING  ] !!      X Conf 43.0% < 60%
-[2026-04-02 13:04:17] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##   3. XAUUSD   SELL  conf=42.4% [skip]
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##      ML:    -XGB=BUY(54%) | +LGB=SELL(54%) | -RF=BUY(44%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      TF:    .M5=-- | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:04:17] [SCANNING  ] ##      Algos: -VWAP=BUY(70%) | -Ichimoku=BUY(40%) | -Momentum=BUY(25%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      Learned: TF_H4:1.2 | TF_H1:1.1 | Trend:0.5 | VWAP:0.5 | VolRegime:0.5
-[2026-04-02 13:04:17] [SCANNING  ] ##      Score: -0.0122 | Agreement: 51% of 10 | Conf: 42.4%
-[2026-04-02 13:04:17] [SCANNING  ] !!      X Conf 42.4% < 60%
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##   4. USDJPY   SELL  conf=35.1% [skip]
-[2026-04-02 13:04:17] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:04:17] [SCANNING  ] ##      ML:    +XGB=SELL(57%) | +LGB=SELL(57%) | -RF=BUY(46%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      TF:    -M5=UP | -H1=UP | -H4=UP | -D1=UP
-[2026-04-02 13:04:17] [SCANNING  ] ##      Algos: -Ichimoku=BUY(100%) | -Trend=BUY(80%) | +VWAP=SELL(70%) | -OFI=BUY(30%) | +MeanRev=SELL(25%)
-[2026-04-02 13:04:17] [SCANNING  ] ##      Score: -0.0054 | Agreement: 42% of 12 | Conf: 35.1%
-[2026-04-02 13:04:17] [SCANNING  ] !!      X Conf 35.1% < 50%
-[2026-04-02 13:04:17] [SCANNING  ] !!      X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:04:17] [WAITING   ] .. No signal. Next scan in 60s...
-[2026-04-02 13:05:17] [IDLE      ]    
---- CYCLE 4 | P&L: EUR -10.45 | Peak: EUR +0.00 | SL: -5% (EUR 50.03) | Open: 0 ---
-[2026-04-02 13:05:17] [IDLE      ]    Balance: EUR 990.20 | Equity: EUR 990.20 | Free: EUR 990.20
-[2026-04-02 13:05:17] [SCANNING  ]    [NEWS] 44 headlines | BULLISH (+0.5)
-[2026-04-02 13:05:18] [SCANNING  ]    
+[2026-04-02 20:32:19] [SCANNING  ] ##   RANKING
+[2026-04-02 20:32:19] [SCANNING  ] ## ##################################################
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##   1. XAUUSD   BUY   conf=71.7% [>>> TRADE <<<]
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##      ML:    +XGB=BUY(54%) | +LGB=BUY(54%) | +RF=BUY(44%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      TF:    .M5=-- | .H1=-- | .H4=-- | .D1=--
+[2026-04-02 20:32:19] [SCANNING  ] ##      Algos: +VWAP=BUY(70%) | +Trend=BUY(40%) | +Ichimoku=BUY(10%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      Learned: TF_H4:1.0 | VolRegime:0.5
+[2026-04-02 20:32:19] [SCANNING  ] ##      Score: +0.0503 | Agreement: 83% of 6 | Conf: 71.7%
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##   2. EURUSD   BUY   conf=67.1% [skip]
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | +LGB=BUY(55%) | -RF=SELL(48%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      TF:    -M5=DN | .H1=-- | -H4=DN | -D1=DN
+[2026-04-02 20:32:19] [SCANNING  ] ##      Algos: -Ichimoku=SELL(100%) | +MeanRev=BUY(75%) | +VWAP=BUY(70%) | +VolRegime=BUY(50%) | -Trend=SELL(40%) | -OFI=SELL(30%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      Learned: MeanRev:1.7 | VolRegime:1.5 | Ichimoku:0.5 | Momentum:0.5 | TF_H1:0.5
+[2026-04-02 20:32:19] [SCANNING  ] ##      Score: +0.1235 | Agreement: 51% of 11 | Conf: 67.1%
+[2026-04-02 20:32:19] [SCANNING  ] !!      X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##   3. USDJPY   BUY   conf=65.8% [>>> TRADE <<<]
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##      ML:    -XGB=SELL(57%) | -LGB=SELL(57%) | -RF=SELL(46%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      TF:    +M5=UP | .H1=-- | +H4=UP | +D1=UP
+[2026-04-02 20:32:19] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | -S/R=SELL(90%) | +Trend=BUY(80%) | -MeanRev=SELL(75%) | -VWAP=SELL(70%) | -VolRegime=SELL(50%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      Learned: TF_H4:1.4 | TF_D1:1.4 | TF_M5:1.0 | MeanRev:0.5 | Momentum:0.5 | VWAP:0.5
+[2026-04-02 20:32:19] [SCANNING  ] ##      Score: +0.1636 | Agreement: 54% of 10 | Conf: 65.8%
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##   4. XAGUSD   BUY   conf=54.0% [skip]
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##      ML:    -XGB=SELL(53%) | -LGB=SELL(53%) | .RF=WAIT(49%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      TF:    +M5=UP | +H1=UP | -H4=DN | -D1=DN
+[2026-04-02 20:32:19] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | +Trend=BUY(80%) | +VWAP=BUY(70%) | -Momentum=SELL(25%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      Learned: ML_LGB:1.5 | ML_XGB:1.4 | ML_RF:1.3 | MeanRev:0.5 | TF_D1:0.5 | Divergence:-0.5
+[2026-04-02 20:32:19] [SCANNING  ] ##      Score: +0.1169 | Agreement: 39% of 10 | Conf: 54.0%
+[2026-04-02 20:32:19] [SCANNING  ] !!      X Conf 54.0% < 75%
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##   5. BTCUSD   SELL  conf=41.6% [skip]
+[2026-04-02 20:32:19] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:32:19] [SCANNING  ] ##      ML:    -XGB=BUY(55%) | -LGB=BUY(55%) | -RF=BUY(49%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      TF:    +M5=DN | .H1=-- | +H4=DN | +D1=DN
+[2026-04-02 20:32:19] [SCANNING  ] ##      Algos: -MeanRev=BUY(75%) | +Ichimoku=SELL(70%) | -VWAP=BUY(70%) | -VolRegime=BUY(50%) | +Trend=SELL(40%) | +Momentum=SELL(25%)
+[2026-04-02 20:32:19] [SCANNING  ] ##      Learned: ML_RF:1.1 | TF_D1:-0.5
+[2026-04-02 20:32:19] [SCANNING  ] ##      Score: -0.0537 | Agreement: 43% of 12 | Conf: 41.6%
+[2026-04-02 20:32:19] [SCANNING  ] !!      X Conf 41.6% < 60%
+[2026-04-02 20:32:19] [SCANNING  ] ##   2 signal(s) passed safety
+[2026-04-02 20:32:19] [SCANNING  ] $$   Autopilot — checking XAUUSD BUY conf=71.7%...
+[2026-04-02 20:32:19] [SCANNING  ] >>   M1 Timing: ENTER_NOW (score=+0.500)
+[2026-04-02 20:32:19] [SCANNING  ] >>     micro_momentum=AGREE | volume_spike=LOW (0.3x) | micro_sr=NEAR_RESISTANCE (0.005%) | candle_pattern=MIXED | micro_rsi=NEUTRAL (75) | tick_accel=ACCELERATING_UP | spread=TIGHT (0.002%) | ema_cross=ABOVE (bullish) | engulfing=NONE | streak=1 bars | bb_squeeze=NORMAL (0.079%) | micro_vwap=ABOVE_VWAP (+0.065%) | micro_macd=FLAT (0.3126) | micro_stoch=OVERBOUGHT (89) — bad for buy | price_velocity=FAST_IN_DIR (11.3x) | delta_volume=BUY_DOMINANT (+10102269481768648.00) | pivot=ABOVE_PIVOT -> R1 (+0.064%)
+[2026-04-02 20:32:19] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:32:19] [SCANNING  ] $$   OPEN: BUY XAUUSD | Conf: 71.7%
+[2026-04-02 20:32:19] [SCANNING  ] $$   Volume: 0.16 | Balance: EUR 747.34 (0.2% of XAUUSD) | Coeff: 1.0
+[2026-04-02 20:32:19] [SCANNING  ] $$   Entry: 4656.94000
+[2026-04-02 20:32:19] [SCANNING  ] $$   TP: 4657.40709 (+EUR 7.47 = 1% balance)
+[2026-04-02 20:32:19] [SCANNING  ] $$   SL: 4652.26912 (-EUR 74.73 = 10% balance)
+[2026-04-02 20:32:19] [SCANNING  ] $$   Trail: activates at +1%, trails 0.5%
+[2026-04-02 20:32:19] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:32:19] [SCANNING  ] ++ OPENED #1572606647 BUY XAUUSD 0.16lot @ 4656.97000
+[2026-04-02 20:32:19] [SCANNING  ] ++   Trade opened: XAUUSD BUY 0.16lot
+[2026-04-02 20:32:19] [SCANNING  ] $$   Autopilot — checking USDJPY BUY conf=65.8%...
+[2026-04-02 20:32:19] [SCANNING  ] >>   M1 Timing: OK_TO_ENTER (score=+0.150)
+[2026-04-02 20:32:19] [SCANNING  ] >>     micro_momentum=OPPOSE | volume_spike=LOW (0.4x) | micro_sr=NEAR_SUPPORT (0.010%) | candle_pattern=MIXED | micro_rsi=NEUTRAL (40) | tick_accel=DECELERATING | spread=TIGHT (0.001%) | ema_cross=ABOVE (bullish) | engulfing=NONE | streak=0 — against us | bb_squeeze=SQUEEZE (0.011%) — breakout imminent | micro_vwap=AT_VWAP (-0.000%) | micro_macd=BEARISH (-0.0005) — wrong side | micro_stoch=OVERSOLD (12) | price_velocity=NORMAL (0.7x) | delta_volume=BALANCED (+0.06) | pivot=ABOVE_PIVOT -> R1 (+0.017%)
+[2026-04-02 20:32:19] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:32:19] [SCANNING  ] $$   OPEN: BUY USDJPY | Conf: 65.8%
+[2026-04-02 20:32:19] [SCANNING  ] $$   Volume: 0.01 | Balance: EUR 746.78 (0.0% of USDJPY) | Coeff: 1.0
+[2026-04-02 20:32:19] [SCANNING  ] $$   Entry: 159.64700
+[2026-04-02 20:32:19] [SCANNING  ] $$   TP: 160.83921 (+EUR 7.47 = 1% balance)
+[2026-04-02 20:32:19] [SCANNING  ] $$   SL: 147.72488 (-EUR 74.68 = 10% balance)
+[2026-04-02 20:32:19] [SCANNING  ] $$   Trail: activates at +1%, trails 0.5%
+[2026-04-02 20:32:19] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:32:20] [SCANNING  ] ++ OPENED #1572606655 BUY USDJPY 0.01lot @ 159.64600
+[2026-04-02 20:32:20] [SCANNING  ] ++   Trade opened: USDJPY BUY 0.01lot
+[2026-04-02 20:33:20] [IDLE      ]    [MONITOR] 2 pos | EUR -14.73 | XAUUSD:-14.72(-1.93%) | USDJPY:-0.01(-0.00%)
+[2026-04-02 20:33:20] [IDLE      ]    
+--- CYCLE 4 | P&L: EUR +2.40 | Peak: EUR +0.00 | SL: -10% (EUR 74.43) | Open: 2 ---
+[2026-04-02 20:33:20] [IDLE      ]    Balance: EUR 746.74 | Equity: EUR 732.01 | Free: EUR 580.99
+[2026-04-02 20:33:20] [SCANNING  ]    [NEWS] 41 headlines | BEARISH (-41.0)
+[2026-04-02 20:33:21] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:05:18] [SCANNING  ]      SCANNING: BTCUSD
-[2026-04-02 13:05:18] [SCANNING  ]    ==================================================
-[2026-04-02 13:05:19] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:05:19] [SCANNING  ]        XGB: B acc=54.6% B:47.3% S:36.4%
-[2026-04-02 13:05:19] [SCANNING  ]        LGB: S acc=54.6% B:40.0% S:46.4%
-[2026-04-02 13:05:19] [SCANNING  ]        RF: S acc=48.6% B:28.9% S:38.8%
-[2026-04-02 13:05:19] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:05:19] [SCANNING  ]        BRAIN: FLAT conf=34.0% score=-0.019
-[2026-04-02 13:05:19] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:05:19] [SCANNING  ]        TCN: SELL score=-0.015
-[2026-04-02 13:05:19] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:05:21] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:05:21] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:05:21] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:05:21] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:05:21] [SCANNING  ]        MC: BUY_TP=36% SELL_TP=54% score=-0.660
-[2026-04-02 13:05:21] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:05:21] [SCANNING  ]      --- BTC Algos ---
-[2026-04-02 13:05:21] [SCANNING  ]        STRAT: best=vwap_fade conf=50.5% score=+0.252
-[2026-04-02 13:05:21] [SCANNING  ]    
+[2026-04-02 20:33:21] [SCANNING  ]      SCANNING: BTCUSD
+[2026-04-02 20:33:21] [SCANNING  ]    ==================================================
+[2026-04-02 20:33:22] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:33:22] [SCANNING  ]        XGB: B acc=54.6% B:49.0% S:32.1%
+[2026-04-02 20:33:22] [SCANNING  ]        LGB: B acc=54.6% B:48.8% S:36.1%
+[2026-04-02 20:33:22] [SCANNING  ]        RF: B acc=48.6% B:36.1% S:35.0%
+[2026-04-02 20:33:22] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:33:22] [SCANNING  ]        BRAIN: FLAT conf=37.2% score=-0.013
+[2026-04-02 20:33:22] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:33:22] [SCANNING  ]        TCN: BUY score=+0.001
+[2026-04-02 20:33:22] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:33:23] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:33:23] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:33:23] [SCANNING  ]        ALGOS: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:33:23] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:33:23] [SCANNING  ]        MC: BUY_TP=61% SELL_TP=50% score=+0.508
+[2026-04-02 20:33:23] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:33:23] [SCANNING  ]      --- BTC Algos ---
+[2026-04-02 20:33:23] [SCANNING  ]        NEWS: BEARISH score=-0.102
+[2026-04-02 20:33:23] [SCANNING  ]        STRAT: best=trend_follow conf=50.3% score=-0.252
+[2026-04-02 20:33:23] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:21] [SCANNING  ]      RESULT: BTCUSD | BUY | Confidence: 36.0% | Base: 36.0%
-[2026-04-02 13:05:21] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:21] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:05:21] [SCANNING  ] !!     X Conf 36.0% < 60%
-[2026-04-02 13:05:21] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:05:21] [SCANNING  ] !!     Direction: BUY | Agreement: 47% of 11 active algos
-[2026-04-02 13:05:21] [SCANNING  ] !!     ML: XGB:B(55%) LGB:S(55%) RF:S(49%)
-[2026-04-02 13:05:21] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:05:21] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:05:21] [SCANNING  ]    
+[2026-04-02 20:33:23] [SCANNING  ]      RESULT: BTCUSD | SELL | Confidence: 40.6% | Base: 39.6%
+[2026-04-02 20:33:23] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:33:23] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:33:23] [SCANNING  ] !!     X Conf 40.6% < 60%
+[2026-04-02 20:33:23] [SCANNING  ] !!     Direction: SELL | Agreement: 43% of 12 active algos
+[2026-04-02 20:33:23] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:B(49%)
+[2026-04-02 20:33:23] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:33:23] [SCANNING  ] !!     Algos: MeanRev:+0.75 Ichimoku:-0.70 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 Momentum:-0.25
+[2026-04-02 20:33:23] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:05:21] [SCANNING  ]      SCANNING: USDJPY
-[2026-04-02 13:05:21] [SCANNING  ]    ==================================================
-[2026-04-02 13:05:22] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:05:22] [SCANNING  ]        XGB: S acc=56.6% B:30.1% S:55.2%
-[2026-04-02 13:05:22] [SCANNING  ]        LGB: S acc=56.5% B:27.7% S:60.7%
-[2026-04-02 13:05:22] [SCANNING  ]        RF: S acc=46.4% B:35.3% S:37.2%
-[2026-04-02 13:05:22] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:05:22] [SCANNING  ]        BRAIN: DOWN conf=41.6% score=-0.221
-[2026-04-02 13:05:22] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:05:22] [SCANNING  ]        TCN: SELL score=-0.203
-[2026-04-02 13:05:22] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:05:24] [SCANNING  ]        TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:05:24] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:05:24] [SCANNING  ]        ALGOS: MeanRev:-1.00 Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:05:24] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:05:24] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
-[2026-04-02 13:05:24] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:05:24] [SCANNING  ]        NEWS: BEARISH score=-0.219
-[2026-04-02 13:05:24] [SCANNING  ]    
+[2026-04-02 20:33:23] [SCANNING  ]      SCANNING: EURUSD
+[2026-04-02 20:33:23] [SCANNING  ]    ==================================================
+[2026-04-02 20:33:24] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:33:24] [SCANNING  ]        XGB: B acc=54.9% B:62.7% S:22.0%
+[2026-04-02 20:33:24] [SCANNING  ]        LGB: B acc=55.0% B:67.0% S:14.7%
+[2026-04-02 20:33:24] [SCANNING  ]        RF: S acc=48.4% B:34.6% S:36.9%
+[2026-04-02 20:33:24] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:33:24] [SCANNING  ]        BRAIN: UP conf=46.8% score=+0.191
+[2026-04-02 20:33:24] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:33:24] [SCANNING  ]        TCN: BUY score=+0.015
+[2026-04-02 20:33:24] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:33:25] [SCANNING  ]        TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:33:25] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:33:25] [SCANNING  ]        ALGOS: Ichimoku:-1.00 MeanRev:+0.75 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 OFI:-0.30
+[2026-04-02 20:33:25] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:33:25] [SCANNING  ]        MC: BUY_TP=64% SELL_TP=49% score=+0.592
+[2026-04-02 20:33:25] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:33:25] [SCANNING  ]        NEWS: BEARISH score=-0.199
+[2026-04-02 20:33:25] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:24] [SCANNING  ]      RESULT: USDJPY | SELL | Confidence: 63.3% | Base: 58.3%
-[2026-04-02 13:05:24] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:24] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:05:24] [SCANNING  ] !!     X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:05:24] [SCANNING  ] !!     Direction: SELL | Agreement: 50% of 12 active algos
-[2026-04-02 13:05:24] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:S(46%)
-[2026-04-02 13:05:24] [SCANNING  ] !!     TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:05:24] [SCANNING  ] !!     Algos: MeanRev:-1.00 Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:05:24] [SCANNING  ]    
+[2026-04-02 20:33:25] [SCANNING  ]      RESULT: EURUSD | BUY | Confidence: 67.3% | Base: 59.8%
+[2026-04-02 20:33:25] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:33:25] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:33:25] [SCANNING  ] !!     X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:33:25] [SCANNING  ] !!     Direction: BUY | Agreement: 51% of 11 active algos
+[2026-04-02 20:33:25] [SCANNING  ] !!     ML: XGB:B(55%) LGB:B(55%) RF:S(48%)
+[2026-04-02 20:33:25] [SCANNING  ] !!     TF: M5:DN H1:-- H4:DN D1:DN
+[2026-04-02 20:33:25] [SCANNING  ] !!     Algos: Ichimoku:-1.00 MeanRev:+0.75 VWAP:+0.70 VolRegime:+0.50 Trend:-0.40 OFI:-0.30
+[2026-04-02 20:33:25] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:05:24] [SCANNING  ]      SCANNING: XAUUSD
-[2026-04-02 13:05:24] [SCANNING  ]    ==================================================
-[2026-04-02 13:05:26] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:05:26] [SCANNING  ]        XGB: B acc=54.3% B:58.4% S:25.5%
-[2026-04-02 13:05:26] [SCANNING  ]        LGB: S acc=53.6% B:40.6% S:48.0%
-[2026-04-02 13:05:26] [SCANNING  ]        RF: S acc=44.4% B:38.0% S:38.2%
-[2026-04-02 13:05:26] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:05:26] [SCANNING  ]        BRAIN: UP conf=52.8% score=+0.131
-[2026-04-02 13:05:26] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:05:26] [SCANNING  ]        TCN: SELL score=-0.020
-[2026-04-02 13:05:26] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:05:27] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:05:27] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:05:27] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:05:27] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:05:27] [SCANNING  ]        MC: BUY_TP=75% SELL_TP=91% score=-0.386
-[2026-04-02 13:05:27] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:05:27] [SCANNING  ]        NEWS: BEARISH score=-0.389
-[2026-04-02 13:05:27] [SCANNING  ]    
+[2026-04-02 20:33:25] [SCANNING  ]      SCANNING: USDJPY
+[2026-04-02 20:33:25] [SCANNING  ]    ==================================================
+[2026-04-02 20:33:27] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:33:27] [SCANNING  ]        XGB: S acc=56.6% B:30.5% S:56.5%
+[2026-04-02 20:33:27] [SCANNING  ]        LGB: S acc=56.5% B:29.5% S:55.7%
+[2026-04-02 20:33:27] [SCANNING  ]        RF: S acc=46.4% B:33.8% S:40.7%
+[2026-04-02 20:33:27] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:33:27] [SCANNING  ]        BRAIN: DOWN conf=42.5% score=-0.243
+[2026-04-02 20:33:27] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:33:27] [SCANNING  ]        TCN: SELL score=-0.053
+[2026-04-02 20:33:27] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:33:28] [SCANNING  ]        TF: M5:UP H1:-- H4:UP D1:UP
+[2026-04-02 20:33:28] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:33:28] [SCANNING  ]        ALGOS: Ichimoku:+1.00 S/R:-0.90 Trend:+0.80 MeanRev:-0.75 VWAP:-0.70 VolRegime:-0.50
+[2026-04-02 20:33:28] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:33:28] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
+[2026-04-02 20:33:28] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:33:28] [SCANNING  ]        NEWS: BEARISH score=-0.350
+[2026-04-02 20:33:28] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:27] [SCANNING  ]      RESULT: XAUUSD | BUY | Confidence: 38.4% | Base: 38.8%
-[2026-04-02 13:05:27] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:27] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:05:27] [SCANNING  ] !!     X Conf 38.4% < 60%
-[2026-04-02 13:05:27] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:05:27] [SCANNING  ] !!     Direction: BUY | Agreement: 44% of 11 active algos
-[2026-04-02 13:05:27] [SCANNING  ] !!     ML: XGB:B(54%) LGB:S(54%) RF:S(44%)
-[2026-04-02 13:05:27] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:05:27] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:05:27] [SCANNING  ]    
+[2026-04-02 20:33:28] [SCANNING  ]      RESULT: USDJPY | BUY | Confidence: 65.6% | Base: 67.4%
+[2026-04-02 20:33:28] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:33:28] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:33:28] [SCANNING  ] !!     X Already have open position on USDJPY
+[2026-04-02 20:33:28] [SCANNING  ] !!     Direction: BUY | Agreement: 53% of 10 active algos
+[2026-04-02 20:33:28] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:S(46%)
+[2026-04-02 20:33:28] [SCANNING  ] !!     TF: M5:UP H1:-- H4:UP D1:UP
+[2026-04-02 20:33:28] [SCANNING  ] !!     Algos: Ichimoku:+1.00 S/R:-0.90 Trend:+0.80 MeanRev:-0.75 VWAP:-0.70 VolRegime:-0.50
+[2026-04-02 20:33:28] [SCANNING  ]    
 ==================================================
-[2026-04-02 13:05:27] [SCANNING  ]      SCANNING: XAGUSD
-[2026-04-02 13:05:27] [SCANNING  ]    ==================================================
-[2026-04-02 13:05:29] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:05:29] [SCANNING  ]        XGB: B acc=53.2% B:72.9% S:16.6%
-[2026-04-02 13:05:29] [SCANNING  ]        LGB: B acc=53.5% B:82.4% S:10.9%
-[2026-04-02 13:05:29] [SCANNING  ]        RF: B acc=49.4% B:38.2% S:37.2%
-[2026-04-02 13:05:29] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:05:29] [SCANNING  ]        BRAIN: UP conf=58.4% score=+0.347
-[2026-04-02 13:05:29] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:05:29] [SCANNING  ]        TCN: BUY score=+0.005
-[2026-04-02 13:05:29] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:05:30] [SCANNING  ]        TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:05:30] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:05:30] [SCANNING  ]        ALGOS: Ichimoku:-1.00 VWAP:+0.70 Trend:-0.40 Momentum:+0.25
-[2026-04-02 13:05:30] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:05:30] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=2% score=+0.000
-[2026-04-02 13:05:30] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:05:30] [SCANNING  ]        NEWS: BULLISH score=+0.208
-[2026-04-02 13:05:30] [SCANNING  ]    
+[2026-04-02 20:33:28] [SCANNING  ]      SCANNING: XAUUSD
+[2026-04-02 20:33:28] [SCANNING  ]    ==================================================
+[2026-04-02 20:33:30] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:33:30] [SCANNING  ]        XGB: B acc=54.3% B:45.8% S:24.0%
+[2026-04-02 20:33:30] [SCANNING  ]        LGB: B acc=53.6% B:44.0% S:21.7%
+[2026-04-02 20:33:30] [SCANNING  ]        RF: B acc=44.4% B:35.4% S:34.5%
+[2026-04-02 20:33:30] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:33:30] [SCANNING  ]        BRAIN: UP conf=52.8% score=+0.123
+[2026-04-02 20:33:30] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:33:30] [SCANNING  ]        TCN: BUY score=+0.041
+[2026-04-02 20:33:30] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:33:31] [SCANNING  ]        TF: M5:-- H1:-- H4:-- D1:--
+[2026-04-02 20:33:31] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:33:31] [SCANNING  ]        ALGOS: VWAP:+0.70 Trend:+0.40 Ichimoku:+0.10
+[2026-04-02 20:33:31] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:33:31] [SCANNING  ]        MC: BUY_TP=89% SELL_TP=80% score=+0.224
+[2026-04-02 20:33:31] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:33:31] [SCANNING  ]        NEWS: BEARISH score=-0.261
+[2026-04-02 20:33:31] [SCANNING  ]    
 - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:30] [SCANNING  ]      RESULT: XAGUSD | SELL | Confidence: 58.2% | Base: 60.3%
-[2026-04-02 13:05:30] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:05:30] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:05:30] [SCANNING  ] !!     X Conf 58.2% < 60%
-[2026-04-02 13:05:30] [SCANNING  ] !!     Direction: SELL | Agreement: 43% of 12 active algos
-[2026-04-02 13:05:30] [SCANNING  ] !!     ML: XGB:B(53%) LGB:B(53%) RF:B(49%)
-[2026-04-02 13:05:30] [SCANNING  ] !!     TF: M5:DN H1:DN H4:DN D1:DN
-[2026-04-02 13:05:30] [SCANNING  ] !!     Algos: Ichimoku:-1.00 VWAP:+0.70 Trend:-0.40 Momentum:+0.25
-[2026-04-02 13:05:30] [SCANNING  ] ## 
+[2026-04-02 20:33:31] [SCANNING  ]      RESULT: XAUUSD | BUY | Confidence: 71.2% | Base: 68.1%
+[2026-04-02 20:33:31] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:33:31] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:33:31] [SCANNING  ] !!     X Already have open position on XAUUSD
+[2026-04-02 20:33:31] [SCANNING  ] !!     Direction: BUY | Agreement: 83% of 6 active algos
+[2026-04-02 20:33:31] [SCANNING  ] !!     ML: XGB:B(54%) LGB:B(54%) RF:B(44%)
+[2026-04-02 20:33:31] [SCANNING  ] !!     TF: M5:-- H1:-- H4:-- D1:--
+[2026-04-02 20:33:31] [SCANNING  ] !!     Algos: VWAP:+0.70 Trend:+0.40 Ichimoku:+0.10
+[2026-04-02 20:33:31] [SCANNING  ]    
+==================================================
+[2026-04-02 20:33:31] [SCANNING  ]      SCANNING: XAGUSD
+[2026-04-02 20:33:31] [SCANNING  ]    ==================================================
+[2026-04-02 20:33:33] [SCANNING  ]      --- ML Models ---
+[2026-04-02 20:33:33] [SCANNING  ]        XGB: S acc=53.2% B:22.5% S:60.0%
+[2026-04-02 20:33:33] [SCANNING  ]        LGB: S acc=53.5% B:33.0% S:50.2%
+[2026-04-02 20:33:33] [SCANNING  ]        RF: S acc=49.4% B:32.3% S:33.9%
+[2026-04-02 20:33:33] [SCANNING  ]      --- Neural Brain ---
+[2026-04-02 20:33:33] [SCANNING  ]        BRAIN: UP conf=56.6% score=+0.282
+[2026-04-02 20:33:33] [SCANNING  ]      --- TCN ---
+[2026-04-02 20:33:33] [SCANNING  ]        TCN: BUY score=+0.017
+[2026-04-02 20:33:33] [SCANNING  ]      --- Timeframes ---
+[2026-04-02 20:33:34] [SCANNING  ]        TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:33:34] [SCANNING  ]      --- Algorithms ---
+[2026-04-02 20:33:34] [SCANNING  ]        ALGOS: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:33:34] [SCANNING  ]      --- Monte Carlo ---
+[2026-04-02 20:33:34] [SCANNING  ]        MC: BUY_TP=3% SELL_TP=1% score=+0.000
+[2026-04-02 20:33:34] [SCANNING  ]      --- Smart Money ---
+[2026-04-02 20:33:34] [SCANNING  ]        NEWS: BULLISH score=+0.159
+[2026-04-02 20:33:34] [SCANNING  ]    
+- - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:33:34] [SCANNING  ]      RESULT: XAGUSD | BUY | Confidence: 51.0% | Base: 47.4%
+[2026-04-02 20:33:34] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
+[2026-04-02 20:33:34] [SCANNING  ] !!   SAFETY: BLOCKED
+[2026-04-02 20:33:34] [SCANNING  ] !!     X Conf 51.0% < 75%
+[2026-04-02 20:33:34] [SCANNING  ] !!     Direction: BUY | Agreement: 34% of 11 active algos
+[2026-04-02 20:33:34] [SCANNING  ] !!     ML: XGB:S(53%) LGB:S(53%) RF:S(49%)
+[2026-04-02 20:33:34] [SCANNING  ] !!     TF: M5:UP H1:UP H4:DN D1:DN
+[2026-04-02 20:33:34] [SCANNING  ] !!     Algos: Ichimoku:+1.00 Trend:+0.80 VWAP:+0.70 Momentum:-0.25
+[2026-04-02 20:33:34] [SCANNING  ] ## 
 ##################################################
-[2026-04-02 13:05:30] [SCANNING  ] ##   RANKING
-[2026-04-02 13:05:30] [SCANNING  ] ## ##################################################
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##   1. USDJPY   SELL  conf=63.3% [skip]
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##      ML:    +XGB=SELL(57%) | +LGB=SELL(57%) | +RF=SELL(46%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      TF:    -M5=UP | -H1=UP | -H4=UP | -D1=UP
-[2026-04-02 13:05:30] [SCANNING  ] ##      Algos: +MeanRev=SELL(100%) | -Ichimoku=BUY(100%) | -Trend=BUY(80%) | +VWAP=SELL(70%) | +VolRegime=SELL(50%) | -OFI=BUY(30%) | -Momentum=BUY(25%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      Score: -0.1166 | Agreement: 50% of 12 | Conf: 63.3%
-[2026-04-02 13:05:30] [SCANNING  ] !!      X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##   2. XAGUSD   SELL  conf=58.2% [skip]
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##      ML:    -XGB=BUY(53%) | -LGB=BUY(53%) | -RF=BUY(49%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      TF:    +M5=DN | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:05:30] [SCANNING  ] ##      Algos: +Ichimoku=SELL(100%) | -VWAP=BUY(70%) | +Trend=SELL(40%) | -Momentum=BUY(25%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      Learned: ML_XGB:1.7 | ML_LGB:1.7 | ML_RF:1.2 | MeanRev:0.5 | Trend:0.5 | VolRegime:0.5
-[2026-04-02 13:05:30] [SCANNING  ] ##      Score: -0.1732 | Agreement: 43% of 12 | Conf: 58.2%
-[2026-04-02 13:05:30] [SCANNING  ] !!      X Conf 58.2% < 60%
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##   3. XAUUSD   BUY   conf=38.4% [skip]
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##      ML:    +XGB=BUY(54%) | -LGB=SELL(54%) | -RF=SELL(44%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:05:30] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | +Momentum=BUY(25%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      Learned: TF_H4:1.2 | TF_H1:1.1 | Trend:0.5 | VWAP:0.5 | VolRegime:0.5
-[2026-04-02 13:05:30] [SCANNING  ] ##      Score: +0.0385 | Agreement: 44% of 11 | Conf: 38.4%
-[2026-04-02 13:05:30] [SCANNING  ] !!      X Conf 38.4% < 60%
-[2026-04-02 13:05:30] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##   4. BTCUSD   BUY   conf=36.0% [skip]
-[2026-04-02 13:05:30] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:05:30] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | -LGB=SELL(55%) | -RF=SELL(49%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:05:30] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | +Momentum=BUY(25%)
-[2026-04-02 13:05:30] [SCANNING  ] ##      Learned: TF_H4:1.0 | TF_M5:0.5 | VWAP:0.5 | TF_D1:-0.5
-[2026-04-02 13:05:30] [SCANNING  ] ##      Score: +0.0155 | Agreement: 47% of 11 | Conf: 36.0%
-[2026-04-02 13:05:30] [SCANNING  ] !!      X Conf 36.0% < 60%
-[2026-04-02 13:05:30] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:05:30] [WAITING   ] .. No signal. Next scan in 60s...
-[2026-04-02 13:06:30] [IDLE      ]    
---- CYCLE 5 | P&L: EUR -10.45 | Peak: EUR +0.00 | SL: -5% (EUR 50.03) | Open: 0 ---
-[2026-04-02 13:06:30] [IDLE      ]    Balance: EUR 990.20 | Equity: EUR 990.20 | Free: EUR 990.20
-[2026-04-02 13:06:31] [SCANNING  ]    [NEWS] 44 headlines | BULLISH (+0.5)
-[2026-04-02 13:06:32] [SCANNING  ]    
-==================================================
-[2026-04-02 13:06:32] [SCANNING  ]      SCANNING: BTCUSD
-[2026-04-02 13:06:32] [SCANNING  ]    ==================================================
-[2026-04-02 13:06:34] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:06:34] [SCANNING  ]        XGB: B acc=54.6% B:52.6% S:31.7%
-[2026-04-02 13:06:34] [SCANNING  ]        LGB: S acc=54.6% B:43.4% S:43.8%
-[2026-04-02 13:06:34] [SCANNING  ]        RF: S acc=48.6% B:30.8% S:37.6%
-[2026-04-02 13:06:34] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:06:34] [SCANNING  ]        BRAIN: FLAT conf=34.1% score=-0.020
-[2026-04-02 13:06:34] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:06:34] [SCANNING  ]        TCN: SELL score=-0.015
-[2026-04-02 13:06:34] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:06:35] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:06:35] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:06:35] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 Trend:-0.40 Momentum:+0.25
-[2026-04-02 13:06:35] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:06:35] [SCANNING  ]        MC: BUY_TP=33% SELL_TP=53% score=-0.702
-[2026-04-02 13:06:35] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:06:35] [SCANNING  ]      --- BTC Algos ---
-[2026-04-02 13:06:36] [SCANNING  ]        STRAT: best=vwap_fade conf=50.0% score=+0.250
-[2026-04-02 13:06:36] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:36] [SCANNING  ]      RESULT: BTCUSD | BUY | Confidence: 29.8% | Base: 29.9%
-[2026-04-02 13:06:36] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:36] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:06:36] [SCANNING  ] !!     X Conf 29.8% < 60%
-[2026-04-02 13:06:36] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:06:36] [SCANNING  ] !!     Direction: BUY | Agreement: 42% of 12 active algos
-[2026-04-02 13:06:36] [SCANNING  ] !!     ML: XGB:B(55%) LGB:S(55%) RF:S(49%)
-[2026-04-02 13:06:36] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:06:36] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 Trend:-0.40 Momentum:+0.25
-[2026-04-02 13:06:36] [SCANNING  ]    
-==================================================
-[2026-04-02 13:06:36] [SCANNING  ]      SCANNING: USDJPY
-[2026-04-02 13:06:36] [SCANNING  ]    ==================================================
-[2026-04-02 13:06:38] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:06:38] [SCANNING  ]        XGB: S acc=56.6% B:31.2% S:54.8%
-[2026-04-02 13:06:38] [SCANNING  ]        LGB: S acc=56.5% B:29.7% S:59.6%
-[2026-04-02 13:06:38] [SCANNING  ]        RF: S acc=46.4% B:35.5% S:36.5%
-[2026-04-02 13:06:38] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:06:38] [SCANNING  ]        BRAIN: DOWN conf=41.6% score=-0.220
-[2026-04-02 13:06:38] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:06:38] [SCANNING  ]        TCN: SELL score=-0.203
-[2026-04-02 13:06:38] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:06:39] [SCANNING  ]        TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:06:39] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:06:39] [SCANNING  ]        ALGOS: MeanRev:-1.00 Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30
-[2026-04-02 13:06:39] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:06:39] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
-[2026-04-02 13:06:39] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:06:39] [SCANNING  ]        NEWS: BEARISH score=-0.219
-[2026-04-02 13:06:39] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:39] [SCANNING  ]      RESULT: USDJPY | SELL | Confidence: 63.0% | Base: 58.1%
-[2026-04-02 13:06:39] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:39] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:06:39] [SCANNING  ] !!     X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:06:39] [SCANNING  ] !!     Direction: SELL | Agreement: 50% of 12 active algos
-[2026-04-02 13:06:39] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:S(46%)
-[2026-04-02 13:06:39] [SCANNING  ] !!     TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:06:39] [SCANNING  ] !!     Algos: MeanRev:-1.00 Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30
-[2026-04-02 13:06:39] [SCANNING  ]    
-==================================================
-[2026-04-02 13:06:39] [SCANNING  ]      SCANNING: XAUUSD
-[2026-04-02 13:06:39] [SCANNING  ]    ==================================================
-[2026-04-02 13:06:41] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:06:41] [SCANNING  ]        XGB: B acc=54.3% B:56.9% S:29.8%
-[2026-04-02 13:06:41] [SCANNING  ]        LGB: S acc=53.6% B:34.9% S:53.2%
-[2026-04-02 13:06:41] [SCANNING  ]        RF: B acc=44.4% B:38.2% S:36.6%
-[2026-04-02 13:06:41] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:06:41] [SCANNING  ]        BRAIN: UP conf=52.8% score=+0.131
-[2026-04-02 13:06:41] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:06:41] [SCANNING  ]        TCN: SELL score=-0.020
-[2026-04-02 13:06:41] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:06:42] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:06:42] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:06:42] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:06:42] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:06:42] [SCANNING  ]        MC: BUY_TP=79% SELL_TP=87% score=-0.226
-[2026-04-02 13:06:42] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:06:42] [SCANNING  ]        NEWS: BEARISH score=-0.385
-[2026-04-02 13:06:42] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:42] [SCANNING  ]      RESULT: XAUUSD | BUY | Confidence: 44.2% | Base: 44.2%
-[2026-04-02 13:06:42] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:42] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:06:42] [SCANNING  ] !!     X Conf 44.2% < 60%
-[2026-04-02 13:06:42] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:06:42] [SCANNING  ] !!     Direction: BUY | Agreement: 54% of 11 active algos
-[2026-04-02 13:06:42] [SCANNING  ] !!     ML: XGB:B(54%) LGB:S(54%) RF:B(44%)
-[2026-04-02 13:06:42] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:06:42] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:06:42] [SCANNING  ]    
-==================================================
-[2026-04-02 13:06:42] [SCANNING  ]      SCANNING: XAGUSD
-[2026-04-02 13:06:42] [SCANNING  ]    ==================================================
-[2026-04-02 13:06:44] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:06:44] [SCANNING  ]        XGB: B acc=53.2% B:71.4% S:16.9%
-[2026-04-02 13:06:44] [SCANNING  ]        LGB: B acc=53.5% B:75.1% S:15.2%
-[2026-04-02 13:06:44] [SCANNING  ]        RF: B acc=49.4% B:36.9% S:36.6%
-[2026-04-02 13:06:44] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:06:45] [SCANNING  ]        BRAIN: UP conf=58.6% score=+0.351
-[2026-04-02 13:06:45] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:06:45] [SCANNING  ]        TCN: BUY score=+0.005
-[2026-04-02 13:06:45] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:06:46] [SCANNING  ]        TF: M5:-- H1:DN H4:DN D1:DN
-[2026-04-02 13:06:46] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:06:46] [SCANNING  ]        ALGOS: VWAP:+0.70 Trend:-0.40 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:06:46] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:06:46] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=1% score=+0.000
-[2026-04-02 13:06:46] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:06:46] [SCANNING  ]        NEWS: BULLISH score=+0.208
-[2026-04-02 13:06:46] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:46] [SCANNING  ]      RESULT: XAGUSD | SELL | Confidence: 28.3% | Base: 30.4%
-[2026-04-02 13:06:46] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:06:46] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:06:46] [SCANNING  ] !!     X Conf 28.3% < 60%
-[2026-04-02 13:06:46] [SCANNING  ] !!     Direction: SELL | Agreement: 28% of 11 active algos
-[2026-04-02 13:06:46] [SCANNING  ] !!     ML: XGB:B(53%) LGB:B(53%) RF:B(49%)
-[2026-04-02 13:06:46] [SCANNING  ] !!     TF: M5:-- H1:DN H4:DN D1:DN
-[2026-04-02 13:06:46] [SCANNING  ] !!     Algos: VWAP:+0.70 Trend:-0.40 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:06:46] [SCANNING  ] ## 
-##################################################
-[2026-04-02 13:06:46] [SCANNING  ] ##   RANKING
-[2026-04-02 13:06:46] [SCANNING  ] ## ##################################################
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##   1. USDJPY   SELL  conf=63.0% [skip]
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##      ML:    +XGB=SELL(57%) | +LGB=SELL(57%) | +RF=SELL(46%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      TF:    -M5=UP | -H1=UP | -H4=UP | -D1=UP
-[2026-04-02 13:06:46] [SCANNING  ] ##      Algos: +MeanRev=SELL(100%) | -Ichimoku=BUY(100%) | -Trend=BUY(80%) | +VWAP=SELL(70%) | +VolRegime=SELL(50%) | -OFI=BUY(30%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      Score: -0.1155 | Agreement: 50% of 12 | Conf: 63.0%
-[2026-04-02 13:06:46] [SCANNING  ] !!      X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##   2. XAUUSD   BUY   conf=44.2% [skip]
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##      ML:    +XGB=BUY(54%) | -LGB=SELL(54%) | +RF=BUY(44%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:06:46] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | +Momentum=BUY(25%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      Learned: TF_H4:1.1 | TF_H1:1.1 | Trend:0.5 | VWAP:0.5 | VolRegime:0.5
-[2026-04-02 13:06:46] [SCANNING  ] ##      Score: +0.0336 | Agreement: 54% of 11 | Conf: 44.2%
-[2026-04-02 13:06:46] [SCANNING  ] !!      X Conf 44.2% < 60%
-[2026-04-02 13:06:46] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##   3. BTCUSD   BUY   conf=29.8% [skip]
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | -LGB=SELL(55%) | -RF=SELL(49%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:06:46] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | -Trend=SELL(40%) | +Momentum=BUY(25%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      Learned: TF_H4:1.0 | TF_M5:0.5 | VWAP:0.5 | TF_D1:-0.5
-[2026-04-02 13:06:46] [SCANNING  ] ##      Score: +0.0025 | Agreement: 42% of 12 | Conf: 29.8%
-[2026-04-02 13:06:46] [SCANNING  ] !!      X Conf 29.8% < 60%
-[2026-04-02 13:06:46] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##   4. XAGUSD   SELL  conf=28.3% [skip]
-[2026-04-02 13:06:46] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:06:46] [SCANNING  ] ##      ML:    -XGB=BUY(53%) | -LGB=BUY(53%) | -RF=BUY(49%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      TF:    .M5=-- | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:06:46] [SCANNING  ] ##      Algos: -VWAP=BUY(70%) | +Trend=SELL(40%) | -Momentum=BUY(25%) | -Ichimoku=BUY(10%)
-[2026-04-02 13:06:46] [SCANNING  ] ##      Learned: ML_XGB:1.7 | ML_LGB:1.7 | ML_RF:1.2 | MeanRev:0.5 | Trend:0.5 | VolRegime:0.5
-[2026-04-02 13:06:46] [SCANNING  ] ##      Score: -0.0529 | Agreement: 28% of 11 | Conf: 28.3%
-[2026-04-02 13:06:46] [SCANNING  ] !!      X Conf 28.3% < 60%
-[2026-04-02 13:06:46] [WAITING   ] .. No signal. Next scan in 60s...
-[2026-04-02 13:07:46] [IDLE      ]    
---- CYCLE 6 | P&L: EUR -10.45 | Peak: EUR +0.00 | SL: -5% (EUR 50.03) | Open: 0 ---
-[2026-04-02 13:07:46] [IDLE      ]    Balance: EUR 990.20 | Equity: EUR 990.20 | Free: EUR 990.20
-[2026-04-02 13:07:47] [SCANNING  ]    [NEWS] 44 headlines | BULLISH (+0.5)
-[2026-04-02 13:07:47] [SCANNING  ]    
-==================================================
-[2026-04-02 13:07:47] [SCANNING  ]      SCANNING: BTCUSD
-[2026-04-02 13:07:47] [SCANNING  ]    ==================================================
-[2026-04-02 13:07:49] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:07:49] [SCANNING  ]        XGB: B acc=54.6% B:61.5% S:25.7%
-[2026-04-02 13:07:49] [SCANNING  ]        LGB: B acc=54.6% B:49.6% S:37.7%
-[2026-04-02 13:07:49] [SCANNING  ]        RF: S acc=48.6% B:31.7% S:40.2%
-[2026-04-02 13:07:49] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:07:49] [SCANNING  ]        BRAIN: FLAT conf=34.1% score=-0.020
-[2026-04-02 13:07:49] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:07:49] [SCANNING  ]        TCN: SELL score=-0.015
-[2026-04-02 13:07:49] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:07:50] [SCANNING  ]        TF: M5:-- H1:DN H4:DN D1:DN
-[2026-04-02 13:07:50] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:07:50] [SCANNING  ]        ALGOS: Trend:-0.80 VWAP:+0.70 Ichimoku:-0.40 Momentum:+0.25
-[2026-04-02 13:07:50] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:07:50] [SCANNING  ]        MC: BUY_TP=34% SELL_TP=54% score=-0.690
-[2026-04-02 13:07:50] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:07:50] [SCANNING  ]      --- BTC Algos ---
-[2026-04-02 13:07:50] [SCANNING  ]        STRAT: best=trend_follow conf=48.1% score=-0.241
-[2026-04-02 13:07:50] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:07:50] [SCANNING  ]      RESULT: BTCUSD | SELL | Confidence: 68.3% | Base: 59.5%
-[2026-04-02 13:07:50] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:07:50] [SCANNING  ] >>   SAFETY: ALL PASSED
-[2026-04-02 13:07:51] [SCANNING  ]    
-==================================================
-[2026-04-02 13:07:51] [SCANNING  ]      SCANNING: USDJPY
-[2026-04-02 13:07:51] [SCANNING  ]    ==================================================
-[2026-04-02 13:07:52] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:07:52] [SCANNING  ]        XGB: S acc=56.6% B:29.6% S:55.8%
-[2026-04-02 13:07:52] [SCANNING  ]        LGB: S acc=56.5% B:26.6% S:62.6%
-[2026-04-02 13:07:52] [SCANNING  ]        RF: S acc=46.4% B:34.8% S:37.2%
-[2026-04-02 13:07:52] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:07:52] [SCANNING  ]        BRAIN: DOWN conf=41.6% score=-0.219
-[2026-04-02 13:07:52] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:07:52] [SCANNING  ]        TCN: SELL score=-0.203
-[2026-04-02 13:07:52] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:07:54] [SCANNING  ]        TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:07:54] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:07:54] [SCANNING  ]        ALGOS: MeanRev:-1.00 Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:07:54] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:07:54] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=0% score=+0.000
-[2026-04-02 13:07:54] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:07:54] [SCANNING  ]        NEWS: BEARISH score=-0.219
-[2026-04-02 13:07:54] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:07:54] [SCANNING  ]      RESULT: USDJPY | SELL | Confidence: 63.4% | Base: 58.5%
-[2026-04-02 13:07:54] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:07:54] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:07:54] [SCANNING  ] !!     X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:07:54] [SCANNING  ] !!     Direction: SELL | Agreement: 50% of 12 active algos
-[2026-04-02 13:07:54] [SCANNING  ] !!     ML: XGB:S(57%) LGB:S(57%) RF:S(46%)
-[2026-04-02 13:07:54] [SCANNING  ] !!     TF: M5:UP H1:UP H4:UP D1:UP
-[2026-04-02 13:07:54] [SCANNING  ] !!     Algos: MeanRev:-1.00 Ichimoku:+1.00 Trend:+0.80 VWAP:-0.70 VolRegime:-0.50 OFI:+0.30 Momentum:+0.25
-[2026-04-02 13:07:54] [SCANNING  ]    
-==================================================
-[2026-04-02 13:07:54] [SCANNING  ]      SCANNING: XAUUSD
-[2026-04-02 13:07:54] [SCANNING  ]    ==================================================
-[2026-04-02 13:07:56] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:07:56] [SCANNING  ]        XGB: B acc=54.3% B:59.5% S:24.5%
-[2026-04-02 13:07:56] [SCANNING  ]        LGB: S acc=53.6% B:40.5% S:46.0%
-[2026-04-02 13:07:56] [SCANNING  ]        RF: B acc=44.4% B:38.8% S:38.2%
-[2026-04-02 13:07:56] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:07:56] [SCANNING  ]        BRAIN: UP conf=52.8% score=+0.132
-[2026-04-02 13:07:56] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:07:56] [SCANNING  ]        TCN: SELL score=-0.020
-[2026-04-02 13:07:56] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:07:57] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:07:57] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:07:57] [SCANNING  ]        ALGOS: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:07:57] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:07:57] [SCANNING  ]        MC: BUY_TP=77% SELL_TP=89% score=-0.292
-[2026-04-02 13:07:57] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:07:57] [SCANNING  ]        NEWS: BEARISH score=-0.382
-[2026-04-02 13:07:57] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:07:57] [SCANNING  ]      RESULT: XAUUSD | BUY | Confidence: 45.1% | Base: 45.2%
-[2026-04-02 13:07:57] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:07:57] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:07:57] [SCANNING  ] !!     X Conf 45.1% < 60%
-[2026-04-02 13:07:57] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:07:57] [SCANNING  ] !!     Direction: BUY | Agreement: 53% of 11 active algos
-[2026-04-02 13:07:57] [SCANNING  ] !!     ML: XGB:B(54%) LGB:S(54%) RF:B(44%)
-[2026-04-02 13:07:57] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:07:57] [SCANNING  ] !!     Algos: Ichimoku:+0.70 VWAP:+0.70 Momentum:+0.25
-[2026-04-02 13:07:57] [SCANNING  ]    
-==================================================
-[2026-04-02 13:07:57] [SCANNING  ]      SCANNING: XAGUSD
-[2026-04-02 13:07:57] [SCANNING  ]    ==================================================
-[2026-04-02 13:07:59] [SCANNING  ]      --- ML Models ---
-[2026-04-02 13:07:59] [SCANNING  ]        XGB: B acc=53.2% B:72.1% S:17.0%
-[2026-04-02 13:07:59] [SCANNING  ]        LGB: B acc=53.5% B:74.8% S:15.6%
-[2026-04-02 13:07:59] [SCANNING  ]        RF: S acc=49.4% B:35.1% S:36.7%
-[2026-04-02 13:07:59] [SCANNING  ]      --- Neural Brain ---
-[2026-04-02 13:08:00] [SCANNING  ]        BRAIN: UP conf=58.6% score=+0.352
-[2026-04-02 13:08:00] [SCANNING  ]      --- TCN ---
-[2026-04-02 13:08:00] [SCANNING  ]        TCN: BUY score=+0.005
-[2026-04-02 13:08:00] [SCANNING  ]      --- Timeframes ---
-[2026-04-02 13:08:01] [SCANNING  ]        TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:08:01] [SCANNING  ]      --- Algorithms ---
-[2026-04-02 13:08:01] [SCANNING  ]        ALGOS: VWAP:+0.70 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:08:01] [SCANNING  ]      --- Monte Carlo ---
-[2026-04-02 13:08:01] [SCANNING  ]        MC: BUY_TP=0% SELL_TP=1% score=+0.000
-[2026-04-02 13:08:01] [SCANNING  ]      --- Smart Money ---
-[2026-04-02 13:08:02] [SCANNING  ]        NEWS: BULLISH score=+0.208
-[2026-04-02 13:08:02] [SCANNING  ]    
-- - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:08:02] [SCANNING  ]      RESULT: XAGUSD | BUY | Confidence: 52.9% | Base: 48.3%
-[2026-04-02 13:08:02] [SCANNING  ]    - - - - - - - - - - - - - - - - - - - - - - - - - 
-[2026-04-02 13:08:02] [SCANNING  ] !!   SAFETY: BLOCKED
-[2026-04-02 13:08:02] [SCANNING  ] !!     X Conf 52.9% < 60%
-[2026-04-02 13:08:02] [SCANNING  ] !!     X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:08:02] [SCANNING  ] !!     Direction: BUY | Agreement: 67% of 11 active algos
-[2026-04-02 13:08:02] [SCANNING  ] !!     ML: XGB:B(53%) LGB:B(53%) RF:S(49%)
-[2026-04-02 13:08:02] [SCANNING  ] !!     TF: M5:UP H1:DN H4:DN D1:DN
-[2026-04-02 13:08:02] [SCANNING  ] !!     Algos: VWAP:+0.70 Momentum:+0.25 Ichimoku:+0.10
-[2026-04-02 13:08:02] [SCANNING  ] ## 
-##################################################
-[2026-04-02 13:08:02] [SCANNING  ] ##   RANKING
-[2026-04-02 13:08:02] [SCANNING  ] ## ##################################################
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##   1. BTCUSD   SELL  conf=68.3% [>>> TRADE <<<]
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##      ML:    -XGB=BUY(55%) | -LGB=BUY(55%) | +RF=SELL(49%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      TF:    .M5=-- | +H1=DN | +H4=DN | +D1=DN
-[2026-04-02 13:08:02] [SCANNING  ] ##      Algos: +Trend=SELL(80%) | -VWAP=BUY(70%) | +Ichimoku=SELL(40%) | -Momentum=BUY(25%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      Learned: TF_H4:1.0 | ML_RF:1.0 | TF_M5:0.5 | VWAP:0.5 | TF_D1:-0.5
-[2026-04-02 13:08:02] [SCANNING  ] ##      Score: -0.0829 | Agreement: 61% of 11 | Conf: 68.3%
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##   2. USDJPY   SELL  conf=63.4% [skip]
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##      ML:    +XGB=SELL(57%) | +LGB=SELL(57%) | +RF=SELL(46%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      TF:    -M5=UP | -H1=UP | -H4=UP | -D1=UP
-[2026-04-02 13:08:02] [SCANNING  ] ##      Algos: +MeanRev=SELL(100%) | -Ichimoku=BUY(100%) | -Trend=BUY(80%) | +VWAP=SELL(70%) | +VolRegime=SELL(50%) | -OFI=BUY(30%) | -Momentum=BUY(25%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      Score: -0.1177 | Agreement: 50% of 12 | Conf: 63.4%
-[2026-04-02 13:08:02] [SCANNING  ] !!      X Against the flow: signal=SELL but M5=UP, H1=UP, H4=UP, D1=UP oppose
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##   3. XAGUSD   BUY   conf=52.9% [skip]
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##      ML:    +XGB=BUY(53%) | +LGB=BUY(53%) | -RF=SELL(49%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:08:02] [SCANNING  ] ##      Algos: +VWAP=BUY(70%) | +Momentum=BUY(25%) | +Ichimoku=BUY(10%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      Learned: ML_XGB:1.7 | ML_LGB:1.7 | ML_RF:1.2 | MeanRev:0.5 | Trend:0.5 | VolRegime:0.5
-[2026-04-02 13:08:02] [SCANNING  ] ##      Score: +0.0077 | Agreement: 67% of 11 | Conf: 52.9%
-[2026-04-02 13:08:02] [SCANNING  ] !!      X Conf 52.9% < 60%
-[2026-04-02 13:08:02] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##   4. XAUUSD   BUY   conf=45.1% [skip]
-[2026-04-02 13:08:02] [SCANNING  ] ##   ____________________________________________________________
-[2026-04-02 13:08:02] [SCANNING  ] ##      ML:    +XGB=BUY(54%) | -LGB=SELL(54%) | +RF=BUY(44%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      TF:    +M5=UP | -H1=DN | -H4=DN | -D1=DN
-[2026-04-02 13:08:02] [SCANNING  ] ##      Algos: +Ichimoku=BUY(70%) | +VWAP=BUY(70%) | +Momentum=BUY(25%)
-[2026-04-02 13:08:02] [SCANNING  ] ##      Learned: TF_H4:1.2 | TF_H1:1.1 | Trend:0.5 | VWAP:0.5 | VolRegime:0.5
-[2026-04-02 13:08:02] [SCANNING  ] ##      Score: +0.0394 | Agreement: 53% of 11 | Conf: 45.1%
-[2026-04-02 13:08:02] [SCANNING  ] !!      X Conf 45.1% < 60%
-[2026-04-02 13:08:02] [SCANNING  ] !!      X Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose
-[2026-04-02 13:08:02] [SCANNING  ] ## Best signal: BTCUSD conf=68.3%
-[2026-04-02 13:08:02] [SCANNING  ] $$   Autopilot ON — executing BTCUSD...
-[2026-04-02 13:08:02] [SCANNING  ] >>   M1 Timing: OK_TO_ENTER (score=+0.250)
-[2026-04-02 13:08:02] [SCANNING  ] >>     micro_momentum=AGREE | volume_spike=LOW (0.0x) | micro_sr=NEAR_SUPPORT (-0.001%) | candle_pattern=THREE_CROWS | micro_rsi=OVERSOLD (18) — bad for sell | tick_accel=ACCELERATING_DOWN | spread=TIGHT (0.018%) | ema_cross=BELOW (bearish) | engulfing=NONE | streak=0 — against us | bb_squeeze=NORMAL (0.102%) | micro_vwap=BELOW_VWAP (-0.118%)
-[2026-04-02 13:08:02] [SCANNING  ] $$ ==================================================
-[2026-04-02 13:08:02] [SCANNING  ] $$   OPEN: SELL BTCUSD | Conf: 68.3%
-[2026-04-02 13:08:02] [SCANNING  ] $$   Volume: 0.75 | Balance: EUR 990.20 (1.5% of BTCUSD) | Coeff: 2.0
-[2026-04-02 13:08:02] [SCANNING  ] $$   Entry: 66348.59000
-[2026-04-02 13:08:02] [SCANNING  ] $$   TP: 66335.38733 (+EUR 9.90 = 1% balance)
-[2026-04-02 13:08:02] [SCANNING  ] $$   SL: 66414.60333 (-EUR 49.51 = 5% balance)
-[2026-04-02 13:08:02] [SCANNING  ] $$   Trail: activates at +1%, trails 0.5%
-[2026-04-02 13:08:02] [SCANNING  ] $$ ==================================================
+[2026-04-02 20:33:34] [SCANNING  ] ##   RANKING
+[2026-04-02 20:33:34] [SCANNING  ] ## ##################################################
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##   1. XAUUSD   BUY   conf=71.2% [skip]
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##      ML:    +XGB=BUY(54%) | +LGB=BUY(54%) | +RF=BUY(44%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      TF:    .M5=-- | .H1=-- | .H4=-- | .D1=--
+[2026-04-02 20:33:34] [SCANNING  ] ##      Algos: +VWAP=BUY(70%) | +Trend=BUY(40%) | +Ichimoku=BUY(10%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      Learned: TF_H4:1.0 | VolRegime:0.5
+[2026-04-02 20:33:34] [SCANNING  ] ##      Score: +0.0487 | Agreement: 83% of 6 | Conf: 71.2%
+[2026-04-02 20:33:34] [SCANNING  ] !!      X Already have open position on XAUUSD
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##   2. EURUSD   BUY   conf=67.3% [skip]
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##      ML:    +XGB=BUY(55%) | +LGB=BUY(55%) | -RF=SELL(48%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      TF:    -M5=DN | .H1=-- | -H4=DN | -D1=DN
+[2026-04-02 20:33:34] [SCANNING  ] ##      Algos: -Ichimoku=SELL(100%) | +MeanRev=BUY(75%) | +VWAP=BUY(70%) | +VolRegime=BUY(50%) | -Trend=SELL(40%) | -OFI=SELL(30%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      Learned: MeanRev:1.7 | VolRegime:1.6 | Ichimoku:0.5 | Momentum:0.5 | TF_H1:0.5
+[2026-04-02 20:33:34] [SCANNING  ] ##      Score: +0.1197 | Agreement: 51% of 11 | Conf: 67.3%
+[2026-04-02 20:33:34] [SCANNING  ] !!      X Against the flow: signal=BUY but M5=DN, H4=DN, D1=DN oppose
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##   3. USDJPY   BUY   conf=65.6% [skip]
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##      ML:    -XGB=SELL(57%) | -LGB=SELL(57%) | -RF=SELL(46%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      TF:    +M5=UP | .H1=-- | +H4=UP | +D1=UP
+[2026-04-02 20:33:34] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | -S/R=SELL(90%) | +Trend=BUY(80%) | -MeanRev=SELL(75%) | -VWAP=SELL(70%) | -VolRegime=SELL(50%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      Learned: TF_H4:1.4 | TF_D1:1.4 | MeanRev:0.5 | Momentum:0.5 | VWAP:0.5 | VolRegime:0.5
+[2026-04-02 20:33:34] [SCANNING  ] ##      Score: +0.1671 | Agreement: 53% of 10 | Conf: 65.6%
+[2026-04-02 20:33:34] [SCANNING  ] !!      X Already have open position on USDJPY
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##   4. XAGUSD   BUY   conf=51.0% [skip]
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##      ML:    -XGB=SELL(53%) | -LGB=SELL(53%) | -RF=SELL(49%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      TF:    +M5=UP | +H1=UP | -H4=DN | -D1=DN
+[2026-04-02 20:33:34] [SCANNING  ] ##      Algos: +Ichimoku=BUY(100%) | +Trend=BUY(80%) | +VWAP=BUY(70%) | -Momentum=SELL(25%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      Learned: ML_LGB:1.5 | ML_XGB:1.4 | ML_RF:1.3 | MeanRev:0.5 | TF_D1:0.5 | Divergence:-0.5
+[2026-04-02 20:33:34] [SCANNING  ] ##      Score: +0.1166 | Agreement: 34% of 11 | Conf: 51.0%
+[2026-04-02 20:33:34] [SCANNING  ] !!      X Conf 51.0% < 75%
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##   5. BTCUSD   SELL  conf=40.6% [skip]
+[2026-04-02 20:33:34] [SCANNING  ] ##   ____________________________________________________________
+[2026-04-02 20:33:34] [SCANNING  ] ##      ML:    -XGB=BUY(55%) | -LGB=BUY(55%) | -RF=BUY(49%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      TF:    +M5=DN | .H1=-- | +H4=DN | +D1=DN
+[2026-04-02 20:33:34] [SCANNING  ] ##      Algos: -MeanRev=BUY(75%) | +Ichimoku=SELL(70%) | -VWAP=BUY(70%) | -VolRegime=BUY(50%) | +Trend=SELL(40%) | +Momentum=SELL(25%)
+[2026-04-02 20:33:34] [SCANNING  ] ##      Learned: ML_RF:1.1 | TF_D1:-0.5
+[2026-04-02 20:33:34] [SCANNING  ] ##      Score: -0.0487 | Agreement: 43% of 12 | Conf: 40.6%
+[2026-04-02 20:33:34] [SCANNING  ] !!      X Conf 40.6% < 60%
+[2026-04-02 20:33:34] [WAITING   ] .. No signal. Next scan in 60s...
+[2026-04-02 20:33:58] [WAITING   ] !! RALPH STOPPED.
+[2026-04-02 20:33:58] [WAITING   ]    Ralph goes home. Bye!

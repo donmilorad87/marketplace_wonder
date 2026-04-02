@@ -319,6 +319,140 @@ def get_m1_timing(symbol, direction, n_bars=100):
         else:
             signals['micro_vwap'] = f'AT_VWAP ({vwap_dist:+.3f}%)'
 
+    # 14. MACD MICRO (3/7/3 on M1 — fast MACD for micro momentum shifts)
+    if len(close) >= 15:
+        ema3 = pd.Series(close).ewm(span=3).mean().values
+        ema7 = pd.Series(close).ewm(span=7).mean().values
+        macd_line = ema3 - ema7
+        macd_signal = pd.Series(macd_line).ewm(span=3).mean().values
+        macd_hist = macd_line[-1] - macd_signal[-1]
+        macd_hist_prev = macd_line[-2] - macd_signal[-2]
+
+        if direction == 1 and macd_hist > 0 and macd_hist > macd_hist_prev:
+            signals['micro_macd'] = f'BULLISH_RISING ({macd_hist:.4f})'
+            score += 0.15
+        elif direction == -1 and macd_hist < 0 and macd_hist < macd_hist_prev:
+            signals['micro_macd'] = f'BEARISH_FALLING ({macd_hist:.4f})'
+            score += 0.15
+        elif direction == 1 and macd_hist_prev < 0 and macd_hist > 0:
+            signals['micro_macd'] = 'BULLISH_CROSS'
+            score += 0.2
+        elif direction == -1 and macd_hist_prev > 0 and macd_hist < 0:
+            signals['micro_macd'] = 'BEARISH_CROSS'
+            score += 0.2
+        elif direction == 1 and macd_hist < 0:
+            signals['micro_macd'] = f'BEARISH ({macd_hist:.4f}) — wrong side'
+            score -= 0.1
+        elif direction == -1 and macd_hist > 0:
+            signals['micro_macd'] = f'BULLISH ({macd_hist:.4f}) — wrong side'
+            score -= 0.1
+        else:
+            signals['micro_macd'] = f'FLAT ({macd_hist:.4f})'
+
+    # 15. STOCHASTIC MICRO (5/3/3 on M1)
+    if len(close) >= 10:
+        lowest_low = pd.Series(low).rolling(5).min().values
+        highest_high = pd.Series(high).rolling(5).max().values
+        if highest_high[-1] != lowest_low[-1]:
+            stoch_k = ((close[-1] - lowest_low[-1]) / (highest_high[-1] - lowest_low[-1])) * 100
+        else:
+            stoch_k = 50
+
+        if direction == 1 and stoch_k < 20:
+            signals['micro_stoch'] = f'OVERSOLD ({stoch_k:.0f})'
+            score += 0.15
+        elif direction == -1 and stoch_k > 80:
+            signals['micro_stoch'] = f'OVERBOUGHT ({stoch_k:.0f})'
+            score += 0.15
+        elif direction == 1 and stoch_k > 85:
+            signals['micro_stoch'] = f'OVERBOUGHT ({stoch_k:.0f}) — bad for buy'
+            score -= 0.1
+        elif direction == -1 and stoch_k < 15:
+            signals['micro_stoch'] = f'OVERSOLD ({stoch_k:.0f}) — bad for sell'
+            score -= 0.1
+        else:
+            signals['micro_stoch'] = f'NEUTRAL ({stoch_k:.0f})'
+
+    # 16. PRICE VELOCITY (speed of price change — fast move = strong conviction)
+    if len(close) >= 5:
+        # Price change per bar over last 5 bars vs last 20 bars
+        vel_5 = abs(close[-1] - close[-5]) / 5
+        vel_20 = abs(close[-1] - close[-min(20, len(close))]) / min(20, len(close)) if len(close) >= 20 else vel_5
+
+        if vel_20 > 0:
+            vel_ratio = vel_5 / vel_20
+        else:
+            vel_ratio = 1.0
+
+        # Check if velocity is in our direction
+        vel_dir = 1 if close[-1] > close[-5] else -1
+        if vel_ratio > 2.0 and vel_dir == direction:
+            signals['price_velocity'] = f'FAST_IN_DIR ({vel_ratio:.1f}x)'
+            score += 0.15
+        elif vel_ratio > 2.0 and vel_dir != direction:
+            signals['price_velocity'] = f'FAST_AGAINST ({vel_ratio:.1f}x)'
+            score -= 0.15
+        elif vel_ratio < 0.5:
+            signals['price_velocity'] = f'SLOWING ({vel_ratio:.1f}x)'
+        else:
+            signals['price_velocity'] = f'NORMAL ({vel_ratio:.1f}x)'
+
+    # 17. DELTA VOLUME (buy vs sell volume per bar using open/close direction)
+    if len(close) >= 10 and len(volume) >= 10:
+        buy_vol = 0
+        sell_vol = 0
+        open_vals = df['open'].values
+        for i in range(-10, 0):
+            if close[i] >= open_vals[i]:
+                buy_vol += volume[i]
+            else:
+                sell_vol += volume[i]
+
+        total_delta_vol = buy_vol + sell_vol
+        if total_delta_vol > 0:
+            delta = (buy_vol - sell_vol) / total_delta_vol
+            if direction == 1 and delta > 0.3:
+                signals['delta_volume'] = f'BUY_DOMINANT ({delta:+.2f})'
+                score += 0.1
+            elif direction == -1 and delta < -0.3:
+                signals['delta_volume'] = f'SELL_DOMINANT ({delta:+.2f})'
+                score += 0.1
+            elif direction == 1 and delta < -0.3:
+                signals['delta_volume'] = f'SELL_DOMINANT ({delta:+.2f}) — against'
+                score -= 0.1
+            elif direction == -1 and delta > 0.3:
+                signals['delta_volume'] = f'BUY_DOMINANT ({delta:+.2f}) — against'
+                score -= 0.1
+            else:
+                signals['delta_volume'] = f'BALANCED ({delta:+.2f})'
+
+    # 18. PIVOT POINTS (classic floor pivots from M1 data)
+    if len(close) >= 60:
+        # Use last 60 M1 bars (~1 hour) for pivot calculation
+        pivot_high = np.max(high[-60:])
+        pivot_low = np.min(low[-60:])
+        pivot_close = close[-1]
+        pivot = (pivot_high + pivot_low + pivot_close) / 3
+        r1 = 2 * pivot - pivot_low
+        s1 = 2 * pivot - pivot_high
+
+        dist_to_pivot = (close[-1] - pivot) / pivot * 100
+
+        if direction == 1 and close[-1] > pivot and close[-1] < r1:
+            signals['pivot'] = f'ABOVE_PIVOT -> R1 ({dist_to_pivot:+.3f}%)'
+            score += 0.05
+        elif direction == -1 and close[-1] < pivot and close[-1] > s1:
+            signals['pivot'] = f'BELOW_PIVOT -> S1 ({dist_to_pivot:+.3f}%)'
+            score += 0.05
+        elif direction == 1 and close[-1] < s1:
+            signals['pivot'] = f'BELOW_S1 ({dist_to_pivot:+.3f}%) — deep discount'
+            score += 0.1
+        elif direction == -1 and close[-1] > r1:
+            signals['pivot'] = f'ABOVE_R1 ({dist_to_pivot:+.3f}%) — overextended'
+            score += 0.1
+        else:
+            signals['pivot'] = f'AT_PIVOT ({dist_to_pivot:+.3f}%)'
+
     # Clamp score
     score = max(-1.0, min(1.0, score))
 
@@ -431,7 +565,7 @@ def get_order_book_pressure(symbol):
 
 def get_combined_micro_score(symbol, direction):
     """
-    Combine M1 timing + order book into a single micro-score.
+    Combine M1 timing + MT5 order book + exchange flow into a single micro-score.
     Used by Ralph to decide if NOW is a good moment to enter.
 
     Returns: dict with combined score, all details
@@ -439,14 +573,34 @@ def get_combined_micro_score(symbol, direction):
     m1 = get_m1_timing(symbol, direction)
     book = get_order_book_pressure(symbol)
 
-    # Combine: 60% M1 timing, 40% order book (if available)
-    if book['available']:
-        # Order book direction: does pressure agree with our direction?
+    # Get exchange flow data (Binance, Bybit, Coinbase, OKX)
+    exchange = {'score': 0, 'available': False}
+    try:
+        from exchange_flow import get_exchange_flow_score
+        exchange = get_exchange_flow_score(symbol, direction)
+    except:
+        pass
+
+    # Combine: weights depend on what's available
+    # M1 timing = always available
+    # MT5 order book = sometimes available
+    # Exchange flow = available for crypto only
+    if exchange['available'] and book['available']:
+        # All three: 40% M1, 25% exchange, 20% MT5 book
         book_agrees = (book['score'] > 0 and direction == 1) or (book['score'] < 0 and direction == -1)
-        book_component = abs(book['score']) if book_agrees else -abs(book['score'])
-        combined = m1['score'] * 0.6 + book_component * 0.4
+        book_comp = abs(book['score']) if book_agrees else -abs(book['score'])
+        combined = m1['score'] * 0.40 + exchange['score'] * 0.35 + book_comp * 0.25
+    elif exchange['available']:
+        # M1 + exchange: 50% M1, 50% exchange
+        combined = m1['score'] * 0.50 + exchange['score'] * 0.50
+    elif book['available']:
+        # M1 + MT5 book: 60% M1, 40% book
+        book_agrees = (book['score'] > 0 and direction == 1) or (book['score'] < 0 and direction == -1)
+        book_comp = abs(book['score']) if book_agrees else -abs(book['score'])
+        combined = m1['score'] * 0.60 + book_comp * 0.40
     else:
-        combined = m1['score']  # no book data, use M1 only
+        # M1 only
+        combined = m1['score']
 
     combined = max(-1.0, min(1.0, combined))
 
@@ -464,4 +618,5 @@ def get_combined_micro_score(symbol, direction):
         'recommendation': rec,
         'm1': m1,
         'order_book': book,
+        'exchange_flow': exchange,
     }

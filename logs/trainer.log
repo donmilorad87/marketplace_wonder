@@ -1,18 +1,27 @@
-[PROCESS] Starting trainer.py USDCHF at 2026-04-02T10:52:41.447618
-[2026-04-02 12:52:50] 
+[PROCESS] Starting trainer.py ETHUSD at 2026-04-02T17:44:22.600045
+[2026-04-02 19:44:30] 
 ============================================================
-[2026-04-02 12:52:50]   TRAINER — Full Learning Pipeline
-[2026-04-02 12:52:50]   Downloads 1 year data | Trains ALL models | Stores in DB
-[2026-04-02 12:52:50] ============================================================
-[2026-04-02 12:52:50] [OK] Connected | Balance: EUR 1160.16
-[2026-04-02 12:52:50]   Instruments to train: 1
-[2026-04-02 12:52:50]     - USDCHF
-[2026-04-02 12:52:50] 
-[1/1] TRAINING USDCHF (no model)
-[2026-04-02 12:52:50]   Downloading data...
-[2026-04-02 12:53:28]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
-[2026-04-02 12:53:28] 
+[2026-04-02 19:44:30]   TRAINER — Full Learning Pipeline
+[2026-04-02 19:44:30]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-02 19:44:30] ============================================================
+[2026-04-02 19:44:30] [OK] Connected | Balance: EUR 775.88
+[2026-04-02 19:44:30]   Instruments to train: 1
+[2026-04-02 19:44:30]     - ETHUSD
+[2026-04-02 19:44:30] 
+[1/1] TRAINING ETHUSD (no model)
+[2026-04-02 19:44:30]   Downloading data...
+[2026-04-02 19:44:30]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-02 19:44:30] 
 ==================================================
-[2026-04-02 12:53:28]   TRAINING: USDCHF
-[2026-04-02 12:53:28] ==================================================
-[2026-04-02 12:53:28]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-02 19:44:30]   TRAINING: ETHUSD
+[2026-04-02 19:44:30] ==================================================
+[2026-04-02 19:44:30]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-02 19:46:01]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-02 19:46:46]     XGB: acc=53.1%
+[2026-04-02 19:47:05]     LGB: acc=53.6%
+[2026-04-02 19:47:10]     RF:  acc=46.7%
+[2026-04-02 19:47:10]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-02 19:48:47]     BRAIN: acc=48.4%
+[2026-04-02 19:48:47]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-02 20:00:28]     TCN: acc=41.2%
+[2026-04-02 20:00:28]   [5/6] Training Strategy Selector...
