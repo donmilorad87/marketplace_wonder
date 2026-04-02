@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-04-02T11:08:02.263041",
+  "symbol": "XAGUSD",
+  "master": {
+    "direction": "BUY",
+    "confidence": 52.9,
+    "score": 0.0077,
+    "passed_safety": false,
+    "block_reasons": [
+      "Conf 52.9% < 60%",
+      "Against the flow: signal=BUY but H1=DN, H4=DN, D1=DN oppose"
+    ]
+  },
+  "account": {
+    "balance": 990.2,
+    "equity": 990.2
+  },
+  "ml_models": {
+    "XGB": {
+      "prediction": "BUY",
+      "accuracy": 53.2,
+      "buy_prob": 72.1,
+      "sell_prob": 17.0
+    },
+    "LGB": {
+      "prediction": "BUY",
+      "accuracy": 53.5,
+      "buy_prob": 74.8,
+      "sell_prob": 15.6
+    },
+    "RF": {
+      "prediction": "SELL",
+      "accuracy": 49.4,
+      "buy_prob": 35.1,
+      "sell_prob": 36.7
+    }
+  },
+  "algo_scores": {
+    "MeanRev": {
+      "score": 

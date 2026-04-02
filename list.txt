@@ -1,0 +1,157 @@
+# Trading Instrument List
+# ======================
+# Format: STATUS,SYMBOL,CATEGORY,VOLUME,TP_TARGET
+# STATUS: enabled / disabled
+# Lines starting with # are comments
+# Ralph reads this file and skips disabled instruments
+#
+# First 30: Our main instruments (enabled by default)
+# After that: All other available instruments (disabled by default)
+# To enable/disable: just change "enabled" to "disabled" or vice versa
+
+# ============================================================
+# CRYPTO — Main (12)
+# ============================================================
+enabled,BTCUSD,crypto,0.01,80
+enabled,ETHUSD,crypto,0.5,8
+enabled,SOLUSD,crypto,3.0,0.8
+enabled,XRPUSD,crypto,30.0,0.008
+enabled,ADAUSD,crypto,30.0,0.005
+enabled,LTCUSD,crypto,3.0,0.8
+enabled,DOGUSD,crypto,50.0,0.003
+enabled,BNBUSD,crypto,0.5,5
+enabled,DOTUSD,crypto,20.0,0.02
+enabled,LNKUSD,crypto,5.0,0.1
+enabled,AVXUSD,crypto,5.0,0.1
+enabled,UNIUSD,crypto,10.0,0.03
+
+# ============================================================
+# FOREX — Main (10)
+# ============================================================
+enabled,EURUSD,forex,0.1,0.0015
+enabled,GBPUSD,forex,0.1,0.0015
+enabled,USDJPY,forex,0.1,0.15
+enabled,USDCHF,forex,0.1,0.0015
+enabled,AUDUSD,forex,0.1,0.0015
+enabled,NZDUSD,forex,0.1,0.0015
+enabled,USDCAD,forex,0.1,0.0015
+enabled,EURGBP,forex,0.1,0.0012
+enabled,EURJPY,forex,0.1,0.15
+enabled,GBPJPY,forex,0.1,0.15
+
+# ============================================================
+# COMMODITIES — Main (4)
+# ============================================================
+enabled,XAUUSD,commodities,0.01,3.0
+enabled,XAGUSD,commodities,0.1,0.05
+enabled,XTIUSD,commodities,0.1,0.3
+enabled,XBRUSD,commodities,0.1,0.3
+
+# ============================================================
+# INDICES — Main (4)
+# ============================================================
+enabled,US500,indices,0.1,5.0
+enabled,US30,indices,0.1,30.0
+enabled,USTEC,indices,0.1,15.0
+enabled,DE40,indices,0.1,10.0
+
+# ============================================================
+# CRYPTO — Extra (disabled by default)
+# ============================================================
+disabled,AAVEUSD,crypto,0.3,0.5
+disabled,1INCHUSD,crypto,100.0,0.001
+disabled,ALGOUSD,crypto,100.0,0.001
+disabled,APTUSD,crypto,30.0,0.01
+disabled,ARBUSD,crypto,100.0,0.001
+disabled,ATOMUSD,crypto,20.0,0.02
+disabled,BCHUSD,crypto,0.1,3.0
+disabled,CAKEUSD,crypto,20.0,0.01
+disabled,COMPUSD,crypto,2.0,0.15
+disabled,CRVUSD,crypto,50.0,0.003
+disabled,DYDXUSD,crypto,100.0,0.001
+disabled,ENAUSD,crypto,100.0,0.001
+disabled,ENSUSD,crypto,5.0,0.05
+disabled,ETCUSD,crypto,5.0,0.08
+disabled,FETUSD,crypto,50.0,0.003
+disabled,FILUSD,crypto,30.0,0.01
+disabled,FLOWUSD,crypto,100.0,0.001
+disabled,GRTUSD,crypto,500.0,0.0003
+disabled,HBARUSD,crypto,100.0,0.001
+disabled,HYPEUSD,crypto,1.0,0.3
+disabled,ICPUSD,crypto,10.0,0.02
+disabled,IMXUSD,crypto,50.0,0.002
+disabled,INJUSD,crypto,10.0,0.03
+disabled,IOTAUSD,crypto,100.0,0.001
+disabled,JUPUSD,crypto,50.0,0.002
+disabled,KSMUSD,crypto,5.0,0.04
+disabled,LDOUSD,crypto,30.0,0.003
+disabled,MANAUSD,crypto,100.0,0.001
+disabled,NEARUSD,crypto,30.0,0.005
+disabled,ONDOUSD,crypto,30.0,0.005
+disabled,OPUSD,crypto,30.0,0.005
+disabled,PENDLEUSD,crypto,30.0,0.005
+disabled,QNTUSD,crypto,5.0,0.1
+disabled,RENDERUSD,crypto,10.0,0.01
+disabled,SANDUSD,crypto,100.0,0.001
+disabled,SEIUSD,crypto,100.0,0.001
+disabled,STRKUSD,crypto,100.0,0.001
+disabled,STXUSD,crypto,50.0,0.003
+disabled,SUIUSD,crypto,30.0,0.005
+disabled,TAOUSD,crypto,0.1,3.0
+disabled,THETAUSD,crypto,30.0,0.005
+disabled,TRUMPUSD,crypto,3.0,0.1
+disabled,TRXUSD,crypto,100.0,0.001
+disabled,XLMUSD,crypto,100.0,0.001
+disabled,XMRUSD,crypto,2.0,0.2
+disabled,XRPUSD,crypto,30.0,0.008
+disabled,XTZUSD,crypto,30.0,0.003
+disabled,ZECUSD,crypto,10.0,0.03
+
+# ============================================================
+# FOREX — Extra (disabled by default)
+# ============================================================
+disabled,EURAUD,forex,0.1,0.002
+disabled,EURCHF,forex,0.1,0.0012
+disabled,EURNZD,forex,0.1,0.002
+disabled,EURCAD,forex,0.1,0.0015
+disabled,GBPAUD,forex,0.1,0.002
+disabled,GBPCAD,forex,0.1,0.002
+disabled,GBPNZD,forex,0.1,0.002
+disabled,GBPCHF,forex,0.1,0.0015
+disabled,AUDCAD,forex,0.1,0.0012
+disabled,AUDNZD,forex,0.1,0.001
+disabled,AUDCHF,forex,0.1,0.001
+disabled,AUDJPY,forex,0.1,0.12
+disabled,NZDJPY,forex,0.1,0.12
+disabled,NZDCAD,forex,0.1,0.001
+disabled,NZDCHF,forex,0.1,0.001
+disabled,CADJPY,forex,0.1,0.12
+disabled,CADCHF,forex,0.1,0.001
+disabled,CHFJPY,forex,0.1,0.12
+
+# ============================================================
+# COMMODITIES — Extra (disabled by default)
+# ============================================================
+disabled,XPDUSD,commodities,0.01,3.0
+disabled,XPTUSD,commodities,0.01,3.0
+disabled,XNGUSD,commodities,1.0,0.01
+disabled,XAUEUR,commodities,0.01,3.0
+disabled,XAGEUR,commodities,0.1,0.05
+disabled,XAUCHF,commodities,0.01,3.0
+disabled,XAUGBP,commodities,0.01,3.0
+disabled,XAUJPY,commodities,0.01,300
+disabled,XAUAUD,commodities,0.01,3.0
+
+# ============================================================
+# INDICES — Extra (disabled by default)
+# ============================================================
+disabled,US2000,indices,0.1,5.0
+disabled,UK100,indices,0.1,10.0
+disabled,JP225,indices,0.1,50.0
+disabled,AUS200,indices,0.1,10.0
+disabled,STOXX50,indices,0.1,5.0
+disabled,F40,indices,0.1,10.0
+disabled,ES35,indices,0.1,10.0
+disabled,IT40,indices,0.1,10.0
+disabled,HK50,indices,0.1,20.0
+disabled,CHINA50,indices,0.1,20.0

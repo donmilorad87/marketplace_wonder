@@ -1,0 +1,30 @@
+● Done. /ralph_trading updated with the new two-step system:
+
+  /ralph_trading BTCUSD,ETHUSD         → scan (models must exist)
+  /ralph_trading BTCUSD,ETHUSD train   → train first, then scan
+  /ralph_trading BTCUSD no_logging     → silent mode
+  /ralph_trading                       → all enabled instruments
+
+
+   To use:
+  # First time (or every 15 days):
+  py trainer.py BTCUSD,ETHUSD
+
+  # Then run Ralph:
+  py ralph_wiggum.py BTCUSD,ETHUSD
+py ralph_wiggum.py BTCUSD,ETHUSD,XRPUSD,SOLUSD
+
+
+  ● Dashboard process exited. It needs to run persistently. Start it in a terminal:
+
+  "C:\Users\donmi\AppData\Local\Programs\Python\Python312\python.exe" "C:\claude\entrypoint.py"
+                                                                                                                                                                                                                                               Then open http://localhost:8050 in your browser.
+                                                                                                                                                                                                                                               Right now the tables are empty — they'll fill up once you run Ralph. The flow:
+
+  1. Start dashboard: python entrypoint.py (keeps running)
+  2. Start Ralph: python ralph_wiggum.py BTCUSD,ETHUSD (keeps running)
+  3. Open browser: http://localhost:8050/signals and http://localhost:8050/rankings
+  4. Watch data fill in real-time (auto-refreshes every 30 seconds)
+
+
+  claude --resume 77e6a457-e5b0-4c7e-8b71-f83dec907c13 --dangerously-skip-permissions

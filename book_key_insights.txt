@@ -1,0 +1,863 @@
+
+=== PAGE 6 ===
+v
+Preface
+This book addresses four standard business school subjects: microeconomics, 
+finance, macroeconomics, and information systems as they relate to trading, liquid­
+ity, transaction costs, and market structure. It also presents an interactive simulation 
+model of equity market trading. What does our treatment of these different subjects 
+have in common? In each, we consider the impact of trading costs and other impedi­
+ments (that we call “frictions”) on market outcomes. A second commonality of the 
+four topics is that each is presented with reference to one specific financial market – 
+the equity market. We also consider the effect of regulation on equity market struc­
+ture. Addressing these topics can shine a bright light on how a real-world market 
+functions, and your interaction with the simulation tool should be both informative 
+and fun.
+Each of the chapters is designed so it can be used as a standalone module in an 
+existing finance, economics, or information science course. But, while each chapter 
+is self-contained, there are common threads across the book. We address an array of 
+key thoughts from different angles, and reading the entire book will enable you to 
+achieve a more comprehensive understanding of the workings of a real-world finan­
+cial market.
+Microeconomics, Chap. 1
+In the microeconomics chapter, we invoke a commonly used (but not always explic­
+itly stated) assumption in economics and finance presentations: that buying and 
+selling in a marketplace is frictionless. We compare the Capital Asset Pricing Model, 
+a keystone of what has been referred to as “modern portfolio theory,” with the stan­
+dard microeconomics consumer choice model, both of which are based on the 
+assumption that a marketplace is a frictionless environment. We first show, for both 
+models, how the optimal decisions of individual participants (investors in finance 
+and consumers in microeconomics) are made and how equilibrium prices are deter­
+mined. Then, for the equity market analysis, we introduce one real-world, friction-­
+related constraint on order submission: each participant is allowed to transmit just 
+one order (one price and size) to the market. With this constraint, we show that 
+prices set in the financial marketplace can differ from the equilibrium values theo­
+retically identified in a frictionless model where participants submit complete, 
+
+
+=== PAGE 29 ===
+18
+1.9	
+Wrap Up: Microeconomics in a Non-frictionless 
+Financial Market
+This chapter is focused on the parallels between a household’s selection of an opti­
+mal consumption bundle (product X and product Y) and an investor’s selection of an 
+optimal combination of the riskless asset (cash) and a risky asset (an equity portfo­
+lio). In our discussion, we first assume away all transaction costs and operate in a 
+frictionless environment. Then, at the end of the chapter, we introduce friction by 
+constraining the investor to submitting, not the complete, continuous buy and sell 
+curves we used to identify an equilibrium price, but just one single-priced order that 
+is optimally selected given the individual’s complete buy and sell curves and his/her 
+expectation of what the equilibrium price might be. Given this one real-world con­
+straint, we have shown that market prices will generally deviate from perfectly com­
+petitive equilibrium values even in a market that comprises an unbounded number 
+of order placers, each of whom is a price taker.
+In the introduction to this chapter, we noted that an unobservable, frictionless 
+market equilibrium price can exert its force on price determination in real-world 
+markets even if realized transaction prices differ from equilibrium values. Think 
+back to our analogy at the beginning of the chapter where we contrast the force of 
+the deep-water Gulf Stream with the winds, waves, and storms that perturb the sur­
+face of the sea.
+Like the winds, waves, and storms, a broad array of market frictions perturbs 
+real-world financial market operations and price discovery. Consider the enormous 
+difficulty of dealing with complex information sets that are huge, often imprecise, 
+incomplete, inaccurate, and not equally shared by all. Recognize that investors can 
+have divergent expectations based on publicly available information. Take a close 
+look at trading costs such as bid-ask spreads, opportunity costs, and market impact 
+costs. Understand why short-period (e.g., intraday) price volatility is sharply accen­
+tuated. Note the importance of the rules and regulations that define a market’s struc­
+ture. Appreciate the need for liquidity and the importance of achieving high-quality 
+price discovery. We deal with all of this (and more) in the next chapter which turns 
+to our finance course application.
+1  Economics and the Equity Market: A Microeconomics Course Application
+
+
+=== PAGE 32 ===
+22
+instantly at an appropriate price. But equity markets are not frictionless,1 trading is 
+not at all costless (we explain more about this in Sect. 2.2), and transaction costs are 
+higher the more illiquid a market is.
+Let us back up for a moment. How are investors compensated for risk? By a risk 
+premium. How are they compensated for buying shares that they know can be dif­
+ficult to sell in the future? By an illiquidity premium. Accordingly, let us repeat: 
+with the risk-free rate at 4%, buying shares at $50 while expecting a 1-year forward 
+price of $55 yields a premium of 6%, and this premium compensates investors both 
+for accepting risk and for bearing the cost of illiquidity.
+So what is liquidity? As we have just said, a good intuitive definition of this 
+slippery term is the ease with which shares can be traded. Can they be traded 
+quickly? Can they be traded in reasonable quantity and at a reasonable price? If 
+the answer is yes, yes, yes, then we can say that the market for a company’s 
+shares is liquid. But what benchmark might there be for assessing, for an order 
+of a given number of shares, the time taken to fill it and the price at which the 
+trade has been made? And can the assessments of time, price, and size be aggre­
+gated into a single quantitative measure of liquidity? They cannot, so where do 
+we stand? Hang on, we return to a further discussion of liquidity in Sect. 2.7 of 
+this chapter.
+For most stocks, speed is not an issue in today’s modern electronic markets. 
+What about size? Size is not an issue for smaller, retail-sized orders, but it is a major 
+challenge for institutional-sized orders (for instance, an order of  50,000 shares, 
+100,000 shares, or more). What about price? Have you observed how rapidly prices 
+change in short, intraday intervals? They bounce around, often with such rapidity 
+that you can look at a price one instant, blink, and then look again and the stock’s 
+share value has changed. Clearly, in this environment, trading at a “reasonable” 
+price is difficult to accomplish, and it is not even easy to know what a reasonable 
+price is.
+One glance at a computer screen with “real-time” prices will convince you of 
+this. At times, price rises (or falls) over a series of trades, turns direction, and then 
+shoots back down (or up). What might explain this volatility? Finding prices that 
+best reflect the broad market’s desire to hold shares is complex and dynamic. The 
+process is called price discovery. We pursue this thought further in Sect. 2.4 of this 
+chapter.
+Buying and selling shares is clearly not costless. Costs exist in the form of com­
+missions and fees. They also exist for a participant who wants to consummate a 
+trade quickly by buying or selling “at market” because there is a spread between the 
+price at which one can buy shares (the lowest posted asking quote on the market) 
+and the price at which one can sell shares (the highest posted bid quote on the mar­
+ket). The difference between the best buy and the best sell quotes is the bid-ask 
+1 Friction is the total implicit and explicit costs associated with the execution of a financial 
+transaction.
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 34 ===
+24
+your thoughts about this? What do you believe best describes investor expectations: 
+homogeneous or divergent?
+In this introductory section of the chapter, we have touched on an array of 
+thoughts regarding information, risk, liquidity, trading costs, market structure, and 
+their effects on price determination. Aside from business school students (and other 
+interested people), who should understand these concepts? Of course, the list 
+includes portfolio managers, traders, and the exchanges themselves, but these are 
+not the only stakeholders. As we have noted in the Preface, also important are cor­
+porate CEOs and other corporate officials of publicly traded companies, informa­
+tion technology professionals who build and maintain trading systems, regulators 
+who oversee the markets, business journalists, and the investing public.
+2.1	
+Order Types
+Recognizing that investors communicate with the market via the orders that they 
+submit, we next turn our attention to two basic, plain vanilla types: market orders 
+and limit orders.
+A market order is an order to trade at the best available price, while a limit order 
+specifies a price limit. For example, “buy 100 shares with a limit price of $50” 
+means do not buy at any price greater than $50. Equivalently, “sell 100 shares at a 
+limit price of $51” means do not sell at any price lower than $51. Limit orders pro­
+vide liquidity to the market because once they are posted, they sit on the book wait­
+ing for a counterparty to submit a market order. Market orders are “liquidity-taking” 
+because they execute quickly against whatever the current best posted price is on the 
+book and, in so doing, they eliminate the liquidity-providing limit order from the 
+book. Thus, limit orders are “makers” of liquidity, while market orders are “takers” 
+of liquidity.
+A limit order is passive because after it has been posted, the order simply sits on 
+the book waiting for a willing counterparty to submit a market order. If a counter­
+party does not materialize, the order does not execute. Consequently, there is a risk 
+that the limit order will not execute (which is referred to as non-execution risk). In 
+contrast, this cost is not borne by the trader who uses a market order.
+In addition to non-execution risk, while posted on a transparent limit order book, 
+a limit order can be “picked off” following an unexpected advent of unfavorable 
+information (if the limit order trader has not yet received the news and has not with­
+drawn the order in time). This (along with non-execution risk) is a cost that a limit 
+order trader incurs that a market order trader does not incur. On the other hand, limit 
+orders can execute at better prices than market orders because they save the bid-ask 
+spread. Consequently, resolving these trade-offs and choosing between a limit order 
+or a market order calls for some strategic decision-making.
+Other special order types are also used. Some of the more popular ones are:
+•	 A “stop order” is an order that becomes active only if a trade is made at or 
+through the stop price. For example, “sell 100 shares stopped at $30, limit $29” 
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 35 ===
+25
+means that once a trade has been made at $30 or below, the order is activated and 
+displayed on the book with a limit price of $29.
+•	 “Discretionary, not-held orders” give the broker the freedom to make the execu­
+tion at any time and at a price that is fit and reasonable, given the investor’s goals. 
+“Not-held” means that the broker is “not held responsible” if an attempt to get a 
+better price fails and the order is eventually executed at an inferior price.
+•	 “Pegged orders” are orders where the limit price is pegged to a benchmark such 
+as the NBB (national best bid), the NBO (national best offer), or the midpoint of 
+the two, and thus, the limit price changes as the benchmark price changes.
+•	 “Iceberg orders” reveal only a small portion of the full order. Once the small, 
+revealed portion of an iceberg order is executed, another small portion is posted 
+on the book and displayed to the market.
+Orders can also have special conditions attached to them. Two common ones are:
+•	 Fill or kill (if the order cannot be filled upon arrival, cancel it)
+•	 All or nothing (if the order cannot be filled in its entirety, do not fill it at all)
+In today’s markets, more traders are relying heavily on algorithmic trading (also 
+called algo trading or computerized trading) to enter their orders. Algo trading is 
+based on computer programs that follow defined decision rules (algorithms) to gen­
+erate and submit orders. Algorithmic trading typically operates at speeds that are 
+impossible for a human trader to match (e.g., milliseconds). Nevertheless, a human 
+participant must still design an algo and decide when to activate it.
+For three reasons, some orders are not revealed to the market, and some are not 
+even transmitted to a trading facility.
+	1.	 An exchange’s limit order book can only accept orders conditioned on price 
+alone. The reason for this is that orders on the book must be subject to aggrega­
+tion so that the total number of shares at a price can be unequivocally stated. 
+Orders with special conditions (such as fill or kill) cannot be aggregated, are 
+therefore kept separate, and are not disclosed.
+	2.	 Large traders do not want to reveal the full size of their orders because display­
+ing this information will cause an undue market impact.
+	3.	 Participants who handle their orders strategically find it effective to enter an 
+order only when they feel that the conditions are favorable for doing so.
+The unrevealed (hidden) orders and the liquidity they provide are called latent. 
+The latent orders translate into latent liquidity.
+2.2	
+Trading Costs
+Trading is a complex process because it is not costless. Let us take a closer look at 
+what the costs are.
+2.2  Trading Costs
+
+
+=== PAGE 36 ===
+26
+Trading costs fall into two categories: explicit and implicit. Explicit costs are vis­
+ible and easily measured. They include commissions, fees, and taxes. Implicit costs 
+are trickier to measure. They include the bid-ask spread that was described earlier, 
+opportunity costs, and market impact.
+3
+Opportunity costs are incurred when a trader is not able to complete a trade or 
+when there are execution delays. This cost is particularly relevant for limit order 
+traders. A limit order buyer incurs an opportunity cost if a stock’s price rises and ­his/
+her limit order, because it was priced too low, remains unexecuted on the book. A 
+seller similarly incurs this cost if a stock’s price declines and his/her limit order to 
+sell, because it was priced too high, remains unexecuted on the book.
+Market impact (also referred to as “price impact”) is encountered by large trad­
+ers. For one thing, a large order sent as a single block to the market can “walk the 
+book.” That is, it can execute in part at the best counterpart bid or offer, and after it 
+has cleared out the shares at the best price, it moves to the next price rung on the 
+ladder (higher if it is a buy order and further down if it is a sell order), and so on. Or 
+if the large order is brought to market in smaller pieces over an extended period, the 
+process can trigger short-term trending that adversely impacts the prices a trader 
+obtains. And there is one more thing: selling (or buying) conveys a negative (or 
+positive) signal for a stock that causes price movements that other participants will 
+jump on, thereby creating a price trend that augments the market impact cost for a 
+large order.
+Along with reducing returns, trading costs also cause investors to rebalance their 
+portfolios less frequently. Accordingly, this results in investors holding portfolios 
+that, in a costless environment, they would not deem optimal.
+Some trading desks employ a metric called implementation shortfall (IS) to mea­
+sure trading costs. IS is the difference between the price of an actual trade (after 
+taking into consideration all commissions, fees, and taxes) and the price of a hypo­
+thetical trade based on a benchmark value. A commonly used benchmark is the 
+midpoint of the national best bid and offer (NBBO), either at the time the trade 
+decision was made or when the process of getting the order executed was first initi­
+ated. IS can be seen as a proxy of how good a trader is at implementing his/her 
+trading decisions.
+3 Short selling is defined as selling shares you do not own but have borrowed. You borrow them 
+from your broker with the hope of buying them back later at a lower price to close out your short 
+position.
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 37 ===
+27
+2.3	
+What Drives Trading?
+In this section, we address a fundamental question: what drives trading? The various 
+players in the market include speculators, hedgers, arbitrageurs, and market makers. 
+On any given trading day, players who are meeting in the marketplace have different 
+investment goals, different time horizons, and different appetites for risk and liquid­
+ity. The players also have different amounts of information and different (divergent) 
+expectations about the stock. As this diverse set of players meet, the mixture leads 
+to trading. As noted in the previous section (and we will repeat here), divergent 
+expectations are attributable to information sets being huge, complex, imprecise, 
+incomplete, inaccurate, and ambiguous.
+Not only do participants have different expectations, they can also change their 
+individual valuations at any time, either because of their own independent reassess­
+ments or upon learning the thoughts of others. A divergence of expectations, along 
+with the attending interdependencies between different people’s valuations, pro­
+foundly affects the dynamic process of price formation.
+4
+­
+­
+All other reasons for trading are referred to as liquidity shocks. The meaning of 
+“liquidity” when used with respect to a “liquidity shock” differs from “liquidity” 
+when used with respect to the “liquidity of a market.” We turn to the liquidity of a 
+market later in the chapter.
+Regarding liquidity shocks, they occur, not because of the advent of new infor­
+mation, but because of a change in some investors’ individual desires to hold shares 
+of a stock. For instance, an individual comes into money and buys shares, or needs 
+money and sells shares. Or he/she has reassessed his/her expectation of a stock’s 
+1-year forward price, or his/her risk and/or illiquidity tolerances have changed. 
+Liquidity shocks can also be attributed to technical trading and the use of participant-­
+unique algorithmic trading strategies. In contrast to information shocks that inves­
+tors generally respond to in similar (but not necessarily identical) fashion, liquidity 
+shocks are independent (uncorrelated) from investor to investor. Following a liquid­
+ity shock that pushes a stock’s price away from an equilibrium value, the price will 
+revert back toward the equilibrium it was pushed away from. On the other hand, an 
+information shock changes a stock’s equilibrium value, and there will be no rever­
+sion back. 
+4 In Chap. 3 on macroeconomics, we offer a detailed exploration of how information shocks can 
+affect trading and the liquidity of financial markets.
+2.3  What Drives Trading?
+
+
+=== PAGE 38 ===
+28
+2.4	
+Price Discovery: A Major Function of a Marketplace
+Price discovery means finding a stock’s value that best reflects the broad market’s 
+desire to hold its shares. For a simple reason, the process is protracted and complex: 
+investors have divergent expectations. Let us consider a highly simplified example. 
+Assume that some investors value a stock at $25 a share while others value it at $24. 
+What then should the stock’s price be? This can be determined only by participants 
+submitting their orders to the market and by their orders being translated into trades 
+and transaction prices.
+5
+6
+­
+­
+Price discovery, however, is not the only challenge. Quantity discovery is another 
+big one. Institutional participants, because they want to minimize the market impact 
+of their large orders, approach the market wrapped in a veil of secrecy. How do they 
+find each other and trade if they are all trying to stay hidden? Answer: not easily and 
+not always successfully. Large traders commonly “hold their orders in their pock­
+ets” or send them to an off-exchange, non-transparent trading facility (commonly 
+referred to as a dark pool). Large traders also “slice and dice” their orders for sub­
+mission to a “lit” (public) market, entering them in small pieces over an extended 
+period of time. 
+2.5	
+Trading: The Implementation of an Investment Decision
+We turn next to differentiating trading from investing. Before doing so, we call your 
+attention to two important distinctions.
+•	 Brokers versus dealers: A broker is an intermediary who, as an agent, brings 
+an investor’s orders to the market and, for this service, is paid a commission. 
+A dealer (also called a market maker) trades with the investor, not as an 
+agent, but as a principal who buys shares from customers who want to sell 
+and who sells shares to customers who want to buy. In further contrast to a 
+broker, the dealer does not charge a commission but instead posts bid quotes 
+5 We discuss price discovery due to information arrival in Chap. 3.
+6 Marking to market is an accounting practice that involves restating the value of an asset to reflect 
+its current market levels. A dark pool is a private financial forum for trading securities. We discuss 
+dark pools in Sect. 2.8.
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 40 ===
+30
+Open/Day
+Close/Day
+Day/Month
+ALL S&P500
+4.36
+1.82
+1.31
+TOP 50 SIZE
+3.50
+1.40
+1.35
+Exhibit 2.1  Variance 
+ratios
+volatility,” we actually measure the standard deviation or variance of returns. Short-
+run (for instance, daily) stock return variances are substantially greater than long-
+run (for instance, monthly) stock return variances. However, there would not have 
+been a difference between short-term and long-term varience if the intraday prices 
+were efficiently set. The accentuation can be seen with reference to Exhibit 2.1.
+2.1
+7
+­
+­
+­
+­
+2.7	
+Liquidity
+Liquidity is of major importance for equity markets. However, as we have previ­
+ously said, it is not subject to simple definition and quantification, and for large 
+investors in particular, finding it is a never-ending challenge. Liquidity is usually 
+thought of in terms of both transaction time (the time it takes to complete a trade) 
+and transaction cost (including the bid-ask spread and market impact). But without 
+a good workable definition, an assessment of liquidity is generally based more on 
+people’s perceptions than on generally accepted quantitative analysis. One thing, 
+however, is quite apparent: when a market lacks liquidity, participants know it. For 
+small cap stocks in particular, the illiquidity problem is especially acute, and as 
+such, it has attracted intensified regulatory attention.
+Across the broad spectrum of companies and for the economic growth of the 
+entire macroeconomy, liquid, well-functioning markets are of major importance. A 
+stock market, by offering liquidity, gives people the ability to easily buy and sell 
+7 We included only the stocks that remained in the index the whole year.
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 41 ===
+31
+shares when desired. With regard to selling, the need for an exit door is particularly 
+critical. Investors will not buy a stock in the first place if they have insufficient 
+assurance that they will be able to sell it sometime in the future with reasonable 
+facility and at a reasonable price. As we just said, this is particularly important for 
+small companies that are looking to raise money in the primary markets where new 
+shares are issued.
+So how might the liquidity of a market be quantitatively assessed? Liquidity has 
+been viewed as the depth, breadth, and resiliency of a market. Depth refers to the 
+size of posted orders that are at or close in price to the best bid and offer in the mar­
+ket. Breadth refers to having orders at numerous price points up and down the order 
+book in relatively close proximity to the best bid and offer. Together, depth and 
+breadth represent the number and size of revealed orders on the book. If the book 
+has sufficient depth and breadth, orders can be executed quickly and in reason­
+able size.
+Resiliency is a stock price’s ability to retain an equilibrium value and to speedily 
+regain an equilibrium value if pushed away by a liquidity shock. To repeat, resil­
+iency encompasses two dimensions: (1) the initial impact of a liquidity shock and 
+(2) the speed with which a dislocation is repaired. The initial magnitude depends on 
+the breadth and depth of the market, and the bounce-back depends on the existence 
+of unrevealed, latent liquidity.
+Liquidity is supplied in two different ways: revealed (posted) liquidity and latent 
+(not posted) liquidity. Revealed liquidity includes the quotes posted by dealers and 
+by limit orders traders. But some traders’ orders are not displayed, and these are the 
+latent ones. Latent orders include orders with special conditions (such as “fill or 
+kill” or “all or nothing” instructions identified in Sect. 2.1). Latent liquidity also 
+includes orders that are “held in traders’ pockets” while being worked strategically 
+by a broker. Orders kept on investors’ trading desks are also latent (their revelation 
+to a market is commonly triggered by machine-driven algos). Because price moves 
+can trigger the entry of latent liquidity into the market, latent liquidity is dynamic 
+(as opposed to revealed orders on the book which are static). Static (posted) liquid­
+ity can be measured, while dynamic (non-revealed) liquidity is not observable. 
+Accordingly, it is not possible to obtain a sufficiently broad measure of this vitally 
+important characteristic of a market. However, illiquidity’s footprint in a market can 
+be assessed. In Sect. 2.6, we have called attention to illiquidity’s big footprint: 
+accentuated intraday price volatility.
+2.8	
+Equity Market Structures
+How orders are turned into trades depends on the rules and regulations that define a 
+market’s structure. Much development has occurred on the market structure front in 
+recent years with striking technological advances, the emergence of new trading 
+facilities, and an intensification of intermarket competition. Nevertheless, despite 
+some positive developments, two issues have remained challenging: (1) providing 
+2.8  Equity Market Structures
+
+
+=== PAGE 45 ===
+35
+9
+­
+So here is the situation:
+	1.	 Price discovery takes place through trading in public exchanges.
+	2.	 These prices are used for trading in the dark pools.
+	3.	 Much quantity discovery takes place in the dark pools, particularly for large 
+investors.
+The partial separation of price discovery and quantity discovery is not without 
+drawbacks. Equilibrium values for price and quantity are better attained when the 
+price and quantity variables are solved for simultaneously.
+2.9	
+Financial Markets and the Process of Turning Orders 
+into Trades
+In this section, we drill down in more detail on how orders are handled and turned 
+into trades in continuous order-driven markets, in call auctions, and in dealer (quote-­
+driven) markets, the three primary market structures.
+2.9.1	
+Trades in Continuous Order-Driven Markets
+As we discussed earlier, in the continuous order-driven market, prices are deter­
+mined by limit orders that are placed in what is referred to as a “limit order book.” 
+How does this work? Let us take a closer look.
+As we have noted, a market order does not specify a price, whereas a limit order 
+does. A limit price is a maximum price for buy orders and a minimum price for sell 
+orders (which is why they are referred to as “limit orders”). In continuous trading, 
+limit orders generally execute at the price at which they have been entered, while 
+limit orders in a call auction, unless their price is the same as the clearing price, are 
+price improved. 
+We have said this before, but it merits repeating. Traders who place limit orders 
+avoid paying the bid-ask spread. Those who place market orders incur the cost rep­
+resented by the spread. But limit order placers incur the risk that their orders might 
+never execute. Also, if a limit order does execute, it could be at a disadvantageous 
+9 Internalization occurs when a brokerage firm that has received both buy and sell orders matches 
+and executes them internally rather than sending them to an exchange.
+2.9  Financial Markets and the Process of Turning Orders into Trades
+
+
+=== PAGE 46 ===
+36
+price (buying at a share price as it starts to fall because of the arrival of unantici­
+pated negative news, or selling at a share price as it starts to rise because of the 
+arrival of unanticipated positive news). Because limit order traders face these risks, 
+they require an incentive for being a liquidity provider, and saving the spread is their 
+compensation.
+2.2
+2.2
+2.2
+2.2
+2.2
+2.2
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 49 ===
+39
+2.9.3	
+Trades in Continuous Dealer Markets
+As described earlier, in a dealer market, dealers state the prices at which public 
+customers can buy or sell shares. Thus, a dealer market is commonly referred to as 
+quote driven. A dealer posts two-sided quotes: a bid quote at which the market 
+maker will buy shares if a customer is looking to sell and an ask quote at which the 
+market maker will sell shares if a customer is looking to buy. 
+2.5
+­
+Customers may choose to send their orders to any dealer that they prefer regard­
+less of the prices that the dealer is currently quoting. This practice is called prefer­
+encing. The receiving dealers have the right to reject the orders, but they rarely do. 
+Instead they will accept the order and execute it at the best bid or offer quoted in 
+the market.
+Dealers trade against public customers and other dealers. They adjust their quotes 
+as the day progresses, as market conditions evolve, and as their own inventory levels 
+fluctuate. As dealers see substantial portions of the aggregate order flow, they gain 
+insight into the balance between public buying and selling pressures. Collectively, 
+the competing dealers play the central role in discovering prices in the quote-driven 
+environment. 
+	
+
+11
+For many years, three powerful forces have been reshaping the operations and qual­
+ity of the equity markets: regulation, competition, and technology. In this section, 
+we focus primarily on the first, regulation, and on its interrelation with the other 
+two. In so doing, we concentrate on US markets, but the picture in many ways is the 
+same in other major equity markets around the world. Chapter 4 deals, in further 
+detail, with technology.
+Regulators have focused a great deal on competition, primarily on how it exists 
+between the exchanges and other trading venues. In so doing, they have relied, in 
+good part, on competition to drive exchange fees down to competitive levels and to 
+encourage technological innovation. The approach has been effective regarding 
+fees, but it has come at a cost. Strengthening competition between different trading 
+facilities fragments the order flow, and fragmentation can have harmful effects on 
+the quality of price discovery.
+11 This section is a  modified reprint with  permission of  “Perspectives: The  Interplay Between 
+Regulation, Competition, and Technology and the Transformation of Our Equity Markets” by 
+Ozenbas and Schwartz, The Journal of Portfolio Management, November 2020.
+2.10  Regulation, Technology, and the Quality of Market Structure
+
+
+=== PAGE 54 ===
+44
+The 24 brokers agreed on two points: their commissions were fixed at 0.25%, 
+and they were to deal only with each other. Eventually, their agreement to deal only 
+with each other became codified as NYSE Rule 390. Specifically, Rule 390 stated 
+that an exchange member receiving an order for an exchange listed stock must bring 
+that order to an exchange floor to be executed, that off-floor trading by exchange 
+members was prohibited.
+With regard to off-floor trading, in carrying out its congressional mandate, the 
+SEC announced in June 1977 that NYSE Rule 390 was to be removed by the end of 
+the year. A loud outcry against this was successfully raised by the industry, and at 
+the last minute, the SEC postponed the rule’s removal. But the threat of removal 
+remained.
+What motivated the regulators to seek Rule 390’s elimination? In 1975, the 
+NYSE was far and away the dominant exchange. Central to the exchange’s market 
+model was the specialist, a market maker who had the affirmative obligation to 
+make a fair and orderly market for the stocks traded at his or her post. The NYSE’s 
+market share of the order flow was enormous, and all the orders for a specific stock 
+went to the trading post of the specific specialist firm to which the stock was 
+assigned. So think about it. Where in this model was competition? Where were the 
+substantial competitive pressures that would keep trading fees low and innovation 
+robust? These are the questions the regulators asked, and they did not like the 
+answers.
+However, in one way, the NYSE did face competition. Historically, there has 
+been intense competition between the three largest exchanges in the United States – 
+the NYSE, Nasdaq, and the American Stock Exchange (AMEX). Each has fought 
+hard to attract the new listings of corporations that are going public and to get com­
+panies that are already public to switch their listings. This competition has certainly 
+given the exchanges an incentive to improve the quality of their markets. But is this 
+form of competition sufficient?
+In any event, the battle over Rule 390 continued. The next regulatory action was 
+in 1980 when a new SEC rule, Rule 19c-3, became effective. The new rule chipped 
+away at Rule 390 by permitting the off-board trading of stocks that were listed after 
+April 26, 1979. However, the 19c-3 stocks were relatively few in number, the large 
+proportion of NYSE stocks remained subject to 390, and 19c-3 did not deliver the 
+results the SEC was looking for. But the commission did not give up. Finally, on 
+May 8, 2000, NYSE Rule 390 was repealed.
+What effect did the repeal have? In the years and months leading up to May 
+2000, the NYSE’s market share hovered around 80% to 90%. It took some time for 
+participants to adapt and for the order flow to respond, but then the exchange’s mar­
+ket share dropped precipitously. In 2003, it had fallen to 50%, and by 2019, it was 
+hovering around 20%. What the regulators were looking for they got. The markets 
+did become a great deal more competitive.
+Regulation National Market System (Reg NMS) and the Order Protection Rule. 
+Reg NMS is a set of rules established by the SEC in 2007 that are designed to 
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 57 ===
+47
+	 9.	 Homogeneous expectations versus divergent expectations
+	10.	 Price discovery, a major function of a stock exchange
+	11.	 Order types, most importantly, limit orders and market orders
+	12.	 The structure of an equity market
+Let us circle back to the first entry on the list: frictionless versus non-frictionless 
+markets. Think about it. The eleven other items on the list are important only 
+because markets are not frictionless. With this in mind, let us consider the eleven 
+other items on the list with the knowledge that the market is not frictionless.
+In a frictionless environment, trading would be irrelevant. In a frictionless 
+environment, only risk versus return would matter because all markets would be 
+perfectly liquid. Liquidity shocks would not impact share prices. Trading costs, 
+either explicit or implicit, would not exist. There would be no differentiation 
+between posted liquidity and latent liquidity. Liquidity would not have to be mea­
+sured, and there would be no illiquidity footprints in the transaction record. In a 
+perfectly liquid world, short-period price volatility would not be accentuated 
+and thus, if short-­period and long-period volatility are both expressed in terms of 
+the same measurement interval (e.g., per month or per year), the two measures 
+would be identical. Because it would be costless to obtain and instantly evaluate 
+all new information, every participant would be completely and identically 
+informed, and under this condition, expectations could be homogenous. Totally 
+accurate price discovery would be instantaneously achieved, and equity shares in 
+the perfectly liquid, frictionless world would have fundamental values. Order sub­
+mission would be instantaneous and costless, and differentiated order types would 
+not be needed. And what could there possibly be to say about market structure if 
+markets were perfectly liquid?
+What do you think of the frictionless world? It is a difficult environment to imag­
+ine literally existing, and of course, it does not exist. To achieve a more complete 
+comprehension of the workings of a real-world financial market, the realities of a 
+non-frictionless market must be comprehended. Yet for some purposes, the simpli­
+fying assumption that markets are frictionless enables a rigorous, insightful model 
+to be achieved. This certainly is the case for the Capital Asset Pricing Model 
+(CAPM) that we dealt with in Chapter 1. Similarly, the Black-Scholes option pric­
+ing model assumes frictionless markets as well.
+Analysis of a frictionless market yields another insight. In a frictionless environ­
+ment, fundamental information is immediately and perfectly incorporated into share 
+prices, and thus, share prices are instantly set with total efficiency. So what could 
+cause a share price to change? Only new, unanticipated information. Current expec­
+tations based on the existing information set are not new information. By “new 
+information,” we mean totally new and totally unpredictable.
+Now, if informational change cannot be predicted, might one still be able to pre­
+dict what the next price change will be? The answer is a resounding “no.” In statisti­
+cal terms, in the perfectly efficient environment, stock price changes are, from one 
+change to the next, uncorrelated. “Random walk” is the term used to describe this 
+2.11  Wrapping It Up: Market Efficiency in a Non-frictionless World
+
+
+=== PAGE 58 ===
+48
+property of an informationally efficient market. Let us be clear: it is returns (price 
+changes) that are uncorrelated, and it is prices that take a random walk. Now reverse 
+the logic. Because random walk is a property of a perfectly efficient market, random 
+walk tests have been used to assess the informational efficiency of a market and, in 
+so doing, to test the efficient market hypothesis (EMH).
+Have the random walk model and the EMH been validated? From our perspec­
+tive on trading, the most relevant tests of the EMH are based on very short period, 
+intraday data, and the tests have shown that intraday correlation patterns do indeed 
+exist, thereby rejecting the hypothesis. This is consistent with what we said earlier 
+in this chapter about intraday price volatility being accentuated. Both positive and 
+negative intraday correlation patterns exist in complex combinations. However, the 
+patterns keep shifting, and exploiting them with a profitable trading strategy is far 
+from an easy task. Wise traders should recognize and deal with this reality. The 
+intraday correlations say a lot about trading not being simple, and they underscore 
+the need for having a well-designed market structure, along with good market struc­
+ture regulation.
+Equity markets have evolved tremendously in recent decades, and change is con­
+tinuing apace. This is attributable to the three big drivers: competition, technology, 
+and regulation, all three of which impact market structure. Regarding market struc­
+ture, aside from issues concerning the abuse of power and position (such as insider 
+trading and price manipulation) and technology’s reliability, the quality of a market 
+is equivalent to the quality of its liquidity provision. Illiquidity is a manifestation of 
+impediments in trading that we have referred to as friction. We do not operate in a 
+frictionless environment and never will. No matter how efficient our trading sys­
+tems, there are limits to how liquid participants can expect a market to be.
+Friction distorts the relationship between realized prices and underlying equilib­
+rium values. Accordingly, prices bounce around equilibrium values, short-term 
+volatility is accentuated, and correlation patterns are introduced in the return data. 
+The bottom line is that, in a non-frictionless market, liquidity is not fully available 
+when investment decisions are being implemented. Thus, substantial implementa­
+tion costs can appreciably lower investment returns, and to the extent that they put 
+downward pressure on share prices, they increase the cost of capital for listed 
+companies.
+A major economic raison d’etre for a secondary market (where already listed 
+shares are traded) is to enable shareholders to liquidate their positions with reason­
+able facility when so desired. But in stock markets today, liquidity is not consis­
+tently available for all stocks (both large and small), for all time periods (both 
+throughout the trading day and inter-day), and for all market conditions (both nor­
+mal and particularly stressful), and the efficient market hypothesis (EMH) should 
+not be totally accepted. But neither should the EMH be totally rejected. It stands as 
+a warning to anyone who thinks they have found a magic bullet, a “sure fire” for­
+mula that would enable trading based on mispricing to be consistently profitable. 
+2  Liquidity, Trading, and Price Determination in Equity Markets: A Finance Course…
+
+
+=== PAGE 64 ===
+55
+divergence of investor expectations by dividing a set of participants into two groups. 
+Let us call one group the bulls and the other the bears. We can assume the bulls 
+value ABC shares at $30 and the bears value ABC shares at $20. The bulls are the 
+buyers, and the bears are the sellers due to their divergence in expectations about the 
+future value of the stock based on some unexpected macroeconomic news such as a 
+sudden change in the Federal Reserve’s monetary policy. Let participants arrive 
+sequentially in the financial market and either (1) post orders to buy or to sell or (2) 
+trade immediately at bid or offer prices set by orders that have previously been placed.
+Equilibrium bid and offer prices for ABC stock can be determined if one further 
+piece of information is known  – the percentage of participants who are bulls 
+(denoted by k) and the percentage of participants who are bears (denoted by 1 – k). 
+In this simplified setting, the divergence of expectations among participants has two 
+dimensions: (1) the magnitude of the difference between the high and the low valu­
+ations (in our case, $30 − $20) and (2) the distribution of investors between the two 
+valuations (as represented by k). The value of ABC’s stock will therefore fall some­
+where between $20 and $30 depending on the value of k. For example, if half of all 
+traders are bullish (k = .50), then the equilibrium price should be $25 (i.e., .50 × $30 
+plus .50 × $20 = $25).
+How do participants know or find out about the value of k? The primary way is 
+by observing the orders that are sent to the financial market. These orders are cre­
+ated in response to news about ABC’s prospects as well as overall macroeconomic 
+conditions. Thus, participants discover the value of k through the orders that are 
+revealed as trading progresses. As these trades are reported for everyone to see, the 
+price of ABC shares fluctuates in response to changing beliefs about k.
+In actual markets, participants’ divergent expectations are distributed over a 
+wider range of valuations, and we cannot refer simply to one variable, k. Nevertheless, 
+the conclusion still holds – when expectations are divergent, prices must be discov­
+ered through the trading process in financial markets. The process is not simple and 
+can be messy and protracted at times as investors sort through a multitude of signals 
+from both the financial markets and the macroeconomy, many of which might be 
+conflicting.
+3.4	
+The Various Types of Financial Markets
+As discussed in the limit order book example of the Finance chapter, a thin, illiquid 
+financial market imposes higher transaction costs on investors and can deter some 
+participants from placing orders in the first place. For example, in an illiquid limit 
+order book market (also referred to as a continuous “order-driven” market), an 
+information shock can cause a sudden surge in orders to buy or sell, and this might 
+result in a wider bid-ask spread. If no new bids and offers enter the limit order book, 
+then the bid-ask spread that investors must pay will be much higher, and thus, it will 
+become more expensive to trade a company’s stock. In addition, this higher spread 
+can lead to greater price volatility because even if the best bid and ask quotes remain 
+constant, transaction prices will bounce between the bid and offer due to the 
+3.4  The Various Types of Financial Markets
+
+
+=== PAGE 65 ===
+56
+intermittent arrival of market orders to sell against the lower bid and market orders 
+to buy against the much higher offer. This effect is commonly referred to as the 
+“bid-­ask bounce,” and this bounce contributes to short-term price volatility.
+Stock prices also become more volatile in a thin order book due to “market 
+impact,” which occurs when a large buy order pushes the execution price above the 
+best offer or a large sell order pushes the price below the best bid. When market 
+impact is sizable, price volatility is increased because prices will then typically 
+revert to levels observed just before the large market order was placed. Price discov­
+ery could also be more difficult in a thin market, and if so, this too would contribute 
+to price volatility.
+Consequently, a thin order book can make price discovery more difficult which, 
+in turn, leads to less informative signals about how investors are reacting to news 
+regarding the macroeconomy and the financial health of a specific stock such as 
+ABC. Thus, the signals from an illiquid financial market are “noisier” than those 
+generated by a deep, liquid market. In the extreme case, a very illiquid financial 
+market that is buffeted by frequent information shocks leads to unreliable signals 
+from investors, and the interactive feedback loop between the macroeconomy and 
+financial market becomes broken. This outcome is a negative one for all parties 
+because investors, business executives, and policymakers no longer have freely 
+flowing information about how their actions are affecting both the macroeconomy 
+and financial markets. Consequently, illiquidity can stymie economic growth and 
+undermine the returns offered by stocks and bonds.
+Beyond the limit order book, or continuous order-driven, market structure 
+described in the Finance chapter, there are two other primary ways to organize a 
+financial market: (1) a periodic call auction and (2) a dealer market (also known as 
+a “quote-driven” market). A call auction is a periodic (as opposed to a continuous) 
+order-driven market. These alternative market structures can help large buyers and 
+sellers that might otherwise be reluctant to enter their orders into a quote-driven 
+continuous market. These traders are reluctant to submit large orders because of the 
+fear of unduly pushing prices up or down (known as market impact). Another con­
+cern for these large buyers/sellers is that other traders might find out about their 
+orders and it might lead to trades at unfavorable prices (usually referred to as “infor­
+mation leakage”). Unrevealed orders are referred to as “latent liquidity.”
+As discussed in the Finance chapter, with a call auction, participant’s orders are 
+batched together for simultaneous execution at a single clearing price at a pre-­
+announced point in time. When the market is called, all buy orders equal to and 
+greater than the clearing price are executable, as are all sell orders equal to or less 
+than the clearing price. Trading prices are set at values that maximize the number of 
+shares that execute. By batching many transactions together, a call auction concen­
+trates liquidity and, in so doing, can significantly decrease transaction costs for 
+participants. Calls also facilitate “quantity discovery” by allowing larger orders to 
+be executed with less market impact and reduced information leakage. The integra­
+tion of revealed and latent liquidity could be better harmonized in a call auction as 
+the latent liquidity provider would be more comfortable with revealing the orders. 
+3  Liquidity and the Impact of Information Shocks: A Macroeconomics Course…
+
+
+=== PAGE 66 ===
+57
+Why? For one reason: he/she can get price improvement, whereas, with exceptions, 
+this does not happen with continuous order-driven trading.
+In contrast to a call auction, in a dealer market, dealers (also called “market mak­
+ers”) state the prices at which public customers can buy or sell shares. A dealer posts 
+two-sided quotes: a bid quote at which the market maker will buy shares if a cus­
+tomer is looking to sell and an ask quote at which the market maker will sell shares 
+if a customer is looking to buy. As noted earlier, a dealer market is commonly 
+referred to as a quote-driven market. The primary benefit of a dealer market is that 
+it can provide immediacy by allowing public buyers and sellers to interact directly 
+and quickly with a dealer so that these public customers face less risk of not having 
+their orders executed (referred to as “execution risk”). Thus, a dealer market can 
+reduce execution risk, but this usually comes with a trade-off in terms of wider bid-­
+ask spreads and less transparency about other buyers and sellers in the market.
+In addition to order-driven continuous markets, quote-driven markets, and peri­
+odic call auctions, other mechanisms exist to meet more specialized trading needs. 
+For example, a block trading mechanism is used to handle the sizable orders of large 
+investors (typically institutional) who are trying to limit the adverse impact of their 
+large orders on the prices they wind up trading at. A large order, typically defined as 
+an order for 10,000 shares or more, can be negotiated either person to person (face 
+to face or via telephone or instant message) or executed via an electronic interface.
+As new technology has emerged, financial markets and investor trading strate­
+gies continue to evolve. For example, relatively new trading mechanisms that allow 
+orders to trade without publicly disclosing their trading interests are called “dark 
+pools.” Dark pools are private trading forums as opposed to trading that takes place 
+on public exchanges like the New York Stock Exchange and Nasdaq. These mecha­
+nisms are so named to emphasize their lack of transparency compared to “lit” public 
+exchanges. While dark pools came about primarily to facilitate block trading by 
+institutional investors, they are now used for trading of both small- and large-sized 
+orders. Small retail orders received by large brokerage houses can be executed inter­
+nally, without being sent to public exchanges, and this too is considered a form of 
+dark pool trading.
+Dark pools are so-called dark to distinguish them from “lit” markets. Public 
+stock exchanges are considered lit because of their higher levels of order book trans­
+parency. The following applies: (1) price discovery typically takes place through 
+trading in public exchanges; (2) these prices are then used for trading in the dark 
+pools; and (3) dark pools enhance quantity discovery, particularly for the large par­
+ticipants who, otherwise, are reluctant to send their orders to lit markets. The grow­
+ing separation of price discovery and quantity discovery is not, however, without 
+drawbacks. Efficient values for price and quantity are better attained when the two 
+variables are determined simultaneously. Interestingly, the two are determined 
+simultaneously in call auction trading.
+Given the competing market structure models described above, you might ask: 
+which one is the best one to use for trading? As in many things, the answer is “it 
+depends” on what a customer needs. Since different types of traders (e.g., retail 
+versus institutional) have different needs, it is not surprising that exchanges and 
+3.4  The Various Types of Financial Markets
+
+
+=== PAGE 74 ===
+65
+order to simulate “an informed trader” environment where some players have an 
+information advantage over other participants. For example, one could first provide 
+news privately about an impending positive U.S. employment report to the propri­
+etary traders and then announce this news publicly to the rest of the players in the 
+class later in the simulation. Similarly, news about a sudden change in the Federal 
+Funds rate could be shared privately at first or announced publicly to everyone at the 
+same time.
+If the players are acting in an efficient way, then one would expect those with 
+private information to place market orders to buy when the news is positive and to 
+place market orders to sell when the news is negative. In addition, divergent expec­
+tations can lead some informed traders to buy, while other informed investors decide 
+to sell. Either way, the informed players can quickly take advantage of their infor­
+mational edge. Attentive buy-side traders that are uninformed could also adjust their 
+limit orders based on a sudden surge in market orders by informed traders. For 
+example, those uninformed traders with a buy mission might cancel their existing 
+buy orders and enter new orders at higher bid prices if they fear that there are many 
+market buy orders by informed traders that will quickly push prices upward. To 
+increase the likelihood of getting their orders executed, these uninformed investors 
+will want to raise their bids to be more in sync with the sudden jump in transaction 
+prices caused by the informed traders’ actions. Those uninformed investors with a 
+sell mission might follow a similar approach by canceling their original orders and 
+placing new sell orders at a higher limit price. The reverse would be true for these 
+buy-side traders if the news was negative and many market sell orders by informed 
+traders have flooded in (i.e., uninformed traders would cancel the original orders 
+and replace them with lower bid and ask prices to increase their chances of getting 
+their orders filled). By carefully observing the trading activity, the uninformed par­
+ticipants can infer a great deal about the informed traders’ private knowledge which 
+can then lead to better price discovery and improved market efficiency.
+After reviewing the TraderEx results, it is usually best to re-run the simulation 
+with each player trying the role of a different type of trader (e.g., a market maker 
+can become a buy-side trader or informed trader in the second round of game play 
+and so on). In this way, one can get a sense of how different objectives can affect the 
+way a trader reacts to macroeconomic news and how traders will handle their orders 
+to achieve specific goals.
+3.7	
+Making the Trade: Combining Macroeconomics 
+with Fundamental Analysis and Technical Analysis
+The final point we consider in this chapter is how an investor can use the concepts 
+we have presented to make effective investments in a real-world financial market 
+such as the New York Stock Exchange or Nasdaq. Economists and other market 
+participants also need to understand an investor’s perspective in order to anticipate 
+how economic policies and conditions can impact the liquidity of financial markets 
+and how these markets can influence interest rates and the macroeconomy.
+3.7  Making the Trade: Combining Macroeconomics with Fundamental Analysis…
+

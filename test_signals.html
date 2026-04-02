@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html><head>
+<title>Trading Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="30">
+<style>
+body { font-family: 'Courier New', monospace; background: #0a0a0a; color: #e0e0e0; margin: 20px; }
+h1 { color: #00ff88; border-bottom: 2px solid #00ff88; padding-bottom: 10px; }
+h2 { color: #00aaff; }
+a { color: #ffaa00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { background: #1a1a1a; padding: 10px 20px; margin: -20px -20px 20px -20px; }
+nav a { margin-right: 20px; font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th, td { border: 1px solid #333; padding: 6px 10px; text-align: left; font-size: 13px; }
+th { background: #1a1a2a; color: #00aaff; }
+tr:nth-child(even) { background: #111; }
+tr:hover { background: #1a1a2a; }
+.buy { color: #00ff88; font-weight: bold; }
+.sell { color: #ff4444; font-weight: bold; }
+.wait { color: #888; }
+.blocked { color: #ff6600; }
+.passed { color: #00ff88; font-weight: bold; }
+.score-high { color: #00ff88; }
+.score-low { color: #ff4444; }
+.score-mid { color: #ffaa00; }
+.bar { display: inline-block; height: 14px; margin-right: 5px; }
+.bar-pos { background: #00ff88; }
+.bar-neg { background: #ff4444; }
+</style></head><body>
+<nav>
+    <a href="/">Home</a>
+    <a href="/signals">Signal Details</a>
+    <a href="/rankings">Rankings</a>
+</nav>
+<h1>Signal Details</h1><p>Filter: <a href="/signals">All</a> | <a href="/signals?symbol=BTCUSD">BTCUSD</a> | <a href="/signals?symbol=ETHUSD">ETHUSD</a> | <a href="/signals?symbol=XAUUSD">XAUUSD</a> | <a href="/signals?symbol=EURUSD">EURUSD</a> | <a href="/signals?symbol=SOLUSD">SOLUSD</a></p><p>Showing last 20 signals</p>
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                BTCUSD —
+                Confidence: <span class="score-mid">2.0%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:52:04</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 46.2%</td>
+                    <td>B:41.6% S:41.8%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.7%</td>
+                    <td>B:42.4% S:42.0%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="sell">SELL</span> 37.1%</td>
+                    <td>B:32.3% S:34.8%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.0%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 66673.61 / 66685.61 | Spread: 12.00000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="buy">BUY</span>
+                SOLUSD —
+                Confidence: <span class="score-mid">8.2%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:52:04</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 42.9%</td>
+                    <td>B:49.5% S:36.6%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="buy">UP</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 43.2%</td>
+                    <td>B:48.3% S:37.9%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 39.1%</td>
+                    <td>B:35.4% S:31.9%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-pos" style="width:70.0px"></span>+0.700</td></tr>
+            </table>
+            <p style="color:#666">Price: 82.73 / 82.78 | Spread: 0.05350</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                XRPUSD —
+                Confidence: <span class="score-mid">11.6%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:52:04</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 45.0%</td>
+                    <td>B:39.0% S:40.7%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="sell">DN</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:41.1% S:38.2%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="wait">WAIT</span> 41.8%</td>
+                    <td>B:33.7% S:31.5%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.9%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:25.0px"></span>-0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:80.0px"></span>-0.800</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-neg" style="width:100.0px"></span>-1.000</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 1.34 / 1.34 | Spread: 0.00020</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                ETHUSD —
+                Confidence: <span class="score-mid">16.1%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:52:04</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 44.7%</td>
+                    <td>B:37.3% S:45.5%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 44.1%</td>
+                    <td>B:40.7% S:40.3%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 36.5%</td>
+                    <td>B:35.0% S:32.4%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:40.0px"></span>-0.400</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 2009.21 / 2012.11 | Spread: 2.90000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                BTCUSD —
+                Confidence: <span class="score-mid">6.3%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:50:53</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 46.2%</td>
+                    <td>B:38.7% S:44.6%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="sell">SELL</span> 45.7%</td>
+                    <td>B:36.5% S:44.7%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="wait">WAIT</span> 37.1%</td>
+                    <td>B:32.2% S:33.1%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.0%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 66676.26 / 66688.26 | Spread: 12.00000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="buy">BUY</span>
+                SOLUSD —
+                Confidence: <span class="score-mid">8.3%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:50:53</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 42.9%</td>
+                    <td>B:49.1% S:36.7%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="buy">UP</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 43.2%</td>
+                    <td>B:49.5% S:37.6%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 39.1%</td>
+                    <td>B:37.0% S:31.2%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-pos" style="width:70.0px"></span>+0.700</td></tr>
+            </table>
+            <p style="color:#666">Price: 82.69 / 82.74 | Spread: 0.05300</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                XRPUSD —
+                Confidence: <span class="score-mid">13.4%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:50:53</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 45.0%</td>
+                    <td>B:40.1% S:42.8%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="sell">DN</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:42.4% S:41.0%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 41.8%</td>
+                    <td>B:35.2% S:32.9%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.9%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:25.0px"></span>-0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:80.0px"></span>-0.800</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-neg" style="width:100.0px"></span>-1.000</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 1.34 / 1.34 | Spread: 0.00030</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                ETHUSD —
+                Confidence: <span class="score-mid">16.0%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:50:53</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 44.7%</td>
+                    <td>B:37.3% S:45.7%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="sell">SELL</span> 44.1%</td>
+                    <td>B:40.9% S:41.1%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 36.5%</td>
+                    <td>B:35.2% S:31.5%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:40.0px"></span>-0.400</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 2008.81 / 2011.71 | Spread: 2.90000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                BTCUSD —
+                Confidence: <span class="score-mid">5.4%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:49:44</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 46.2%</td>
+                    <td>B:38.3% S:45.6%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="sell">SELL</span> 45.7%</td>
+                    <td>B:40.4% S:44.3%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="sell">SELL</span> 37.1%</td>
+                    <td>B:32.2% S:33.9%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.0%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 66684.37 / 66696.37 | Spread: 12.00000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="buy">BUY</span>
+                SOLUSD —
+                Confidence: <span class="score-mid">8.4%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:49:44</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 42.9%</td>
+                    <td>B:52.0% S:34.4%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="buy">UP</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 43.2%</td>
+                    <td>B:50.6% S:36.8%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 39.1%</td>
+                    <td>B:36.0% S:31.7%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-pos" style="width:70.0px"></span>+0.700</td></tr>
+            </table>
+            <p style="color:#666">Price: 82.68 / 82.73 | Spread: 0.05400</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                XRPUSD —
+                Confidence: <span class="score-mid">11.6%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:49:44</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:41.0% S:39.1%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="sell">DN</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:41.1% S:40.4%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 41.8%</td>
+                    <td>B:34.9% S:31.8%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.9%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:25.0px"></span>-0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:80.0px"></span>-0.800</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-neg" style="width:100.0px"></span>-1.000</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 1.34 / 1.34 | Spread: 0.00030</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                ETHUSD —
+                Confidence: <span class="score-mid">17.0%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:49:44</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 44.7%</td>
+                    <td>B:40.0% S:43.6%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 44.1%</td>
+                    <td>B:40.3% S:39.6%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 36.5%</td>
+                    <td>B:35.0% S:31.8%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:40.0px"></span>-0.400</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 2008.40 / 2011.30 | Spread: 2.90000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                BTCUSD —
+                Confidence: <span class="score-mid">4.3%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:48:34</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 46.2%</td>
+                    <td>B:41.0% S:42.7%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.7%</td>
+                    <td>B:43.3% S:41.0%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="sell">SELL</span> 37.1%</td>
+                    <td>B:31.6% S:34.5%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.0%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 66700.74 / 66712.74 | Spread: 12.00000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="buy">BUY</span>
+                SOLUSD —
+                Confidence: <span class="score-mid">7.1%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:48:34</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 42.9%</td>
+                    <td>B:52.5% S:34.1%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="buy">UP</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 43.2%</td>
+                    <td>B:49.2% S:37.1%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 39.1%</td>
+                    <td>B:36.7% S:30.8%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-pos" style="width:70.0px"></span>+0.700</td></tr>
+            </table>
+            <p style="color:#666">Price: 82.71 / 82.77 | Spread: 0.05300</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                XRPUSD —
+                Confidence: <span class="score-mid">11.3%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:48:34</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:41.0% S:39.2%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="sell">DN</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:40.7% S:40.4%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 41.8%</td>
+                    <td>B:35.2% S:32.1%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.9%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:25.0px"></span>-0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:80.0px"></span>-0.800</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-neg" style="width:100.0px"></span>-1.000</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 1.34 / 1.34 | Spread: 0.00030</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                ETHUSD —
+                Confidence: <span class="score-mid">17.4%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:48:34</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 44.7%</td>
+                    <td>B:39.8% S:43.4%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 44.1%</td>
+                    <td>B:40.1% S:40.0%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 36.5%</td>
+                    <td>B:36.1% S:30.8%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:40.0px"></span>-0.400</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 2008.86 / 2011.76 | Spread: 2.90000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                BTCUSD —
+                Confidence: <span class="score-mid">2.9%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:47:24</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 46.2%</td>
+                    <td>B:41.2% S:42.0%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="buy">UP</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.7%</td>
+                    <td>B:43.9% S:39.9%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="wait">WAIT</span> 37.1%</td>
+                    <td>B:31.7% S:33.8%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.0%</td>
+                    <td colspan="2">Agree: 4/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-pos" style="width:40.0px"></span>+0.400</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 66712.21 / 66724.21 | Spread: 12.00000</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                XRPUSD —
+                Confidence: <span class="score-mid">9.1%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:47:24</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:51.5% S:32.4%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 45.0%</td>
+                    <td>B:52.2% S:30.4%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 41.8%</td>
+                    <td>B:36.5% S:31.0%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>43.9%</td>
+                    <td colspan="2">Agree: 2/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:25.0px"></span>-0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:80.0px"></span>-0.800</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-neg" style="width:100.0px"></span>-1.000</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 1.34 / 1.34 | Spread: 0.00020</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="buy">BUY</span>
+                SOLUSD —
+                Confidence: <span class="score-mid">13.1%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:47:24</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="buy">BUY</span> 42.9%</td>
+                    <td>B:44.7% S:38.3%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="buy">UP</span></td>
+                    <td>H1:<span class="wait">--</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 43.2%</td>
+                    <td>B:51.5% S:34.2%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 39.1%</td>
+                    <td>B:36.5% S:33.0%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-pos" style="width:25.0px"></span>+0.250</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-neg" style="width:40.0px"></span>-0.400</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-pos" style="width:70.0px"></span>+0.700</td></tr>
+            </table>
+            <p style="color:#666">Price: 82.71 / 82.76 | Spread: 0.05350</p>
+        </div>
+        
+        <div style="border:1px solid #333; margin:10px 0; padding:15px; background:#111;">
+            <h3>
+                <span class="sell">SELL</span>
+                ETHUSD —
+                Confidence: <span class="score-mid">17.0%</span>
+                [<span class="blocked">BLOCKED</span>]
+                <span style="color:#666; font-size:12px; float:right;">2026-03-28T22:47:24</span>
+            </h3>
+            <table>
+                <tr><th colspan="2">ML Models</th><th colspan="2">Neural Networks</th><th colspan="2">Timeframes</th></tr>
+                <tr>
+                    <td>XGB: <span class="sell">SELL</span> 44.7%</td>
+                    <td>B:40.3% S:42.9%</td>
+                    <td>Brain: <span class="wait">?</span> 0%</td>
+                    <td>score=+0.000</td>
+                    <td>M5:<span class="wait">--</span></td>
+                    <td>H1:<span class="buy">UP</span></td>
+                </tr>
+                <tr>
+                    <td>LGB: <span class="buy">BUY</span> 44.1%</td>
+                    <td>B:40.2% S:39.1%</td>
+                    <td>TCN: <span class="wait">HOLD</span></td>
+                    <td>score=+0.000</td>
+                    <td>H4:<span class="sell">DN</span></td>
+                    <td>D1:<span class="sell">DN</span></td>
+                </tr>
+                <tr>
+                    <td>RF: <span class="buy">BUY</span> 36.5%</td>
+                    <td>B:35.0% S:31.6%</td>
+                    <td>Avg ML Acc:</td>
+                    <td>41.8%</td>
+                    <td colspan="2">Agree: 3/4</td>
+                </tr>
+            </table>
+            <table>
+                <tr><th>Algorithm</th><th>Score</th><th>Other Layers</th></tr>
+                <tr><td>MeanRev</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td>
+                    <td rowspan="5">
+                        MC: BUY_TP=0% SELL_TP=0%<br>
+                        SMC: unknown<br>
+                        News: <span class="wait">NEUTRAL</span> +0.000<br>
+                        Strategy: none 0%<br>
+                        BTC: +0.000
+                    </td></tr>
+                <tr><td>Momentum</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Trend</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+                <tr><td>Ichimoku</td><td><span class="bar bar-pos" style="width:10.000000000000004px"></span>+0.100</td></tr>
+                <tr><td>VWAP</td><td><span class="bar bar-neg" style="width:0.0px"></span>+0.000</td></tr>
+            </table>
+            <p style="color:#666">Price: 2009.70 / 2012.60 | Spread: 2.90000</p>
+        </div>
+        </body></html>

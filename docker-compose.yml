@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./knowledge.db:/app/knowledge.db
+      - ./models:/app/models
+      - ./list.txt:/app/list.txt
+      - ./ralph_log.txt:/app/ralph_log.txt
+    environment:
+      - PORT=8050
+    restart: unless-stopped
