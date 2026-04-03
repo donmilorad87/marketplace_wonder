@@ -1247,3 +1247,500 @@
 [2026-04-02 12:57:33]   [4/6] Training TCN (Temporal Conv Network, GPU)...
 [2026-04-02 13:08:54]     TCN: acc=64.8%
 [2026-04-02 13:08:54]   [5/6] Training Strategy Selector...
+[2026-04-02 20:41:28] 
+============================================================
+[2026-04-02 20:41:28]   TRAINER — Full Learning Pipeline
+[2026-04-02 20:41:28]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-02 20:41:28] ============================================================
+[2026-04-02 20:41:32] [OK] Connected | Balance: EUR 755.62
+[2026-04-02 20:41:32]   Instruments to train: 1
+[2026-04-02 20:41:32]     - BNBUSD
+[2026-04-02 20:41:32] 
+[1/1] TRAINING BNBUSD (no model)
+[2026-04-02 20:41:32]   Downloading data...
+[2026-04-02 20:41:46]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-02 20:41:46] 
+==================================================
+[2026-04-02 20:41:46]   TRAINING: BNBUSD
+[2026-04-02 20:41:46] ==================================================
+[2026-04-02 20:41:46]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-02 20:42:57]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-02 20:43:28]     XGB: acc=55.3%
+[2026-04-02 20:43:41]     LGB: acc=56.2%
+[2026-04-02 20:43:46]     RF:  acc=49.8%
+[2026-04-02 20:43:46]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-02 20:45:19]     BRAIN: acc=40.3%
+[2026-04-02 20:45:19]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-02 20:56:33]     TCN: acc=59.8%
+[2026-04-02 20:56:33]   [5/6] Training Strategy Selector...
+[2026-04-02 21:21:26]     STRAT: acc=55.7%
+[2026-04-02 21:21:26]   [6/6] Saving feature statistics...
+[2026-04-02 21:21:26]   DONE: BNBUSD | 7 models | avgAcc=52.8% | 2380s
+[2026-04-02 21:21:27]   Saved to C:\claude\models\BNBUSD_trained.pkl (21648 KB)
+[2026-04-02 21:21:27] 
+  Phase 1 done: 1 trained, 0 skipped (fully trained), 0 failed
+[2026-04-02 21:21:27] 
+============================================================
+[2026-04-02 21:21:27]   PHASE 2: OPTIMIZING PARAMETERS
+[2026-04-02 21:21:27]   Comparing confidence with real price movements...
+[2026-04-02 21:21:27] ============================================================
+[2026-04-02 21:21:27] 
+[1/1] Optimizing BNBUSD...
+[2026-04-02 21:21:27]   Reusing Phase 1 M5 data (60000 bars)
+[2026-04-02 21:21:27]   Reusing Phase 1 H1 data (12000 bars)
+[2026-04-02 21:21:27]   OPTIMIZED: BNBUSD | conf=20% | TP=1.76839 | regime=RANDOM
+[2026-04-02 21:21:27] 
+============================================================
+[2026-04-02 21:21:27]   ALL COMPLETE
+[2026-04-02 21:21:27]   Phase 1: Trained 1/1 ML models
+[2026-04-02 21:21:27]   Phase 2: Optimized 1/1 instrument params
+[2026-04-02 21:21:27]   Total time: 39.9 minutes
+[2026-04-02 21:21:27]   Models: C:\claude\models
+[2026-04-02 21:21:27]   Next training: in 15 days
+[2026-04-02 21:21:27] ============================================================
+[2026-04-02 21:52:55] 
+============================================================
+[2026-04-02 21:52:55]   TRAINER — Full Learning Pipeline
+[2026-04-02 21:52:55]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-02 21:52:55] ============================================================
+[2026-04-02 21:52:55] [OK] Connected | Balance: EUR 188.93
+[2026-04-02 21:52:55]   Instruments to train: 1
+[2026-04-02 21:52:55]     - ETHUSD
+[2026-04-02 21:52:55] 
+[1/1] TRAINING ETHUSD (no model)
+[2026-04-02 21:52:55]   Downloading data...
+[2026-04-02 21:52:55]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-02 21:52:55] 
+==================================================
+[2026-04-02 21:52:55]   TRAINING: ETHUSD
+[2026-04-02 21:52:55] ==================================================
+[2026-04-02 21:52:55]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-02 21:54:06]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-02 21:54:41]     XGB: acc=53.3%
+[2026-04-02 21:54:53]     LGB: acc=53.4%
+[2026-04-02 21:54:58]     RF:  acc=46.5%
+[2026-04-02 21:54:58]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-02 21:56:32]     BRAIN: acc=46.1%
+[2026-04-02 21:56:32]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-02 22:07:56]     TCN: acc=41.3%
+[2026-04-02 22:07:56]   [5/6] Training Strategy Selector...
+[2026-04-02 22:32:16]     STRAT: acc=55.0%
+[2026-04-02 22:32:16]   [6/6] Saving feature statistics...
+[2026-04-02 22:32:16]   DONE: ETHUSD | 7 models | avgAcc=49.3% | 2362s
+[2026-04-02 22:32:17]   Saved to C:\claude\models\ETHUSD_trained.pkl (22643 KB)
+[2026-04-02 22:32:17] 
+  Phase 1 done: 1 trained, 0 skipped (fully trained), 0 failed
+[2026-04-02 22:32:17] 
+============================================================
+[2026-04-02 22:32:17]   PHASE 2: OPTIMIZING PARAMETERS
+[2026-04-02 22:32:17]   Comparing confidence with real price movements...
+[2026-04-02 22:32:17] ============================================================
+[2026-04-02 22:32:17] 
+[1/1] Optimizing ETHUSD...
+[2026-04-02 22:32:17]   Reusing Phase 1 M5 data (60000 bars)
+[2026-04-02 22:32:17]   Reusing Phase 1 H1 data (12000 bars)
+[2026-04-02 22:32:20]   OPTIMIZED: ETHUSD | conf=10% | TP=10.61480 | regime=RANDOM
+[2026-04-02 22:32:20] 
+============================================================
+[2026-04-02 22:32:20]   ALL COMPLETE
+[2026-04-02 22:32:20]   Phase 1: Trained 1/1 ML models
+[2026-04-02 22:32:20]   Phase 2: Optimized 1/1 instrument params
+[2026-04-02 22:32:20]   Total time: 39.4 minutes
+[2026-04-02 22:32:20]   Models: C:\claude\models
+[2026-04-02 22:32:20]   Next training: in 15 days
+[2026-04-02 22:32:20] ============================================================
+[2026-04-02 22:55:37] 
+============================================================
+[2026-04-02 22:55:37]   TRAINER — Full Learning Pipeline
+[2026-04-02 22:55:37]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-02 22:55:37] ============================================================
+[2026-04-02 22:55:37] [OK] Connected | Balance: EUR 1.46
+[2026-04-02 22:55:37]   Instruments to train: 1
+[2026-04-02 22:55:37]     - DOTUSD
+[2026-04-02 22:55:37] 
+[1/1] TRAINING DOTUSD (no model)
+[2026-04-02 22:55:37]   Downloading data...
+[2026-04-02 22:55:47] 
+============================================================
+[2026-04-02 22:55:47]   TRAINER — Full Learning Pipeline
+[2026-04-02 22:55:47]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-02 22:55:47] ============================================================
+[2026-04-02 22:55:47] [OK] Connected | Balance: EUR 1.46
+[2026-04-02 22:55:47]   Instruments to train: 1
+[2026-04-02 22:55:47]     - US500
+[2026-04-02 22:55:47] 
+[1/1] TRAINING US500 (no model)
+[2026-04-02 22:55:47]   Downloading data...
+[2026-04-02 22:55:48]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-02 22:55:48] 
+==================================================
+[2026-04-02 22:55:48]   TRAINING: US500
+[2026-04-02 22:55:48] ==================================================
+[2026-04-02 22:55:48]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-02 22:56:56]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-02 22:57:25]     XGB: acc=55.3%
+[2026-04-02 22:57:38]     LGB: acc=55.4%
+[2026-04-02 22:57:42]     RF:  acc=47.7%
+[2026-04-02 22:57:42]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-02 22:59:16]     BRAIN: acc=6.0%
+[2026-04-02 22:59:16]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-02 23:10:31]     TCN: acc=53.4%
+[2026-04-02 23:10:31]   [5/6] Training Strategy Selector...
+[2026-04-03 01:04:39] 
+============================================================
+[2026-04-03 01:04:39]   TRAINER — Full Learning Pipeline
+[2026-04-03 01:04:39]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-03 01:04:39] ============================================================
+[2026-04-03 01:04:39] [OK] Connected | Balance: EUR 79.15
+[2026-04-03 01:04:39]   Instruments to train: 1
+[2026-04-03 01:04:39]     - DOGUSD
+[2026-04-03 01:04:39] 
+[1/1] TRAINING DOGUSD (no model)
+[2026-04-03 01:04:39]   Downloading data...
+[2026-04-03 01:04:51]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 01:04:51] 
+==================================================
+[2026-04-03 01:04:51]   TRAINING: DOGUSD
+[2026-04-03 01:04:51] ==================================================
+[2026-04-03 01:04:51]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 01:05:38] 
+============================================================
+[2026-04-03 01:05:38]   TRAINER — Full Learning Pipeline
+[2026-04-03 01:05:38]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-03 01:05:38] ============================================================
+[2026-04-03 01:05:38] [OK] Connected | Balance: EUR 78.08
+[2026-04-03 01:05:38]   Instruments to train: 1
+[2026-04-03 01:05:38]     - DOGUSD
+[2026-04-03 01:05:38] 
+[1/1] TRAINING DOGUSD (no model)
+[2026-04-03 01:05:38]   Downloading data...
+[2026-04-03 01:05:39]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 01:05:39] 
+==================================================
+[2026-04-03 01:05:39]   TRAINING: DOGUSD
+[2026-04-03 01:05:39] ==================================================
+[2026-04-03 01:05:39]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 01:06:46]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 01:07:10] 
+============================================================
+[2026-04-03 01:07:10]   TRAINER — Full Learning Pipeline
+[2026-04-03 01:07:10]   Downloads 1 year data | Trains ALL models | Stores in DB
+[2026-04-03 01:07:10] ============================================================
+[2026-04-03 01:07:10] [OK] Connected | Balance: EUR 78.08
+[2026-04-03 01:07:10]   Instruments to train: 30
+[2026-04-03 01:07:10]     - BTCUSD
+[2026-04-03 01:07:10]     - ETHUSD
+[2026-04-03 01:07:10]     - SOLUSD
+[2026-04-03 01:07:10]     - XRPUSD
+[2026-04-03 01:07:10]     - ADAUSD
+[2026-04-03 01:07:10]     - LTCUSD
+[2026-04-03 01:07:10]     - DOGUSD
+[2026-04-03 01:07:10]     - BNBUSD
+[2026-04-03 01:07:10]     - DOTUSD
+[2026-04-03 01:07:10]     - LNKUSD
+[2026-04-03 01:07:10]     - AVXUSD
+[2026-04-03 01:07:10]     - UNIUSD
+[2026-04-03 01:07:10]     - EURUSD
+[2026-04-03 01:07:10]     - GBPUSD
+[2026-04-03 01:07:10]     - USDJPY
+[2026-04-03 01:07:10]     - USDCHF
+[2026-04-03 01:07:10]     - AUDUSD
+[2026-04-03 01:07:10]     - NZDUSD
+[2026-04-03 01:07:10]     - USDCAD
+[2026-04-03 01:07:10]     - EURGBP
+[2026-04-03 01:07:10]     - EURJPY
+[2026-04-03 01:07:10]     - GBPJPY
+[2026-04-03 01:07:10]     - XAUUSD
+[2026-04-03 01:07:10]     - XAGUSD
+[2026-04-03 01:07:10]     - XTIUSD
+[2026-04-03 01:07:10]     - XBRUSD
+[2026-04-03 01:07:10]     - US500
+[2026-04-03 01:07:10]     - US30
+[2026-04-03 01:07:10]     - USTEC
+[2026-04-03 01:07:10]     - DE40
+[2026-04-03 01:07:10]   [1/30] SKIP BTCUSD — fully trained 3d ago
+[2026-04-03 01:07:10]   [2/30] SKIP ETHUSD — fully trained 0d ago
+[2026-04-03 01:07:10] 
+[3/30] TRAINING SOLUSD (no model)
+[2026-04-03 01:07:10]   Downloading data...
+[2026-04-03 01:07:11]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:10938 | H4:2739 | D1:458
+[2026-04-03 01:07:11] 
+==================================================
+[2026-04-03 01:07:11]   TRAINING: SOLUSD
+[2026-04-03 01:07:11] ==================================================
+[2026-04-03 01:07:11]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 01:08:23]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 01:09:02]     XGB: acc=54.1%
+[2026-04-03 01:09:17]     LGB: acc=54.7%
+[2026-04-03 01:09:22]     RF:  acc=46.1%
+[2026-04-03 01:09:22]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 01:10:57]     BRAIN: acc=50.7%
+[2026-04-03 01:10:57]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 01:22:28]     TCN: acc=44.7%
+[2026-04-03 01:22:28]   [5/6] Training Strategy Selector...
+[2026-04-03 01:45:48]     STRAT: acc=65.6%
+[2026-04-03 01:45:48]   [6/6] Saving feature statistics...
+[2026-04-03 01:45:48]   DONE: SOLUSD | 7 models | avgAcc=52.7% | 2317s
+[2026-04-03 01:45:49]   Saved to C:\claude\models\SOLUSD_trained.pkl (21571 KB)
+[2026-04-03 01:45:49] 
+[4/30] TRAINING XRPUSD (no model)
+[2026-04-03 01:45:49]   Downloading data...
+[2026-04-03 01:45:49]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:10944 | H4:2740 | D1:458
+[2026-04-03 01:45:49] 
+==================================================
+[2026-04-03 01:45:49]   TRAINING: XRPUSD
+[2026-04-03 01:45:49] ==================================================
+[2026-04-03 01:45:49]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 01:46:54]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 01:47:25]     XGB: acc=55.6%
+[2026-04-03 01:47:36]     LGB: acc=56.9%
+[2026-04-03 01:47:40]     RF:  acc=48.9%
+[2026-04-03 01:47:40]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 01:49:14]     BRAIN: acc=55.5%
+[2026-04-03 01:49:14]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 02:00:53]     TCN: acc=49.6%
+[2026-04-03 02:00:53]   [5/6] Training Strategy Selector...
+[2026-04-03 02:28:14]     STRAT: acc=61.9%
+[2026-04-03 02:28:14]   [6/6] Saving feature statistics...
+[2026-04-03 02:28:14]   DONE: XRPUSD | 7 models | avgAcc=54.8% | 2544s
+[2026-04-03 02:28:15]   Saved to C:\claude\models\XRPUSD_trained.pkl (21463 KB)
+[2026-04-03 02:28:15] 
+[5/30] TRAINING ADAUSD (no model)
+[2026-04-03 02:28:15]   Downloading data...
+[2026-04-03 02:28:28]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 02:28:28] 
+==================================================
+[2026-04-03 02:28:28]   TRAINING: ADAUSD
+[2026-04-03 02:28:28] ==================================================
+[2026-04-03 02:28:28]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 02:29:38]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 02:30:11]     XGB: acc=53.1%
+[2026-04-03 02:30:25]     LGB: acc=53.2%
+[2026-04-03 02:30:30]     RF:  acc=44.3%
+[2026-04-03 02:30:30]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 02:32:05]     BRAIN: acc=47.5%
+[2026-04-03 02:32:05]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 02:43:48]     TCN: acc=45.7%
+[2026-04-03 02:43:48]   [5/6] Training Strategy Selector...
+[2026-04-03 03:09:53]     STRAT: acc=66.5%
+[2026-04-03 03:09:53]   [6/6] Saving feature statistics...
+[2026-04-03 03:09:53]   DONE: ADAUSD | 7 models | avgAcc=51.7% | 2485s
+[2026-04-03 03:09:54]   Saved to C:\claude\models\ADAUSD_trained.pkl (21344 KB)
+[2026-04-03 03:09:54] 
+[6/30] TRAINING LTCUSD (no model)
+[2026-04-03 03:09:54]   Downloading data...
+[2026-04-03 03:10:06]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 03:10:06] 
+==================================================
+[2026-04-03 03:10:06]   TRAINING: LTCUSD
+[2026-04-03 03:10:06] ==================================================
+[2026-04-03 03:10:06]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 03:11:17]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 03:11:50]     XGB: acc=52.8%
+[2026-04-03 03:12:06]     LGB: acc=52.3%
+[2026-04-03 03:12:11]     RF:  acc=48.2%
+[2026-04-03 03:12:11]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 03:13:45]     BRAIN: acc=47.3%
+[2026-04-03 03:13:45]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 03:25:26]     TCN: acc=32.1%
+[2026-04-03 03:25:26]   [5/6] Training Strategy Selector...
+[2026-04-03 03:52:55]     STRAT: acc=60.0%
+[2026-04-03 03:52:55]   [6/6] Saving feature statistics...
+[2026-04-03 03:52:55]   DONE: LTCUSD | 7 models | avgAcc=48.8% | 2569s
+[2026-04-03 03:52:56]   Saved to C:\claude\models\LTCUSD_trained.pkl (21922 KB)
+[2026-04-03 03:52:56] 
+[7/30] TRAINING DOGUSD (no model)
+[2026-04-03 03:52:56]   Downloading data...
+[2026-04-03 03:52:56]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 03:52:56] 
+==================================================
+[2026-04-03 03:52:56]   TRAINING: DOGUSD
+[2026-04-03 03:52:56] ==================================================
+[2026-04-03 03:52:56]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 03:54:08]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 03:54:43]     XGB: acc=45.5%
+[2026-04-03 03:54:59]     LGB: acc=46.2%
+[2026-04-03 03:55:03]     RF:  acc=42.6%
+[2026-04-03 03:55:03]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 03:56:38]     BRAIN: acc=55.2%
+[2026-04-03 03:56:38]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 04:08:22]     TCN: acc=45.1%
+[2026-04-03 04:08:22]   [5/6] Training Strategy Selector...
+[2026-04-03 04:35:42]     STRAT: acc=10.3%
+[2026-04-03 04:35:42]   [6/6] Saving feature statistics...
+[2026-04-03 04:35:42]   DONE: DOGUSD | 7 models | avgAcc=40.8% | 2566s
+[2026-04-03 04:35:43]   Saved to C:\claude\models\DOGUSD_trained.pkl (23067 KB)
+[2026-04-03 04:35:43]   [8/30] SKIP BNBUSD — fully trained 0d ago
+[2026-04-03 04:35:43] 
+[9/30] TRAINING DOTUSD (no model)
+[2026-04-03 04:35:43]   Downloading data...
+[2026-04-03 04:35:52]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 04:35:52] 
+==================================================
+[2026-04-03 04:35:52]   TRAINING: DOTUSD
+[2026-04-03 04:35:52] ==================================================
+[2026-04-03 04:35:52]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 04:37:05]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 04:37:40]     XGB: acc=56.2%
+[2026-04-03 04:37:54]     LGB: acc=56.7%
+[2026-04-03 04:37:58]     RF:  acc=50.0%
+[2026-04-03 04:37:58]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 04:39:34]     BRAIN: acc=30.7%
+[2026-04-03 04:39:34]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 04:51:21]     TCN: acc=47.4%
+[2026-04-03 04:51:21]   [5/6] Training Strategy Selector...
+[2026-04-03 05:17:44]     STRAT: acc=69.4%
+[2026-04-03 05:17:44]   [6/6] Saving feature statistics...
+[2026-04-03 05:17:44]   DONE: DOTUSD | 7 models | avgAcc=51.7% | 2512s
+[2026-04-03 05:17:45]   Saved to C:\claude\models\DOTUSD_trained.pkl (21647 KB)
+[2026-04-03 05:17:45] 
+[10/30] TRAINING LNKUSD (no model)
+[2026-04-03 05:17:45]   Downloading data...
+[2026-04-03 05:17:59]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 05:17:59] 
+==================================================
+[2026-04-03 05:17:59]   TRAINING: LNKUSD
+[2026-04-03 05:17:59] ==================================================
+[2026-04-03 05:17:59]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 05:19:12]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 05:19:46]     XGB: acc=54.3%
+[2026-04-03 05:20:02]     LGB: acc=54.2%
+[2026-04-03 05:20:07]     RF:  acc=48.1%
+[2026-04-03 05:20:07]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 05:21:43]     BRAIN: acc=55.1%
+[2026-04-03 05:21:43]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 05:33:29]     TCN: acc=52.7%
+[2026-04-03 05:33:29]   [5/6] Training Strategy Selector...
+[2026-04-03 06:00:26]     STRAT: acc=65.2%
+[2026-04-03 06:00:26]   [6/6] Saving feature statistics...
+[2026-04-03 06:00:26]   DONE: LNKUSD | 7 models | avgAcc=54.9% | 2548s
+[2026-04-03 06:00:27]   Saved to C:\claude\models\LNKUSD_trained.pkl (22322 KB)
+[2026-04-03 06:00:27] 
+[11/30] TRAINING AVXUSD (no model)
+[2026-04-03 06:00:27]   Downloading data...
+[2026-04-03 06:00:43]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 06:00:43] 
+==================================================
+[2026-04-03 06:00:43]   TRAINING: AVXUSD
+[2026-04-03 06:00:43] ==================================================
+[2026-04-03 06:00:43]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 06:01:56]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 06:02:32]     XGB: acc=54.5%
+[2026-04-03 06:02:47]     LGB: acc=54.4%
+[2026-04-03 06:02:51]     RF:  acc=45.9%
+[2026-04-03 06:02:51]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 06:04:26]     BRAIN: acc=34.1%
+[2026-04-03 06:04:26]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 06:16:14]     TCN: acc=35.9%
+[2026-04-03 06:16:14]   [5/6] Training Strategy Selector...
+[2026-04-03 06:43:05]     STRAT: acc=65.6%
+[2026-04-03 06:43:05]   [6/6] Saving feature statistics...
+[2026-04-03 06:43:05]   DONE: AVXUSD | 7 models | avgAcc=48.4% | 2542s
+[2026-04-03 06:43:06]   Saved to C:\claude\models\AVXUSD_trained.pkl (21619 KB)
+[2026-04-03 06:43:06] 
+[12/30] TRAINING UNIUSD (no model)
+[2026-04-03 06:43:06]   Downloading data...
+[2026-04-03 06:43:20]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 06:43:20] 
+==================================================
+[2026-04-03 06:43:20]   TRAINING: UNIUSD
+[2026-04-03 06:43:20] ==================================================
+[2026-04-03 06:43:20]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 06:44:34]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 06:45:10]     XGB: acc=56.7%
+[2026-04-03 06:45:25]     LGB: acc=56.5%
+[2026-04-03 06:45:29]     RF:  acc=47.8%
+[2026-04-03 06:45:29]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 06:47:05]     BRAIN: acc=41.7%
+[2026-04-03 06:47:05]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 06:58:51]     TCN: acc=43.2%
+[2026-04-03 06:58:51]   [5/6] Training Strategy Selector...
+[2026-04-03 07:25:43]     STRAT: acc=67.9%
+[2026-04-03 07:25:43]   [6/6] Saving feature statistics...
+[2026-04-03 07:25:43]   DONE: UNIUSD | 7 models | avgAcc=52.3% | 2542s
+[2026-04-03 07:25:44]   Saved to C:\claude\models\UNIUSD_trained.pkl (22273 KB)
+[2026-04-03 07:25:44] 
+[13/30] TRAINING EURUSD (no model)
+[2026-04-03 07:25:44]   Downloading data...
+[2026-04-03 07:25:45]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 07:25:45] 
+==================================================
+[2026-04-03 07:25:45]   TRAINING: EURUSD
+[2026-04-03 07:25:45] ==================================================
+[2026-04-03 07:25:45]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 07:26:59]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 07:27:34]     XGB: acc=55.0%
+[2026-04-03 07:27:50]     LGB: acc=55.1%
+[2026-04-03 07:27:54]     RF:  acc=48.8%
+[2026-04-03 07:27:54]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 07:29:30]     BRAIN: acc=54.6%
+[2026-04-03 07:29:30]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 07:41:20]     TCN: acc=65.0%
+[2026-04-03 07:41:20]   [5/6] Training Strategy Selector...
+[2026-04-03 08:22:45]     STRAT: acc=88.5%
+[2026-04-03 08:22:45]   [6/6] Saving feature statistics...
+[2026-04-03 08:22:45]   DONE: EURUSD | 7 models | avgAcc=61.2% | 3420s
+[2026-04-03 08:22:46]   Saved to C:\claude\models\EURUSD_trained.pkl (21787 KB)
+[2026-04-03 08:22:46] 
+[14/30] TRAINING GBPUSD (no model)
+[2026-04-03 08:22:46]   Downloading data...
+[2026-04-03 08:22:55]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 08:22:55] 
+==================================================
+[2026-04-03 08:22:55]   TRAINING: GBPUSD
+[2026-04-03 08:22:55] ==================================================
+[2026-04-03 08:22:55]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 08:24:08]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 08:24:45]     XGB: acc=56.2%
+[2026-04-03 08:25:00]     LGB: acc=56.1%
+[2026-04-03 08:25:05]     RF:  acc=48.8%
+[2026-04-03 08:25:05]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 08:26:40]     BRAIN: acc=83.3%
+[2026-04-03 08:26:40]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 08:38:29]     TCN: acc=70.3%
+[2026-04-03 08:38:29]   [5/6] Training Strategy Selector...
+[2026-04-03 09:20:17]     STRAT: acc=83.7%
+[2026-04-03 09:20:17]   [6/6] Saving feature statistics...
+[2026-04-03 09:20:17]   DONE: GBPUSD | 7 models | avgAcc=66.4% | 3443s
+[2026-04-03 09:20:18]   Saved to C:\claude\models\GBPUSD_trained.pkl (21099 KB)
+[2026-04-03 09:20:18]   [15/30] SKIP USDJPY — fully trained 1d ago
+[2026-04-03 09:20:18] 
+[16/30] TRAINING USDCHF (no model)
+[2026-04-03 09:20:18]   Downloading data...
+[2026-04-03 09:20:20]   Downloaded: M1:50000 | M5:60000 | M15:35000 | M30:20000 | H1:12000 | H4:6000 | D1:500 | W1:200
+[2026-04-03 09:20:20] 
+==================================================
+[2026-04-03 09:20:20]   TRAINING: USDCHF
+[2026-04-03 09:20:20] ==================================================
+[2026-04-03 09:20:20]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 09:21:35]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 09:22:09]     XGB: acc=57.6%
+[2026-04-03 09:22:27]     LGB: acc=57.6%
+[2026-04-03 09:22:32]     RF:  acc=50.2%
+[2026-04-03 09:22:32]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 09:24:08]     BRAIN: acc=0.6%
+[2026-04-03 09:24:08]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 09:35:57]     TCN: acc=63.7%
+[2026-04-03 09:35:57]   [5/6] Training Strategy Selector...
+[2026-04-03 10:13:43]     STRAT: acc=83.6%
+[2026-04-03 10:13:43]   [6/6] Saving feature statistics...
+[2026-04-03 10:13:44]   DONE: USDCHF | 7 models | avgAcc=52.2% | 3204s
+[2026-04-03 10:13:44]   Saved to C:\claude\models\USDCHF_trained.pkl (21261 KB)
+[2026-04-03 10:13:44] 
+[17/30] TRAINING AUDUSD (no model)
+[2026-04-03 10:13:44]   Downloading data...
+[2026-04-03 10:13:47]   Downloaded: M1:50000 | M5:60000 | M15:31137 | M30:15570 | H1:7787 | H4:1947 | D1:325
+[2026-04-03 10:13:47] 
+==================================================
+[2026-04-03 10:13:47]   TRAINING: AUDUSD
+[2026-04-03 10:13:47] ==================================================
+[2026-04-03 10:13:47]   [1/6] Computing features (60000 M5 bars + higher TF context)...
+[2026-04-03 10:14:45]   [2/6] Training XGBoost + LightGBM + RF on 41846 samples...
+[2026-04-03 10:15:20]     XGB: acc=54.8%
+[2026-04-03 10:15:35]     LGB: acc=55.0%
+[2026-04-03 10:15:39]     RF:  acc=50.0%
+[2026-04-03 10:15:39]   [3/6] Training Neural Brain (Transformer, GPU)...
+[2026-04-03 10:17:15]     BRAIN: acc=4.7%
+[2026-04-03 10:17:15]   [4/6] Training TCN (Temporal Conv Network, GPU)...
+[2026-04-03 10:29:04]     TCN: acc=79.3%
+[2026-04-03 10:29:04]   [5/6] Training Strategy Selector...

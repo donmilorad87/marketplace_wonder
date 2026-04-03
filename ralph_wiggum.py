@@ -451,11 +451,35 @@ def fast_scan(instruments):
                     log(f"    STRAT: best={strat_name} conf={conf:.1%} score={strat_score:+.3f}")
             except: pass
 
+        # === EXCHANGE ORDER FLOW (Binance, Bybit, Coinbase) ===
+        exflow_score = 0
+        try:
+            from exchange_flow import get_exchange_flow_score
+            exflow = get_exchange_flow_score(sym, master['direction'])
+            if exflow.get('available'):
+                exflow_score = exflow['score']
+                hm = exflow.get('heatmap', {})
+                fl = exflow.get('flow', {})
+                lq = exflow.get('liquidations', {})
+                sw = exflow.get('sweeps', {})
+
+                log(f"  --- Exchange Flow ({hm.get('exchanges',0)} exchanges) ---")
+                log(f"    Heatmap: imb={hm.get('imbalance',0):+.3f} | walls: bid={hm.get('bid_walls',0)} ask={hm.get('ask_walls',0)}")
+                log(f"    Flow: imb={fl.get('imbalance',0):+.3f} | whales={fl.get('whale_count',0)}")
+                if fl.get('absorption'):
+                    log(f"    ABSORPTION: {fl['absorption']['type']}")
+                if lq.get('cascade'):
+                    log(f"    CASCADE: {lq['cascade']}")
+                if sw.get('detected'):
+                    log(f"    SWEEP: {sw['type']}")
+                log(f"    Score: {exflow_score:+.3f}")
+        except:
+            pass
+
         # === CONFIDENCE ADJUSTMENTS ===
         base_conf = master['confidence']
-        mp = master.get('max_possible', 0.87)
 
-        # Brain adjusts confidence (not the raw score — don't destroy base signal)
+        # Brain adjusts confidence
         if abs(brain_score) > 0.1:
             b_dir = 1 if brain_score > 0 else -1
             if b_dir == master['direction']:
@@ -471,16 +495,43 @@ def fast_scan(instruments):
             news_score * 0.05 if abs(news_score) > 0.1 else 0,
             btc_score * 0.08 if abs(btc_score) > 0.1 else 0,
             strat_score * 0.08 if abs(strat_score) > 0.05 else 0,
+            exflow_score * 0.10 if abs(exflow_score) > 0.05 else 0,  # exchange flow
         ]
 
         # Apply boosts/penalties (cap at +15% boost, never reduce below 50% of base)
-        min_conf = base_conf * 0.5  # external signals can't reduce below half of base
+        min_conf = base_conf * 0.5
         for b in boosts:
             if b != 0:
                 if (b > 0) == (master['direction'] == 1):
                     master['confidence'] = min(master['confidence'] + abs(b), base_conf + 0.15)
                 else:
                     master['confidence'] = max(master['confidence'] - abs(b) * 0.3, min_conf)
+
+        # === SIMPLE EDGE: Trend + Pullback check (the most important signal) ===
+        try:
+            from simple_edge import simple_edge_signal
+            se = simple_edge_signal(sym)
+            if se['direction'] != 0:
+                se_dir = 'BUY' if se['direction'] == 1 else 'SELL'
+                log(f"  --- Simple Edge ---")
+                log(f"    {se['signal']} conf={se['confidence']:.0%} | {se['reason']}")
+                if se['pullback']:
+                    log(f"    Entry: {se['pullback']['entry_quality']} | {' | '.join(se['pullback']['reasons'][:4])}")
+
+                # If Simple Edge agrees with master direction → BIG confidence boost
+                if se['direction'] == master['direction']:
+                    boost = se['confidence'] * 0.20  # up to +20% boost
+                    master['confidence'] = min(master['confidence'] + boost, 1.0)
+                    log(f"    TREND CONFIRMS {sig} → +{boost:.0%} confidence", "SCAN")
+                # If Simple Edge DISAGREES → reduce confidence
+                elif se['direction'] == -master['direction']:
+                    penalty = se['confidence'] * 0.15
+                    master['confidence'] = max(master['confidence'] - penalty, 0.05)
+                    log(f"    TREND OPPOSES {sig} → -{penalty:.0%} confidence", "WARN")
+            else:
+                log(f"  --- Simple Edge: {se['reason']} ---")
+        except Exception as e:
+            log(f"  Simple Edge failed: {e}", "WARN")
 
         # === SUMMARY ===
         sig = {-1:'SELL', 0:'WAIT', 1:'BUY'}[master['direction']]
@@ -549,9 +600,9 @@ def fast_scan(instruments):
         for i, r in enumerate(results, 1):
             m = r['master']; s = {-1:'SELL', 0:'WAIT', 1:'BUY'}[m['direction']]
             st = ">>> TRADE <<<" if r['passed'] else "skip"
-            log(f"  ____________________________________________________________", "RANK")
+            log(f"  ================================================================", "RANK")
             log(f"  {i}. {r['sym']:8s} {s:5s} conf={m['confidence']:.1%} [{st}]", "RANK")
-            log(f"  ____________________________________________________________", "RANK")
+            log(f"  ================================================================", "RANK")
 
             # Show detailed breakdown for every instrument
             ind = r.get('individual', {})
@@ -802,6 +853,9 @@ def execute_signal(signal):
     if not acc: log(f"No account info", "ERR"); return None
 
     # === M1 PRECISION TIMING + ORDER BOOK ===
+    log(f"  ================================================================", "SCAN")
+    log(f"  PRE-OPENING CHECKS for {sym} {dir_str}", "SCAN")
+    log(f"  ================================================================", "SCAN")
     try:
         micro = get_combined_micro_score(sym, direction)
         m1 = micro['m1']
@@ -824,13 +878,98 @@ def execute_signal(signal):
     except Exception as e:
         log(f"  M1 check failed: {e} — proceeding anyway", "WARN")
 
+    # === CANDLE PREDICTION (LSTM + SVM + Patterns) ===
+    try:
+        from candle_predictor import predict_next_candle
+        candle_pred = predict_next_candle(sym, direction)
+        cp = candle_pred
+        methods = cp.get('methods', {})
+
+        log(f"  Candle Predictor: {cp['recommendation']} (score={cp['score']:+.3f}) agree={cp['agreement']}", "SCAN")
+
+        # Show details
+        pat = methods.get('patterns', {})
+        if pat.get('found'):
+            log(f"    Patterns: {', '.join(pat['found'][:4])} (score={pat['score']:+.3f})", "SCAN")
+
+        svm = methods.get('svm', {})
+        log(f"    SVM: bull={svm.get('bullish',0):.0%}", "SCAN")
+
+        lstm = methods.get('lstm', {})
+        log(f"    LSTM: {lstm.get('direction','?')} conf={lstm.get('confidence',0):.0%} accel={'Y' if lstm.get('accelerating') else 'N'}", "SCAN")
+
+        # Only block on EXTREME disagreement + low master confidence
+        # Candle patterns predict 1-2min; main algos predict 5-15min — don't over-block
+        if cp['recommendation'] == 'DISAGREE' and cp['score'] < -0.5 and signal['master']['confidence'] < 0.70:
+            log(f"  Candle STRONGLY DISAGREES ({cp['score']:+.3f}) + low conf — skipping", "WARN")
+            return None
+    except Exception as e:
+        log(f"  Candle prediction failed: {e} — proceeding", "WARN")
+
+    # === BOOKMAP ORDER FLOW (resting orders, absorption, walls) ===
+    try:
+        from bookmap_algo import bookmap_signal
+        bm = bookmap_signal(sym)
+        if bm.get('absorption') and bm['absorption'].get('detected'):
+            ab = bm['absorption']
+            log(f"  Bookmap: {ab['type']} strength={ab['strength']} zone={ab['zone'][0]:.2f}-{ab['zone'][1]:.2f}", "SCAN")
+            log(f"    {ab['details']}", "SCAN")
+        if bm['bid_walls']:
+            w = bm['bid_walls'][0]
+            log(f"    Bid wall: ${w['price']:,.2f} ({w['strength']}x avg) dist={w['dist_pct']:.3f}%", "SCAN")
+        if bm['ask_walls']:
+            w = bm['ask_walls'][0]
+            log(f"    Ask wall: ${w['price']:,.2f} ({w['strength']}x avg) dist={w['dist_pct']:.3f}%", "SCAN")
+        if bm['signal'] != 0:
+            bm_dir = bm['direction']
+            if (bm['signal'] == 1 and direction == 1) or (bm['signal'] == -1 and direction == -1):
+                log(f"    Bookmap CONFIRMS {dir_str} (conf={bm['confidence']:.0%} R:R={bm['rr_ratio']:.1f})", "OPEN")
+            else:
+                log(f"    Bookmap says {bm_dir} but we want {dir_str} — CONFLICT", "WARN")
+                # Block if master confidence is borderline + bookmap conflicts
+                if signal['master']['confidence'] < 0.70:
+                    log(f"    Low confidence + bookmap conflict — SKIP", "WARN")
+                    return None
+        elif bm['reason']:
+            log(f"    Bookmap: {bm['reason']}", "SCAN")
+    except Exception as e:
+        log(f"  Bookmap check failed: {e}", "WARN")
+
+    # === MONTE CARLO SIMULATION — predict probability before opening ===
+    try:
+        rates_mc = mt5.copy_rates_from_pos(sym, mt5.TIMEFRAME_M5, 0, 200)
+        if rates_mc is not None and len(rates_mc) >= 100:
+            df_mc = pd.DataFrame(rates_mc)
+            df_mc['time'] = pd.to_datetime(df_mc['time'], unit='s')
+            df_mc.set_index('time', inplace=True)
+
+            inst_p = get_instrument_params(sym) or {}
+            mc_tp = df_mc['close'].iloc[-1] * 0.01  # 1% of price as TP target
+            mc_sl = df_mc['close'].iloc[-1] * 0.02  # 2% as SL
+
+            mc_score, mc_details = get_mc_signal(df_mc, mc_tp, mc_sl, n_sims=2000, n_steps=30)
+
+            buy_prob = mc_details.get('buy_tp_prob', 0)
+            sell_prob = mc_details.get('sell_tp_prob', 0)
+            my_prob = buy_prob if direction == 1 else sell_prob
+            against_prob = sell_prob if direction == 1 else buy_prob
+
+            log(f"  Monte Carlo: {dir_str}_TP={my_prob:.0%} | Against_TP={against_prob:.0%} | 2000 sims", "SCAN")
+
+            # Block if MC says opponent has much higher probability
+            if against_prob > my_prob * 1.5 and against_prob > 0.5:
+                log(f"  MC says AGAINST direction ({against_prob:.0%} vs {my_prob:.0%}) — skipping", "WARN")
+                return None
+    except Exception as e:
+        log(f"  MC simulation failed: {e} — proceeding", "WARN")
+
     info = mt5.symbol_info(sym)
     tick = mt5.symbol_info_tick(sym)
     if not info or not tick: log(f"No info/tick {sym}", "ERR"); return None
 
     entry = tick.ask if dir_str == 'BUY' else tick.bid
 
-    # === VOLUME: ((balance / price) * 100) / coefficient ===
+    # === VOLUME: BTC-proportional exposure ===
     # Get per-instrument volume coefficient (default 2)
     inst_params = get_instrument_params(sym) or {}
     vol_coeff = float(inst_params.get('vol_coefficient', 2.0))
@@ -854,32 +993,59 @@ def execute_signal(signal):
     except:
         pass
 
-    # === TP: 1% of account balance ===
-    target_profit = acc.balance * 0.01
+    # === DYNAMIC TP: max(1% balance, 3x spread, 0.5x M1 ATR) ===
+    spread = tick.ask - tick.bid
+    profit_per_price = 0
     if info.trade_tick_size > 0 and info.trade_tick_value > 0:
         profit_per_price = vol * info.trade_tick_value / info.trade_tick_size
-        tp_distance = target_profit / profit_per_price if profit_per_price > 0 else entry * 0.01
-    else:
-        tp_distance = entry * 0.01
+
+    # Method 1: 1% of balance in price distance
+    tp_from_balance = 0
+    if profit_per_price > 0:
+        tp_from_balance = (acc.balance * 0.01) / profit_per_price
+
+    # Method 2: 3x spread (minimum to cover transaction cost + profit)
+    tp_from_spread = spread * 3
+
+    # Method 3: 0.5x M1 ATR (realistic move in next few minutes)
+    tp_from_atr = 0
+    try:
+        m1_rates = mt5.copy_rates_from_pos(sym, mt5.TIMEFRAME_M1, 0, 30)
+        if m1_rates is not None and len(m1_rates) >= 14:
+            m1_df = pd.DataFrame(m1_rates)
+            m1_tr = np.maximum(m1_df['high'].values[1:] - m1_df['low'].values[1:],
+                        np.maximum(np.abs(m1_df['high'].values[1:] - m1_df['close'].values[:-1]),
+                                   np.abs(m1_df['low'].values[1:] - m1_df['close'].values[:-1])))
+            m1_atr = np.mean(m1_tr[-14:])
+            tp_from_atr = m1_atr * 0.5  # half of M1 ATR = realistic short-term target
+    except:
+        pass
+
+    # Take the LARGEST of the three (most profitable realistic target)
+    tp_distance = max(tp_from_balance, tp_from_spread, tp_from_atr)
+
+    # Calculate EUR values for logging
+    tp_eur = tp_distance * profit_per_price if profit_per_price > 0 else 0
+    tp_method = 'balance' if tp_distance == tp_from_balance else ('spread' if tp_distance == tp_from_spread else 'ATR')
+
     tp = (entry + tp_distance) if dir_str == 'BUY' else (entry - tp_distance)
 
-    # === SL: 5% of account balance ===
-    sl_profit = acc.balance * 0.05
-    if info.trade_tick_size > 0 and info.trade_tick_value > 0:
-        profit_per_price = vol * info.trade_tick_value / info.trade_tick_size
-        sl_distance = sl_profit / profit_per_price if profit_per_price > 0 else entry * 0.05
+    # === SL: 10% of account balance ===
+    sl_profit = acc.balance * 0.10
+    if profit_per_price > 0:
+        sl_distance = sl_profit / profit_per_price
     else:
-        sl_distance = entry * 0.05
+        sl_distance = entry * 0.10
     sl = (entry - sl_distance) if dir_str == 'BUY' else (entry + sl_distance)
 
     log(f"{'='*50}", "TRADE")
     log(f"  OPEN: {dir_str} {sym} | Conf: {signal['master']['confidence']:.1%}", "TRADE")
     bal_pct = (acc.balance / instrument_value_eur * 100) if instrument_value_eur > 0 else 0
     log(f"  Volume: {vol:.2f} | Balance: EUR {acc.balance:.2f} ({bal_pct:.1f}% of {sym}) | Coeff: {vol_coeff}", "TRADE")
-    log(f"  Entry: {entry:.5f}", "TRADE")
-    log(f"  TP: {tp:.5f} (+EUR {target_profit:.2f} = 1% balance)", "TRADE")
-    log(f"  SL: {sl:.5f} (-EUR {sl_profit:.2f} = 5% balance)", "TRADE")
-    log(f"  Trail: activates at +1%, trails 0.5%", "TRADE")
+    log(f"  Entry: {entry:.5f} | Spread: {spread:.5f}", "TRADE")
+    log(f"  TP: {tp:.5f} (+EUR {tp_eur:.2f}) [{tp_method}] (bal={tp_from_balance:.5f} | 3xSpread={tp_from_spread:.5f} | ATR={tp_from_atr:.5f})", "TRADE")
+    log(f"  SL: {sl:.5f} (-EUR {sl_profit:.2f} = 10% balance)", "TRADE")
+    log(f"  Trail: activates at +1% balance, trails 0.5% balance", "TRADE")
     log(f"{'='*50}", "TRADE")
 
     req = {"action": mt5.TRADE_ACTION_DEAL, "symbol": sym, "volume": vol,
@@ -888,21 +1054,38 @@ def execute_signal(signal):
            "comment": "DailyTarget", "type_time": mt5.ORDER_TIME_GTC,
            "type_filling": mt5.ORDER_FILLING_IOC}
 
+    # Enforce broker minimum SL distance
+    if info.trade_stops_level > 0:
+        min_dist = info.trade_stops_level * info.point * 1.5
+        if sl_distance < min_dist:
+            log(f"  SL distance {sl_distance:.5f} < broker min {min_dist:.5f} — widening", "WARN")
+            sl_distance = min_dist
+            sl = (entry - sl_distance) if dir_str == 'BUY' else (entry + sl_distance)
+            req['sl'] = sl
+
     result = mt5.order_send(req)
     if result is None or result.retcode != mt5.TRADE_RETCODE_DONE:
-        # Widen SL/TP if broker requires minimum distance
-        if info and info.trade_stops_level > 0:
-            min_dist = info.trade_stops_level * info.point
-            if tp_distance < min_dist:
-                tp = (entry + min_dist) if dir_str == 'BUY' else (entry - min_dist)
-                req['tp'] = tp
-            if sl_distance < min_dist:
-                sl = (entry - min_dist) if dir_str == 'BUY' else (entry + min_dist)
-                req['sl'] = sl
-        result = mt5.order_send(req)
+        err = result.comment if result else str(mt5.last_error())
+        log(f"  Order rejected: {err} | SL_dist={sl_distance:.5f} vol={vol:.2f}", "WARN")
+        # Try without SL, add via modify after
+        req_no_sl = dict(req)
+        req_no_sl.pop('sl', None)
+        result = mt5.order_send(req_no_sl)
         if result is None or result.retcode != mt5.TRADE_RETCODE_DONE:
-            log(f"Order failed: {result.comment if result else mt5.last_error()}", "ERR")
+            err2 = result.comment if result else str(mt5.last_error())
+            log(f"  Order FAILED: {err2}", "ERR")
             return None
+        else:
+            pos_ticket = result.order
+            log(f"  Opened without SL — adding via modify...", "WARN")
+            import time as _t; _t.sleep(0.5)
+            mod_req = {"action": mt5.TRADE_ACTION_SLTP, "symbol": sym,
+                       "position": pos_ticket, "sl": sl}
+            mod_result = mt5.order_send(mod_req)
+            if mod_result and mod_result.retcode == mt5.TRADE_RETCODE_DONE:
+                log(f"  SL added to #{pos_ticket}", "OPEN")
+            else:
+                log(f"  Could not add SL — position open without stop!", "ERR")
 
     pos_id = result.order
     log(f"OPENED #{pos_id} {dir_str} {sym} {vol}lot @ {result.price:.5f}", "OPEN")
@@ -1068,33 +1251,32 @@ def main():
                 sleep_until_midnight()
                 continue
 
-            # === STOP LOSS -5% ===
-            balance_5pct = DAILY['balance_start'] * 0.05  # always calculate for SL info display
-            if DAILY['daily_pnl'] <= -balance_5pct:
-                    positions = mt5.positions_get()
-                    if positions:
-                        for p in positions:
-                            close_pos(p.symbol, p, p.ticket)
-                    log(f"{'#'*50}", "ERR")
-                    log(f"  STOP LOSS HIT! -5%", "ERR")
-                    log(f"  P&L: EUR {DAILY['daily_pnl']:+.2f} | Trades: {DAILY['trades_today']}", "ERR")
-                    log(f"  Taking 30 min break for market to normalize...", "ERR")
-                    log(f"{'#'*50}", "ERR")
-                    DAILY['losses_today'] += 1
-                    # 30 minute cooldown
-                    for mins_left in range(30, 0, -1):
-                        log(f"  Cooldown: {mins_left} min left | P&L: EUR {DAILY['daily_pnl']:+.2f}", "WAIT")
-                        time.sleep(60)
-                    # Reset balance_start to current balance so SL recalculates from here
-                    acc = mt5.account_info()
-                    if acc:
-                        DAILY['balance_start'] = acc.balance
-                        DAILY['daily_pnl'] = 0
-                        DAILY['peak_pnl'] = 0
-                        DAILY['sl_eur'] = acc.balance * 0.05
-                        log(f"  Back online! New base: EUR {acc.balance:.2f} | SL: EUR {DAILY['sl_eur']:.2f}", "SCAN")
-                    save_daily_state()
-                    continue
+            # === DAILY STOP LOSS -10% (can be disabled via dashboard Daily SL toggle) ===
+            daily_sl_on = int(get_param('DAILY_SL_ENABLED', 1))
+            balance_10pct = DAILY['balance_start'] * 0.10
+            if daily_sl_on and DAILY['daily_pnl'] <= -balance_10pct:
+                positions = mt5.positions_get()
+                if positions:
+                    for p in positions:
+                        close_pos(p.symbol, p, p.ticket)
+                log(f"{'#'*50}", "ERR")
+                log(f"  DAILY STOP LOSS HIT! -10%", "ERR")
+                log(f"  P&L: EUR {DAILY['daily_pnl']:+.2f} | Trades: {DAILY['trades_today']}", "ERR")
+                log(f"  Taking 30 min break...", "ERR")
+                log(f"{'#'*50}", "ERR")
+                DAILY['losses_today'] += 1
+                for mins_left in range(30, 0, -1):
+                    log(f"  Cooldown: {mins_left} min left | P&L: EUR {DAILY['daily_pnl']:+.2f}", "WAIT")
+                    time.sleep(60)
+                acc = mt5.account_info()
+                if acc:
+                    DAILY['balance_start'] = acc.balance
+                    DAILY['daily_pnl'] = 0
+                    DAILY['peak_pnl'] = 0
+                    DAILY['sl_eur'] = acc.balance * 0.10
+                    log(f"  Back online! New base: EUR {acc.balance:.2f} | SL: EUR {DAILY['sl_eur']:.2f}", "SCAN")
+                save_daily_state()
+                continue
 
             # === 5 MINUTE WARMUP (startup only) ===
             if DAILY['status'] == 'OBSERVING' and time.time() < DAILY['warmup_until']:
@@ -1122,7 +1304,7 @@ def main():
 
             # SCAN all 30 instruments for signals
             open_count = len(mt5.positions_get() or [])
-            sl_info = f"SL: EUR {DAILY['sl_eur']:.2f}" if DAILY['peak_pnl'] >= balance_5pct else f"SL: -5% (EUR {balance_5pct:.2f})"
+            sl_info = f"SL: -10% (EUR {DAILY['balance_start'] * 0.10:.2f})" if daily_sl_on else "SL: OFF"
             log(f"\n--- CYCLE {cycle} | P&L: EUR {DAILY['daily_pnl']:+.2f} | Peak: EUR {DAILY['peak_pnl']:+.2f} | {sl_info} | Open: {open_count} ---")
             log_account()
 
@@ -1140,32 +1322,32 @@ def main():
                     log(f"MANUAL APPROVE: {trade['sym']} — no fresh signal, skipping", "WARN")
 
             if signals:
-                best = signals[0]
-                log(f"Best signal: {best['sym']} conf={best['master']['confidence']:.1%}", "RANK")
-
+                log(f"  {len(signals)} signal(s) passed safety checks", "RANK")
                 autopilot = is_autopilot()
 
                 if market_event:
-                    log(f"  Skipping open {best['sym']} — {market_event} (7min buffer)", "WAIT")
+                    log(f"  Skipping all — {market_event} (7min buffer)", "WAIT")
                 elif autopilot:
-                    log(f"  Autopilot ON — executing {best['sym']}...", "TRADE")
-                    try:
-                        result = execute_signal(best)
-                        if result:
-                            log(f"  Trade opened: {result['sym']} {result['dir']} {result['vol']}lot", "OPEN")
-                        else:
-                            log(f"  Trade not opened for {best['sym']} — M1 timing or other check blocked it", "WAIT")
-                    except Exception as ex:
-                        log(f"  Trade CRASHED for {best['sym']}: {ex}", "ERR")
+                    opened = 0
+                    for sig in signals:
+                        sym_s = sig['sym']
+                        conf_s = sig['master']['confidence']
+                        dir_s = 'BUY' if sig['master']['direction'] == 1 else 'SELL'
+                        log(f"  Autopilot — trying {sym_s} {dir_s} conf={conf_s:.1%}...", "TRADE")
+                        try:
+                            result = execute_signal(sig)
+                            if result:
+                                log(f"  Trade opened: {result['sym']} {result['dir']} {result['vol']}lot", "OPEN")
+                                opened += 1
+                        except Exception as ex:
+                            log(f"  {sym_s} CRASHED: {ex}", "ERR")
+                    if opened == 0:
+                        log(f"  No trades opened this cycle ({len(signals)} tried)", "WAIT")
+                    else:
+                        log(f"  Opened {opened}/{len(signals)} trades", "OPEN")
                 else:
-                    # Manual mode — save signals for dashboard approval
                     save_pending_signals(signals)
                     log(f"  MANUAL MODE: {len(signals)} signal(s) waiting for approval on dashboard", "WAIT")
-            # Catch-all: if we somehow skip all branches
-            if signals and not market_event:
-                ap = is_autopilot()
-                if ap and not any(s.get('_executed') for s in signals):
-                    log(f"  DEBUG: signals={len(signals)} autopilot={ap} market_event={market_event}", "WARN")
             else:
                 set_state("WAITING")
                 save_pending_signals([])  # clear pending

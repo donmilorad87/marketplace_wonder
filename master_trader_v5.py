@@ -686,10 +686,20 @@ def algo_session(hour, is_crypto=True):
         return 0
 
 def algo_vwap_reversion(f):
-    """#13: VWAP mean reversion — institutional benchmark"""
+    """#13: VWAP — trend-aware. In trends, confirms direction. In ranges, mean-reverts."""
     vd = f.get('vwap_dist', 0)
-    if vd < -1.5: return 0.7    # far below VWAP = buy
-    if vd > 1.5: return -0.7    # far above VWAP = sell
+    hurst = f.get('hurst', 0.5)
+    sma_slope = f.get('d_sma20', 0)
+
+    # In strong trends, VWAP distance CONFIRMS the trend, doesn't revert
+    if hurst > 0.55 or abs(sma_slope) > 0.5:
+        if vd > 0.5 and sma_slope > 0: return 0.3   # uptrend + above VWAP = bullish
+        if vd < -0.5 and sma_slope < 0: return -0.3  # downtrend + below VWAP = bearish
+        return 0
+
+    # In range markets, VWAP distance mean-reverts
+    if vd < -1.5: return 0.7
+    if vd > 1.5: return -0.7
     if vd < -1.0: return 0.4
     if vd > 1.0: return -0.4
     return 0
@@ -805,21 +815,20 @@ def compute_master(ml_results, feat, tf_signals, is_crypto, sym=''):
     Rule-based (11):   65%
     Multi-TF:          10%
     """
-    # ML weights (5 models: 3 CPU + 2 GPU, total 25%)
-    ml_w = {'XGB': 0.05, 'LGB': 0.05, 'RF': 0.04, 'GPU1': 0.06, 'GPU2': 0.05}
+    # ML weights — boosted to 40% (ML models are the most data-driven signals)
+    ml_w = {'XGB': 0.10, 'LGB': 0.10, 'RF': 0.08, 'GPU1': 0.06, 'GPU2': 0.06}
     ml_score = 0
     for name, w in ml_w.items():
         if name not in ml_results: continue
         r = ml_results[name]
         signal = r['buy'] - r['sell']
         acc = r.get('acc', 0.5)
-        # CRITICAL FIX: If model accuracy < 50%, it's consistently wrong — INVERT it
-        # A 43% accurate model is 57% accurate when inverted
         if acc < 0.48:
-            signal = -signal  # invert the prediction
-            acc = 1 - acc     # inverted accuracy
-        ml_score += signal * w / 0.25 * max(acc, 0.01)
-    ml_score *= 0.25
+            signal = -signal
+            acc = 1 - acc
+        # Only reward accuracy above 50% — below 50% is noise
+        acc_bonus = max(acc - 0.5, 0) * 2  # 60%=0.2, 70%=0.4, 80%=0.6
+        ml_score += signal * w * (0.5 + acc_bonus)
 
     # REGIME TRANSITION DETECTION
     # Compare current Hurst with recent Hurst to detect regime shift
@@ -842,34 +851,38 @@ def compute_master(ml_results, feat, tf_signals, is_crypto, sym=''):
         current_regime = 'unknown'
 
     if hurst_val < 0.45:
-        # MEAN-REVERTING regime: use reversion algos, suppress trend algos
+        # MEAN-REVERTING: reversion algos dominant, trend algos reduced (not zero)
         mr = algo_mean_reversion(feat) * 0.12
         vwap = algo_vwap_reversion(feat) * 0.12
         volreg = algo_vol_regime(feat) * 0.08
         sr = algo_sr(feat) * 0.08
-        mom = 0; trend = 0; ichi = 0  # suppress trend algos
+        mom = algo_momentum(feat) * 0.02  # reduced, not zero
+        trend = algo_trend(feat) * 0.02
+        ichi = algo_ichimoku(feat) * 0.02
     elif hurst_val > 0.55:
-        # TRENDING regime: use trend algos, suppress reversion algos
+        # TRENDING: trend algos dominant, reversion algos reduced (not zero)
         mom = algo_momentum(feat) * 0.10
         trend = algo_trend(feat) * 0.10
         ichi = algo_ichimoku(feat) * 0.10
         sr = algo_sr(feat) * 0.06
-        mr = 0; vwap = 0; volreg = 0  # suppress reversion algos
+        mr = algo_mean_reversion(feat) * 0.02  # reduced, not zero
+        vwap = algo_vwap_reversion(feat) * 0.02
+        volreg = algo_vol_regime(feat) * 0.01
     else:
-        # RANDOM WALK: reduced weight but still active
-        mr = algo_mean_reversion(feat) * 0.05
-        mom = algo_momentum(feat) * 0.05
-        trend = algo_trend(feat) * 0.05
-        ichi = algo_ichimoku(feat) * 0.05
-        vwap = algo_vwap_reversion(feat) * 0.05
-        sr = algo_sr(feat) * 0.04
-        volreg = algo_vol_regime(feat) * 0.03
+        # RANDOM WALK: all active with moderate weight, require TF confirmation
+        mr = algo_mean_reversion(feat) * 0.08
+        mom = algo_momentum(feat) * 0.08
+        trend = algo_trend(feat) * 0.08
+        ichi = algo_ichimoku(feat) * 0.08
+        vwap = algo_vwap_reversion(feat) * 0.08
+        sr = algo_sr(feat) * 0.06
+        volreg = algo_vol_regime(feat) * 0.04
 
     # VIX proxy: if short-term vol >> long-term vol, market is fearful = contrarian BUY
     vix_proxy = feat.get('atr_ratio', 1.0)
     if vix_proxy > 2.0:
-        # Extreme fear — contrarian buy signal (like VIX > 30)
-        mr = mr + 0.03 if mr > 0 else mr  # boost mean reversion if already bullish
+        # Extreme fear — boost mean reversion significantly
+        mr = min(mr + 0.12, 0.8) if mr > 0 else mr
     elif vix_proxy < 0.5:
         # Extreme complacency — risk of sudden drop
         mom = mom - 0.02 if mom > 0 else mom  # dampen bullish momentum
@@ -973,6 +986,12 @@ def compute_master(ml_results, feat, tf_signals, is_crypto, sym=''):
     confidence = agreement_pct * 0.7 + magnitude * 0.3
     confidence = min(confidence, 1.0)
 
+    # REGIME CONFIDENCE ADJUSTMENT
+    if hurst_val > 0.55:
+        confidence = min(confidence * 1.15, 1.0)  # trends are more predictable
+    elif 0.45 <= hurst_val <= 0.55:
+        confidence *= 0.85  # random walk = less predictable
+
     # BLOCK during market open/close spikes
     hour = feat.get('hour', 12)
     if is_market_opening_closing(hour, is_crypto=is_crypto):
@@ -1012,11 +1031,8 @@ def check_safety(sym, master, ml_results, tf_signals, feat, cfg):
     avg_acc = np.mean([r['acc'] for r in ml_results.values()]) if ml_results else 0
     if avg_acc < min_ml_acc:
         reasons.append(f"Avg acc {avg_acc:.1%} < {min_ml_acc:.0%}")
-    tick = mt5.symbol_info_tick(sym)
-    if tick:
-        spread = tick.ask - tick.bid
-        if cfg['tp'] > 0 and spread / cfg['tp'] > 0.10:
-            reasons.append(f"Spread too wide ({spread:.5f} > 10% of TP) — book: transaction costs are the real enemy")
+    # Spread check removed — M1 precision module handles spread detection
+    # Old check compared spread to optimal_tp from DB which is no longer used
     # Allow multiple positions on DIFFERENT symbols — only block duplicate symbol
     existing = mt5.positions_get()
     if existing:

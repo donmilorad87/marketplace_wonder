@@ -60,17 +60,17 @@ def get_m1_timing(symbol, direction, n_bars=100):
     vol_ratio = current_vol / max(avg_vol, 1)
 
     if vol_ratio > 2.0:
-        # High volume — check if it's in our direction
+        # High volume — check direction (reduced weight: algo_volume already scores this)
         bar_dir = 1 if close[-1] > close[-2] else -1
         if bar_dir == direction:
             signals['volume_spike'] = f'STRONG ({vol_ratio:.1f}x)'
-            score += 0.25
+            score += 0.05
         else:
             signals['volume_spike'] = f'AGAINST ({vol_ratio:.1f}x)'
-            score -= 0.25
+            score -= 0.05
     elif vol_ratio > 1.5:
         signals['volume_spike'] = f'MODERATE ({vol_ratio:.1f}x)'
-        score += 0.1
+        score += 0.03
     else:
         signals['volume_spike'] = f'LOW ({vol_ratio:.1f}x)'
 
@@ -141,18 +141,21 @@ def get_m1_timing(symbol, direction, n_bars=100):
         else:
             rsi = 100
 
-        if direction == 1 and rsi < 30:
-            signals['micro_rsi'] = f'OVERSOLD ({rsi:.0f})'
-            score += 0.15
-        elif direction == -1 and rsi > 70:
-            signals['micro_rsi'] = f'OVERBOUGHT ({rsi:.0f})'
-            score += 0.15
-        elif direction == 1 and rsi > 80:
-            signals['micro_rsi'] = f'OVERBOUGHT ({rsi:.0f}) — bad for buy'
+        # Only score EXTREME RSI — algo_mean_reversion already handles normal RSI
+        if direction == 1 and rsi < 15:
+            signals['micro_rsi'] = f'EXTREME_OVERSOLD ({rsi:.0f})'
+            score += 0.10
+        elif direction == -1 and rsi > 85:
+            signals['micro_rsi'] = f'EXTREME_OVERBOUGHT ({rsi:.0f})'
+            score += 0.10
+        elif direction == 1 and rsi > 85:
+            signals['micro_rsi'] = f'EXTREME_OVERBOUGHT ({rsi:.0f}) — bad for buy'
             score -= 0.15
-        elif direction == -1 and rsi < 20:
-            signals['micro_rsi'] = f'OVERSOLD ({rsi:.0f}) — bad for sell'
+        elif direction == -1 and rsi < 15:
+            signals['micro_rsi'] = f'EXTREME_OVERSOLD ({rsi:.0f}) — bad for sell'
             score -= 0.15
+        elif rsi < 30 or rsi > 70:
+            signals['micro_rsi'] = f'{"OVERSOLD" if rsi < 30 else "OVERBOUGHT"} ({rsi:.0f})'
         else:
             signals['micro_rsi'] = f'NEUTRAL ({rsi:.0f})'
 
@@ -319,6 +322,111 @@ def get_m1_timing(symbol, direction, n_bars=100):
         else:
             signals['micro_vwap'] = f'AT_VWAP ({vwap_dist:+.3f}%)'
 
+    # 19. RETAIL FOMO DETECTION (contrarian — retail chasing = reversal coming)
+    if len(close) >= 10 and len(volume) >= 10:
+        # Check for FOMO pattern: consecutive candles + increasing bodies + high volume
+        open_vals = df['open'].values
+        consec = 0
+        for i in range(-1, -8, -1):
+            bar_bull = close[i] > open_vals[i]
+            if (direction == 1 and bar_bull) or (direction == -1 and not bar_bull):
+                consec += 1
+            else:
+                break
+
+        bodies_increasing = all(
+            abs(close[-j] - open_vals[-j]) > abs(close[-j-1] - open_vals[-j-1])
+            for j in range(1, min(4, len(close)-1))
+        )
+        vol_high = np.mean(volume[-3:]) > np.mean(volume[-10:]) * 1.5
+
+        if consec >= 4 and bodies_increasing and vol_high:
+            # FOMO detected — retail is chasing, expect reversal
+            signals['fomo_detect'] = f'FOMO! {consec}bars+incr+highvol — REVERSAL LIKELY'
+            score -= 0.25  # penalize going WITH the crowd
+        elif consec >= 3 and vol_high:
+            signals['fomo_detect'] = f'MILD_FOMO {consec}bars+highvol'
+            score -= 0.10
+
+    # 20. MOMENTUM TRAP (price overextended, about to snap back)
+    if len(close) >= 20:
+        # Price far from mean + declining volume = trap
+        mean_20 = np.mean(close[-20:])
+        dist_from_mean = (close[-1] - mean_20) / mean_20 * 100
+
+        vol_declining = np.mean(volume[-3:]) < np.mean(volume[-10:]) * 0.7 if len(volume) >= 10 else False
+
+        if direction == 1 and dist_from_mean > 0.3 and vol_declining:
+            signals['mom_trap'] = f'BULL_TRAP (+{dist_from_mean:.2f}% from mean, vol declining)'
+            score -= 0.20
+        elif direction == -1 and dist_from_mean < -0.3 and vol_declining:
+            signals['mom_trap'] = f'BEAR_TRAP ({dist_from_mean:.2f}% from mean, vol declining)'
+            score -= 0.20
+        elif abs(dist_from_mean) < 0.1:
+            signals['mom_trap'] = 'NEAR_MEAN (safe)'
+            score += 0.05
+
+    # 21. WICK + VOLUME DIVERGENCE (strong rejection vs weak)
+    if len(close) >= 3 and len(volume) >= 3:
+        open_vals = df['open'].values
+        for i in [-1, -2]:
+            body_i = abs(close[i] - open_vals[i])
+            uwick_i = high[i] - max(close[i], open_vals[i])
+            lwick_i = min(close[i], open_vals[i]) - low[i]
+            rng_i = high[i] - low[i]
+
+            if rng_i > 0:
+                # Strong rejection = big wick + high volume
+                if direction == 1 and uwick_i > body_i * 2 and volume[i] > np.mean(volume[-10:]) * 1.5:
+                    signals['wick_vol_div'] = 'STRONG_SELL_REJECTION (high vol wick up)'
+                    score -= 0.20
+                    break
+                elif direction == -1 and lwick_i > body_i * 2 and volume[i] > np.mean(volume[-10:]) * 1.5:
+                    signals['wick_vol_div'] = 'STRONG_BUY_REJECTION (high vol wick down)'
+                    score -= 0.20
+                    break
+                # Weak rejection = big wick but LOW volume (false signal, can continue)
+                elif direction == 1 and uwick_i > body_i * 2 and volume[i] < np.mean(volume[-10:]) * 0.7:
+                    signals['wick_vol_div'] = 'WEAK_REJECTION (low vol — can continue up)'
+                    score += 0.10
+                    break
+                elif direction == -1 and lwick_i > body_i * 2 and volume[i] < np.mean(volume[-10:]) * 0.7:
+                    signals['wick_vol_div'] = 'WEAK_REJECTION (low vol — can continue down)'
+                    score += 0.10
+                    break
+
+    # 22. CUMULATIVE DELTA (buy volume vs sell volume over last 20 bars)
+    if len(close) >= 20 and len(volume) >= 20:
+        open_vals = df['open'].values
+        cum_buy = 0
+        cum_sell = 0
+        for i in range(-20, 0):
+            if close[i] >= open_vals[i]:
+                cum_buy += volume[i]
+            else:
+                cum_sell += volume[i]
+        total_delta = cum_buy + cum_sell
+        if total_delta > 0:
+            delta_ratio = (cum_buy - cum_sell) / total_delta  # -1 to +1
+
+            # CONTRARIAN: heavy buying = bearish, heavy selling = bullish
+            if delta_ratio > 0.4:  # heavy buying
+                if direction == -1:
+                    signals['cum_delta'] = f'HEAVY_BUYING ({delta_ratio:+.2f}) — CONTRARIAN SELL'
+                    score += 0.15  # good for sell
+                else:
+                    signals['cum_delta'] = f'HEAVY_BUYING ({delta_ratio:+.2f}) — risky for buy'
+                    score -= 0.15
+            elif delta_ratio < -0.4:  # heavy selling
+                if direction == 1:
+                    signals['cum_delta'] = f'HEAVY_SELLING ({delta_ratio:+.2f}) — CONTRARIAN BUY'
+                    score += 0.15  # good for buy
+                else:
+                    signals['cum_delta'] = f'HEAVY_SELLING ({delta_ratio:+.2f}) — risky for sell'
+                    score -= 0.15
+            else:
+                signals['cum_delta'] = f'BALANCED ({delta_ratio:+.2f})'
+
     # Clamp score
     score = max(-1.0, min(1.0, score))
 
@@ -439,11 +547,15 @@ def get_combined_micro_score(symbol, direction):
     m1 = get_m1_timing(symbol, direction)
     book = get_order_book_pressure(symbol)
 
-    # Combine: 60% M1 timing, 40% order book (if available)
+    # Combine: M1 timing + order book (CONTRARIAN logic)
+    # CONTRARIAN: heavy buying pressure = price likely goes DOWN (retail is wrong)
+    #             heavy selling pressure = price likely goes UP
     if book['available']:
-        # Order book direction: does pressure agree with our direction?
-        book_agrees = (book['score'] > 0 and direction == 1) or (book['score'] < 0 and direction == -1)
-        book_component = abs(book['score']) if book_agrees else -abs(book['score'])
+        # Flip the book signal — buying = bearish for us, selling = bullish
+        contrarian_book = -book['score']  # invert: +buying becomes -bearish
+        # Does contrarian signal agree with our direction?
+        book_agrees = (contrarian_book > 0 and direction == 1) or (contrarian_book < 0 and direction == -1)
+        book_component = abs(contrarian_book) if book_agrees else -abs(contrarian_book)
         combined = m1['score'] * 0.6 + book_component * 0.4
     else:
         combined = m1['score']  # no book data, use M1 only
